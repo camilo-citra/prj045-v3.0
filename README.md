@@ -21,28 +21,65 @@ The detailed register of parsed issues, severity diagnostics, and actionable pre
 
 ---
 
-## 3. Postmortem Data Schema
+## 3. Postmortem Data Schema & Registration Criteria
 
 All postmortem and retrospective items are tracked systematically within `project_pm.db` under the `post_mortem` table:
 
 ```sql
 CREATE TABLE post_mortem (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    how_bad INTEGER DEFAULT 2,          -- Severity Score (1-5)
-    impact INTEGER DEFAULT 2,           -- Impact Score (1-5)
-    overall INTEGER DEFAULT 4,          -- Calculated Risk Exposure
-    area TEXT NOT NULL,                 -- Category (e.g., Engineering, Production)
+    how_bad INTEGER DEFAULT 2,          -- Severity Score (1-3: 1=Low, 2=Medium, 3=High)
+    impact INTEGER DEFAULT 2,           -- Impact Score (1-3: 1=Low, 2=Medium, 3=High)
+    overall INTEGER DEFAULT 4,          -- Calculated Risk Exposure (how_bad * impact, range 1-9)
+    area TEXT NOT NULL,                 -- Category (strict predefined set)
     concern TEXT NOT NULL,              -- Description of the failure mode
     raised_by TEXT DEFAULT 'Team',      -- Source of issue
     root_causes TEXT,                   -- Why it happened
     proposed_measures TEXT,             -- How to prevent recurrence
     action_items TEXT,                  -- Remedial tasks
-    accountable_person TEXT,            -- Directly Responsible Individual (DRI)
+    accountable_person TEXT,            -- Directly Responsible Individual (DRI) (multiple allowed)
     status TEXT DEFAULT 'Pending',      -- Status (Pending, In Progress, Resolved)
     meeting_id INTEGER,                 -- Reference meeting ID
     FOREIGN KEY(meeting_id) REFERENCES meetings(id)
 );
 ```
+
+### Registration Guidelines & Criteria
+
+To ensure data consistency and accuracy across the environment, please adhere to the following definitions when registering postmortem entries:
+
+#### 1. Severity Score (`how_bad`)
+*   **1 (Low):** Minor operational friction or documentation gaps that cause inconvenience but do not halt progress or require physical rework (e.g., software permission issues, minor supplier data coordination).
+*   **2 (Medium):** Process or coordination blockers, tool/modeling constraints, or workflow ambiguity that slows down progress (e.g., CPP modeling tool limitations, unclear expense workflows).
+*   **3 (High):** Major structural design flaws, physical code compliance failures, material limitations, or critical engineering risks (e.g., concrete columns causing thermal bridging, wall cracking risks under wind loads).
+
+#### 2. Impact Score (`impact`)
+*   **1 (Low):** Fixable within standard day-to-day operations; zero impact on the budget or project schedule.
+*   **2 (Medium):** Causes moderate delay (less than 1 week), requires dedicated team coordination meetings, or leads to minor rework.
+*   **3 (High):** Directly threatens the MVP completion date, impacts project costs significantly, or creates severe operational liability (e.g., factory-to-site responsibility handovers, concrete curing delays).
+
+#### 3. Overall Risk Exposure (`overall`)
+Calculated dynamically as a straight multiplication: `how_bad * impact` (range: 1 to 9).
+*   🟢 **Low Risk (1–2):** Acceptable operational risk.
+*   🟡 **Medium Risk (3–4):** Requires active mitigation and clear DRI accountability.
+*   🔴 **High Risk (6–9):** Critical blocker requiring immediate escalation and active monitoring.
+
+#### 4. Area / Category (`area`)
+Must align strictly with the predefined set:
+*   `Architecture & Concept`
+*   `Costing & Budget`
+*   `Engineering & Structure`
+*   `Production`
+*   `Timeline & Scheduling`
+*   `Other / General`
+
+#### 5. Accountable Person (DRI)
+*   Multiple individuals can be designated as accountable (e.g., `Adrian Kelly & Joshua Nel`).
+
+#### 6. Status Criteria
+*   **Pending:** Issue identified, but long-term prevention measures are not yet verified.
+*   **In Progress:** Active work is underway to resolve the concern or implement the prevention workflow.
+*   **Resolved:** Closed only when long-term proposed prevention measures are fully integrated and verified in active projects.
 
 ---
 
