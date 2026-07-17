@@ -194,16 +194,23 @@ def main():
     with open(readme_path, 'r', encoding='utf-8') as f:
         readme_content = f.read()
 
-    # 1. Replace the concerns table section
-    pattern_concerns = r'(<!-- START_CONCERNS -->).*?(<!-- END_CONCERNS -->)'
-    if re.search(pattern_concerns, readme_content, re.DOTALL):
-        readme_content = re.sub(
-            pattern_concerns,
-            f"\\1\n{table_md}\n\\2",
-            readme_content,
-            flags=re.DOTALL
-        )
-        print("Updated Summary of Major Concerns table in README.md")
+    # 1. Generate/Overwrite major_concerns.md
+    concerns_path = os.path.join(script_dir, 'major_concerns.md')
+    from datetime import datetime
+    concerns_content = f"""# prj045 Postmortem - Summary of Major Concerns
+
+This register compiles key project issues, root causes, prevention measures, and the status of accountable action items. This file is dynamically updated by the synchronization system.
+
+<!-- START_CONCERNS -->
+{table_md}
+<!-- END_CONCERNS -->
+
+---
+*Last updated: {datetime.now().strftime("%Y-%m-%d %H:%M:%S")}*
+"""
+    with open(concerns_path, 'w', encoding='utf-8') as f:
+        f.write(concerns_content)
+    print("major_concerns.md generated and saved successfully.")
 
     # 2. Update dynamic date range
     pattern_dates = r'(<!-- START_DATES -->).*?(<!-- END_DATES -->)'
@@ -215,19 +222,6 @@ def main():
             flags=re.DOTALL
         )
         print(f"Updated dynamic meeting date range to: {start_date} to {end_date}")
-    else:
-        # Fallback if comment markers are somehow missing (e.g. if the user deleted them)
-        pattern_fallback = r'(### Summary of Major Concerns\n\n).*?(\n---)'
-        if re.search(pattern_fallback, readme_content, re.DOTALL):
-            readme_content = re.sub(
-                pattern_fallback,
-                f"\\1<!-- START_CONCERNS -->\n{table_md}\n<!-- END_CONCERNS -->\\2",
-                readme_content,
-                flags=re.DOTALL
-            )
-            print("Updated concerns table via fallback pattern in README.md")
-        else:
-            print("Error: Could not find concerns table section in README.md")
 
     # 2. Update ecosystem links
     project_dir_name = os.path.basename(os.path.normpath(ref_project_path))

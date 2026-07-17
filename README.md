@@ -16,23 +16,8 @@ This repository (**prj045 Postmortem**) aggregates all retrospectively parsed is
 Based on analysis of meeting records from ** project coordination sessions** (spanning <!-- START_DATES -->`2025-12-11` to `2026-04-08`<!-- END_DATES -->), the following core issues were identified across functional areas:
 
 ### Summary of Major Concerns
-
-<!-- START_CONCERNS -->
-| Area / Category | Issue / Concern | Root Cause / Context | Prev. Measure / Status | Accountable |
-| :--- | :--- | :--- | :--- | :--- |
-| **Architecture & Concept** | Potential misalignment between the drawings provided by the design teams and the specific details required by the production factory. | - | Export, issue, and publish drawings including indicative electrical points; email Stacey. (Pending) | Joshua Nel & Adrian Kelly |
-| **Costing & Budget** | Autodesk Permissions Blocker | The QS and factory teams lack access to the ACC platform, leading to data silos and manual workarounds. | **Resolved** | - |
-| **Costing & Budget** | Unclear project approval workflow for expenses, which could delay material procurement and skew cost tracking against the R1.747m estimate. | - | Finalize project approval workflow for expenses (offline discussion). (Pending) | Camilo Mogni & Yanga Mqhatu |
-| **Engineering** | Project Access. Camilo is locked out of project links due to authentication code errors. | - | Resolve Project Access: Fix email access code routing to allow Camilo into deleted Google group projects. (Pending) | Busisiwe Mgwenya |
-| **Engineering & Structure** | Concrete columns that match the full wall thickness create a thermal bridge from the exterior to the interior. | - | Remove HVAC EPS openings from Prototype 1; test via a separate, smaller side task. | Adrian Kelly & Joshua Nel |
-| **Engineering & Structure** | Architectural technical documentation is delayed. While minor details like roof sheeting and fascias are still being workshopped with suppliers, the primary blocker is the need to overlay the finalized structural model to accurately depict the new steel columns. | - | Yanga and Dwayne to hold a dedicated planning session (Thursday) to draft the sequence. | Stacey Farrant |
-| **Engineering & Structure** | The delay in roof production drawings requires a structured approach to coordination before panel production begins. | - | Project Team: Hold a coordination meeting on or shortly after April 2nd, once structural documentation is finalized. (Pending) | All Team Members |
-| **Engineering & Structure** | Adrian's modeling tool, CPP, only supports frame elements and does not follow the roof slope. | - | Drafting Unit (Lindani): Compile a list of challenges with the CPP tool and review them with Adrian. (Pending) | Lindani |
-| **Production** | A critical "gray area" currently exists regarding the handover of responsibility and liability between factory production and on-site assembly. | - | The team must develop a clear, formal procedure for on-site and factory quality control to mitigate liabilities across the teams. | All Team Members |
-| **Production** | Knowledge Silos in Production | The factory team is unaware of the existing CPP3 workflow and is attempting to create redundant processes. | Publish Confluence Wiki: Complete and publish the centralized wiki page containing manuals, videos, and workflow guides to align the factory team. (Pending) | Adrien Gesulfo |
-| **Production** | Draft Program Misalignment | The current management program is out of sequence, scheduling construction/manufacturing to start before production drawings and coordination are fully finalized, risking severe on-site errors and rushing. | **Resolved** | - |
-| **Timeline & Scheduling** | The impending delivery of the structural design (April 2nd) requires immediate cross-referencing to prevent interferences and delays. | - | Early discussions are required with the Engineering team to define the exact timing and format of the information handover. Camilo emphasized that the architects and engineers *must* hold a technical coordination meeting before April 7th. | Dwayne Jacobs & Yanga Mqhatu |
-<!-- END_CONCERNS -->
+The detailed register of parsed issues, severity diagnostics, and actionable prevention measures is maintained in a dedicated file:
+* **[Summary of Major Concerns](major_concerns.md)**: Dynamic register of categories, root causes, prevention status, and DRI accountability.
 
 ---
 
