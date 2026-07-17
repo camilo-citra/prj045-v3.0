@@ -13,7 +13,7 @@ This repository (**prj045 Postmortem**) aggregates all retrospectively parsed is
 
 ## 2. Key Postmortem Insights & Concerns
 
-Based on analysis of meeting records from ** project coordination sessions** (spanning `2025-12-11` to `2026-04-08`), the following core issues were identified across functional areas:
+Based on analysis of meeting records from ** project coordination sessions** (spanning <!-- START_DATES -->`2025-12-11` to `2026-04-08`<!-- END_DATES -->), the following core issues were identified across functional areas:
 
 ### Summary of Major Concerns
 

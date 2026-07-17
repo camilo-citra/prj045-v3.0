@@ -167,6 +167,25 @@ def main():
 
     table_md = "\n".join(table_lines)
 
+    # Fetch dynamic date range of meetings from SQLite database
+    start_date = "2025-12-11"
+    end_date = "2026-04-08"
+    db_path = os.path.join(ref_project_path, 'project_pm.db')
+    if os.path.exists(db_path):
+        try:
+            import sqlite3
+            conn = sqlite3.connect(db_path)
+            c = conn.cursor()
+            c.execute("SELECT MIN(meeting_date), MAX(meeting_date) FROM meetings")
+            min_date, max_date = c.fetchone()
+            if min_date and max_date:
+                start_date = min_date
+                end_date = max_date
+                print(f"Fetched dynamic date range from DB: {start_date} to {end_date}")
+            conn.close()
+        except Exception as e:
+            print(f"Warning: Could not fetch dynamic date range from DB: {e}")
+
     # Read and update README.md
     if not os.path.exists(readme_path):
         print(f"Error: README.md not found at {readme_path}")
@@ -185,6 +204,17 @@ def main():
             flags=re.DOTALL
         )
         print("Updated Summary of Major Concerns table in README.md")
+
+    # 2. Update dynamic date range
+    pattern_dates = r'(<!-- START_DATES -->).*?(<!-- END_DATES -->)'
+    if re.search(pattern_dates, readme_content, re.DOTALL):
+        readme_content = re.sub(
+            pattern_dates,
+            f"\\1`{start_date}` to `{end_date}`\\2",
+            readme_content,
+            flags=re.DOTALL
+        )
+        print(f"Updated dynamic meeting date range to: {start_date} to {end_date}")
     else:
         # Fallback if comment markers are somehow missing (e.g. if the user deleted them)
         pattern_fallback = r'(### Summary of Major Concerns\n\n).*?(\n---)'
