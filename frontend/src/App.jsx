@@ -1158,6 +1158,45 @@ export default function App() {
                   </p>
                 </div>
               </div>
+
+              <div className="rec-box">
+                <div className="rec-number">4</div>
+                <div className="rec-body">
+                  <h4>Standardize Wall Height Limits &amp; Temporary Bracing Mandates</h4>
+                  <p>
+                    <strong>Finding:</strong> Retrospective data highlights critical exposure items (ID #14) on 4m tall wall stability limits, leading to site safety concerns and structural rework.
+                  </p>
+                  <p className="rec-action">
+                    <strong>Action:</strong> Set a standard panel height cap (3.2m default) and require mandatory temporary wind-bracing designs and structural sign-offs before authorizing custom tall wall manufacturing.
+                  </p>
+                </div>
+              </div>
+
+              <div className="rec-box">
+                <div className="rec-number">5</div>
+                <div className="rec-body">
+                  <h4>Enforce MVP Scope Freezes &amp; Milestone Control</h4>
+                  <p>
+                    <strong>Finding:</strong> Late engineering handovers and uncontrolled design iterations caused a high-severity delivery risk for the June 26th MVP release target (ID #28).
+                  </p>
+                  <p className="rec-action">
+                    <strong>Action:</strong> Implement a mandatory 4-week scope freeze prior to target release dates, restricting architectural adjustments and establishing dedicated DRI progress reviews.
+                  </p>
+                </div>
+              </div>
+
+              <div className="rec-box">
+                <div className="rec-number">6</div>
+                <div className="rec-body">
+                  <h4>Integrate Thermal Sealing &amp; Field Quality Verification</h4>
+                  <p>
+                    <strong>Finding:</strong> Field assembly logs revealed thermal bridging and air-tightness gaps (IDs #12, #18) requiring retroactive onsite sealing.
+                  </p>
+                  <p className="rec-action">
+                    <strong>Action:</strong> Embed factory-level seam insulation QA checks and mandate mockup thermal imaging and blower-door testing prior to volume panel replication.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
           
