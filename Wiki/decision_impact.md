@@ -8,10 +8,10 @@ This analysis matrix traces how strategic and tactical decisions made during pro
 
 | Metric | Value | Description |
 | :--- | :--- | :--- |
-| **Total Decisions Logged** | 57 | Total decisions parsed from minutes |
-| **Decisions with Action Items** | 45 | Decisions successfully linked to &ge; 1 tasks |
-| **Action Coverage Rate** | **78.9%** | Percentage of decisions translated into action items |
-| **Average Action Lag** | **1.9 days** | Avg time to log/assign tasks after a decision is made |
+| **Total Decisions Logged** | 65 | Total decisions parsed from minutes |
+| **Decisions with Action Items** | 52 | Decisions successfully linked to &ge; 1 tasks |
+| **Action Coverage Rate** | **80.0%** | Percentage of decisions translated into action items |
+| **Average Action Lag** | **3.4 days** | Avg time to log/assign tasks after a decision is made |
 
 ---
 
@@ -359,24 +359,80 @@ This analysis matrix traces how strategic and tactical decisions made during pro
 
 | Action Item / Task | Assignee | Initiation Lag | Execution Time | Current Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Verify Mesh Scope & Detail:** Contact structural engineers to clarify if mesh is required globally or locally, and resolve the drafting conflict between Mesh 156 and fiberglass mesh. | Kirsten & Dwayne Jacobs | 0 days (same meeting) | In Progress | Pending |
-| **Test Castellated EPS Concept:** Conduct physical tests on the castellated EPS cutting/gluing approach to evaluate structural impact, void space management, and material savings. | Dwayne Jacobs & Camilo Mogni | 0 days (same meeting) | In Progress | Pending |
+| **Verify Mesh Scope & Detail:** Contact structural engineers to clarify if mesh is required globally or locally, and resolve the drafting conflict between Mesh 156 and fiberglass mesh. | Kirsten & Dwayne Jacobs | 0 days (same meeting) | 65 days | Done |
+| **Test Castellated EPS Concept:** Conduct physical tests on the castellated EPS cutting/gluing approach to evaluate structural impact, void space management, and material savings. | Dwayne Jacobs & Camilo Mogni | 0 days (same meeting) | 65 days | Done |
+| Implement Milestone Reviews: Schedule regular interim reviews with the CEO to align on major project decisions and communicate updates to the team. | Camilo Mogni | 65 days | In Progress | Pending |
+| Arrange reconstructability meeting: Schedule a discussion session regarding fiber reconstructability and design feasibility. | Nicole Vivier | 65 days | In Progress | Pending |
 
 ### Timeline & Scheduling: Lock prototype design specifications. We will proceed with the current EPS roof thickness and design parameters to protect the timeline. *(2026-05-18)*
 
-*No subsequent action items directly matched this decision (executed implicitly or retired).*
+| Action Item / Task | Assignee | Initiation Lag | Execution Time | Current Status |
+| :--- | :--- | :--- | :--- | :--- |
+| Address roof challenges: Consult with engineering and production teams to identify solutions for roof design complexities and web optimization. | Nicole Vivier | 65 days | In Progress | Pending |
 
 ### Costing & Budget: Do not separate BOQ costs. The team agreed that splitting the roof and wall costs within the BOQ is unnecessary for the current high-level review. *(2026-05-18)*
 
 | Action Item / Task | Assignee | Initiation Lag | Execution Time | Current Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Split Citra Costs:** Separate the system costs into distinct wall and roof components for granular tracking. | Yanga Mqhatu | 0 days (same meeting) | In Progress | Pending |
+| **Split Citra Costs:** Separate the system costs into distinct wall and roof components for granular tracking. | Yanga Mqhatu | 0 days (same meeting) | 65 days | Done |
 
 ### Engineering & Structure: Initiate R&D testing on the castellated EPS method and structural wave designs to validate material savings and structural viability for future US models. *(2026-05-18)*
 
 | Action Item / Task | Assignee | Initiation Lag | Execution Time | Current Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Test Castellated EPS Concept:** Conduct physical tests on the castellated EPS cutting/gluing approach to evaluate structural impact, void space management, and material savings. | Dwayne Jacobs & Camilo Mogni | 0 days (same meeting) | In Progress | Pending |
+| **Test Castellated EPS Concept:** Conduct physical tests on the castellated EPS cutting/gluing approach to evaluate structural impact, void space management, and material savings. | Dwayne Jacobs & Camilo Mogni | 0 days (same meeting) | 65 days | Done |
+
+### Timeline & Scheduling: Outcome: The team agreed that milestone review gates must be structured into the project schedule by the PM. *(2026-07-22)*
+
+| Action Item / Task | Assignee | Initiation Lag | Execution Time | Current Status |
+| :--- | :--- | :--- | :--- | :--- |
+| Implement Milestone Reviews: Schedule regular interim reviews with the CEO to align on major project decisions and communicate updates to the team. | Camilo Mogni | 0 days (same meeting) | In Progress | Pending |
+| Arrange reconstructability meeting: Schedule a discussion session regarding fiber reconstructability and design feasibility. | Nicole Vivier | 0 days (same meeting) | In Progress | Pending |
+| Review approvals: Process project bills and vendor invoices to ensure payment continuity. | Camilo Mogni | 0 days (same meeting) | In Progress | Pending |
+
+### Architecture & Concept: Kirsten Wall and Camilo Mogni agreed to establish formal digital sign-off gates prior to generating assembly drawings and running Control, Planning, and Production (CPP) plugins. *(2026-07-22)*
+
+| Action Item / Task | Assignee | Initiation Lag | Execution Time | Current Status |
+| :--- | :--- | :--- | :--- | :--- |
+| Formalize Sign Off Protocol: Develop formal sign-off protocol for production models between engineering and construction divisions as a required gate before assembly drawings. | Camilo Mogni | 0 days (same meeting) | In Progress | Pending |
+| Include design specialists: Involve Kirsten Wall and Alan in early design stages to identify structural and manufacturing complexities. | Camilo Mogni | 0 days (same meeting) | In Progress | Pending |
+
+### Other / General: Centralized project communication protocol established under the Project Manager to manage CEO/executive alignment and eliminate fragmented side discussions. *(2026-07-22)*
+
+*No subsequent action items directly matched this decision (executed implicitly or retired).*
+
+### Timeline & Scheduling: Production unit integration required from project inception across all future phases to ensure constructability and prevent downstream rework. *(2026-07-22)*
+
+| Action Item / Task | Assignee | Initiation Lag | Execution Time | Current Status |
+| :--- | :--- | :--- | :--- | :--- |
+| Formalize Sign Off Protocol: Develop formal sign-off protocol for production models between engineering and construction divisions as a required gate before assembly drawings. | Camilo Mogni | 0 days (same meeting) | In Progress | Pending |
+| Review approvals: Process project bills and vendor invoices to ensure payment continuity. | Camilo Mogni | 0 days (same meeting) | In Progress | Pending |
+
+### Timeline & Scheduling: Standardized project meeting cadence and weekly sprint-based design workshops established at project kickoff. *(2026-07-22)*
+
+| Action Item / Task | Assignee | Initiation Lag | Execution Time | Current Status |
+| :--- | :--- | :--- | :--- | :--- |
+| Setup Meeting Cadence: Define a recurring meeting cadence during the initial project kickoff phase as standing calendar appointments. | Group | 0 days (same meeting) | In Progress | Pending |
+| Define Design Workshops: Establish consistent weekly design workshop times (e.g., Fridays) to ensure cross-functional coordination. | Camilo Mogni | 0 days (same meeting) | In Progress | Pending |
+| Arrange reconstructability meeting: Schedule a discussion session regarding fiber reconstructability and design feasibility. | Nicole Vivier | 0 days (same meeting) | In Progress | Pending |
+
+### Engineering & Structure: Implementation of a mandatory formal production model sign-off gate between engineering and production before generating assembly drawings. *(2026-07-22)*
+
+| Action Item / Task | Assignee | Initiation Lag | Execution Time | Current Status |
+| :--- | :--- | :--- | :--- | :--- |
+| Formalize Sign Off Protocol: Develop formal sign-off protocol for production models between engineering and construction divisions as a required gate before assembly drawings. | Camilo Mogni | 0 days (same meeting) | In Progress | Pending |
+| Address roof challenges: Consult with engineering and production teams to identify solutions for roof design complexities and web optimization. | Nicole Vivier | 0 days (same meeting) | In Progress | Pending |
+
+### Production: Acceptance of mechanical crane truck handling as a core system strategy for heavy element transport, offloading, and erection. *(2026-07-22)*
+
+*No subsequent action items directly matched this decision (executed implicitly or retired).*
+
+### Timeline & Scheduling: Integration of software updates with database-connected incremental numbering for element and panel type identification to resolve volume variance bugs. *(2026-07-22)*
+
+| Action Item / Task | Assignee | Initiation Lag | Execution Time | Current Status |
+| :--- | :--- | :--- | :--- | :--- |
+| Update element codes: Locate all components and reassign the correct element type identification codes using the new software release. | Kirsten | 0 days (same meeting) | In Progress | Pending |
+| Consult ventilation specialists: Engage HVAC experts to evaluate panel integration possibilities and ducting pathways. | Group | 0 days (same meeting) | In Progress | Pending |
 
 ---
 *Note: This matrix is compiled automatically by the PM Agent Environment. It correlates decisions and tasks using chronological proximity and keyword intersection.*

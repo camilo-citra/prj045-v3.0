@@ -8,11 +8,11 @@ This page represents the compiled and aggregated tracking of all action items an
 
 | Metric | Value | Description |
 | :--- | :--- | :--- |
-| **Total Tasks Tracked** | 112 | Total unique tasks identified in minutes |
-| **Completion Rate** | **95.5%** | Percentage of tasks resolved |
-| **Active Tasks** | 5 | Tasks currently Pending or In Progress |
-| **Completed Tasks** | 107 | Tasks successfully closed |
-| **Avg. Lead Time** | **9.7 days** | Average duration from creation to completion |
+| **Total Tasks Tracked** | 125 | Total unique tasks identified in minutes |
+| **Completion Rate** | **89.6%** | Percentage of tasks resolved |
+| **Active Tasks** | 13 | Tasks currently Pending or In Progress |
+| **Completed Tasks** | 112 | Tasks successfully closed |
+| **Avg. Lead Time** | **12.2 days** | Average duration from creation to completion |
 | **Deadline Shifts** | 0 | Times deadlines were updated or shifted |
 
 ---
@@ -30,28 +30,29 @@ This page represents the compiled and aggregated tracking of all action items an
 
 | Assignee | Active Tasks | Completed Tasks | Completion Rate |
 | :--- | :--- | :--- | :--- |
-| Yanga Mqhatu | 2 | 19 | 90.5% |
-| Dwayne Jacobs | 2 | 3 | 60.0% |
-| Etumeleng Maloma | 2 | 0 | 0.0% |
-| Camilo Mogni | 1 | 11 | 91.7% |
-| Kirsten | 1 | 3 | 75.0% |
-| Kofi | 1 | 0 | 0.0% |
+| Camilo Mogni | 6 | 12 | 66.7% |
+| Group | 3 | 0 | 0.0% |
+| Nicole Vivier | 2 | 4 | 66.7% |
+| Yanga Mqhatu | 1 | 21 | 95.5% |
+| Adrien Gesulfo | 1 | 4 | 80.0% |
+| Kirsten | 1 | 4 | 80.0% |
 | All Team Members | 0 | 11 | 100.0% |
-| Nicole Vivier | 0 | 4 | 100.0% |
 | Jacques Kruger | 0 | 1 | 100.0% |
 | Unassigned | 0 | 12 | 100.0% |
 | Adrian Kelly | 0 | 8 | 100.0% |
 | Joshua Nel | 0 | 9 | 100.0% |
 | Daniel Mnthambala | 0 | 7 | 100.0% |
 | Stacey Farrant | 0 | 11 | 100.0% |
+| Dwayne Jacobs | 0 | 5 | 100.0% |
 | Engineering | 0 | 1 | 100.0% |
 | Lindani | 0 | 1 | 100.0% |
-| Adrien Gesulfo | 0 | 4 | 100.0% |
 | Stefan Pienaar | 0 | 5 | 100.0% |
 | Busisiwe Mgwenya | 0 | 2 | 100.0% |
 | Ryno Van Den Berg | 0 | 9 | 100.0% |
 | Architects / Engineers | 0 | 1 | 100.0% |
 | Lana De Jongh | 0 | 4 | 100.0% |
+| Etumeleng Maloma | 0 | 2 | 100.0% |
+| Kofi | 0 | 1 | 100.0% |
 
 
 ---
@@ -60,11 +61,19 @@ This page represents the compiled and aggregated tracking of all action items an
 
 | Task / Action Item | Assignee | Deadline | Created Date | Current Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Verify Mesh Scope & Detail:** Contact structural engineers to clarify if mesh is required globally or locally, and resolve the drafting conflict between Mesh 156 and fiberglass mesh. | Kirsten & Dwayne Jacobs | ASAP | 2026-05-18 | Pending |
-| **Finalize BOQ:** Incorporate the latest notes from structural engineers (Stacey) to finalize the Bill of Quantities. | Yanga Mqhatu & Etumeleng Maloma | End of Week | 2026-05-18 | Pending |
-| **Track Factory Labor:** Monitor factory labor usage daily (from EPS procurement to final quality check) to establish accurate US costing rates. | Etumeleng Maloma & Kofi | Ongoing | 2026-05-18 | Pending |
-| **Test Castellated EPS Concept:** Conduct physical tests on the castellated EPS cutting/gluing approach to evaluate structural impact, void space management, and material savings. | Dwayne Jacobs & Camilo Mogni | TBD | 2026-05-18 | Pending |
-| **Split Citra Costs:** Separate the system costs into distinct wall and roof components for granular tracking. | Yanga Mqhatu | TBD | 2026-05-18 | Pending |
+| Align quantities: Meet to reconcile model takeoff quantities with quantity surveyor measurements. | Yanga Mqhatu & Adrien Gesulfo | 2026-07-24 | 2026-07-22 | Pending |
+| Review approvals: Process project bills and vendor invoices to ensure payment continuity. | Camilo Mogni | 2026-07-25 | 2026-07-22 | Pending |
+| Update element codes: Locate all components and reassign the correct element type identification codes using the new software release. | Kirsten | 2026-07-27 | 2026-07-22 | Pending |
+| Arrange reconstructability meeting: Schedule a discussion session regarding fiber reconstructability and design feasibility. | Nicole Vivier | 2026-07-27 | 2026-07-22 | Pending |
+| Setup Meeting Cadence: Define a recurring meeting cadence during the initial project kickoff phase as standing calendar appointments. | Group | 2026-07-29 | 2026-07-22 | Pending |
+| Review Minutes Template: Examine newly proposed meeting minutes template containing checkbox sign-off features. | Group | 2026-07-31 | 2026-07-22 | Pending |
+| Define Design Workshops: Establish consistent weekly design workshop times (e.g., Fridays) to ensure cross-functional coordination. | Camilo Mogni | 2026-07-31 | 2026-07-22 | Pending |
+| Include design specialists: Involve Kirsten Wall and Alan in early design stages to identify structural and manufacturing complexities. | Camilo Mogni | 2026-07-31 | 2026-07-22 | Pending |
+| Implement Milestone Reviews: Schedule regular interim reviews with the CEO to align on major project decisions and communicate updates to the team. | Camilo Mogni | 2026-08-01 | 2026-07-22 | Pending |
+| Address roof challenges: Consult with engineering and production teams to identify solutions for roof design complexities and web optimization. | Nicole Vivier | 2026-08-03 | 2026-07-22 | Pending |
+| Formalize Sign Off Protocol: Develop formal sign-off protocol for production models between engineering and construction divisions as a required gate before assembly drawings. | Camilo Mogni | 2026-08-05 | 2026-07-22 | Pending |
+| Implement Meeting Register: Research software tools or processes to implement a formal meeting reading register to track acknowledgment of meeting notes. | Camilo Mogni | 2026-08-07 | 2026-07-22 | Pending |
+| Consult ventilation specialists: Engage HVAC experts to evaluate panel integration possibilities and ducting pathways. | Group | 2026-08-10 | 2026-07-22 | Pending |
 
 
 ---
@@ -73,6 +82,11 @@ This page represents the compiled and aggregated tracking of all action items an
 
 | Task / Action Item | Assignee | Date Completed | Lead Time |
 | :--- | :--- | :--- | :--- |
+| **Finalize BOQ:** Incorporate the latest notes from structural engineers (Stacey) to finalize the Bill of Quantities. | Yanga Mqhatu & Etumeleng Maloma | 2026-07-22 | 65 days |
+| **Verify Mesh Scope & Detail:** Contact structural engineers to clarify if mesh is required globally or locally, and resolve the drafting conflict between Mesh 156 and fiberglass mesh. | Kirsten & Dwayne Jacobs | 2026-07-22 | 65 days |
+| **Track Factory Labor:** Monitor factory labor usage daily (from EPS procurement to final quality check) to establish accurate US costing rates. | Etumeleng Maloma & Kofi | 2026-07-22 | 65 days |
+| **Test Castellated EPS Concept:** Conduct physical tests on the castellated EPS cutting/gluing approach to evaluate structural impact, void space management, and material savings. | Dwayne Jacobs & Camilo Mogni | 2026-07-22 | 65 days |
+| **Split Citra Costs:** Separate the system costs into distinct wall and roof components for granular tracking. | Yanga Mqhatu | 2026-07-22 | 65 days |
 | Request Celoxis plan based | Kirsten | 2026-05-18 | 7 days |
 | Clarify exact start and completion dates for MVP boards/roof program with Adam. | Kirsten | 2026-05-18 | 7 days |
 | Send formal email demanding "For Construction" drawings and rejecting "For Information" drawings. | Kirsten | 2026-05-18 | 7 days |
@@ -188,6 +202,19 @@ This page represents the compiled and aggregated tracking of all action items an
 
 | Meeting Date | Task Description | New Status | Assignee | Notes |
 | :--- | :--- | :--- | :--- | :--- |
+| 2026-07-22 | Include design specialists: Involve Kirs... | Pending | Camilo Mogni | Task created |
+| 2026-07-22 | Review approvals: Process project bills ... | Pending | Camilo Mogni | Task created |
+| 2026-07-22 | Consult ventilation specialists: Engage ... | Pending | Group | Task created |
+| 2026-07-22 | Address roof challenges: Consult with en... | Pending | Nicole Vivier | Task created |
+| 2026-07-22 | Align quantities: Meet to reconcile mode... | Pending | Yanga Mqhatu & Adrien Gesulfo | Task created |
+| 2026-07-22 | Arrange reconstructability meeting: Sche... | Pending | Nicole Vivier | Task created |
+| 2026-07-22 | Update element codes: Locate all compone... | Pending | Kirsten | Task created |
+| 2026-07-22 | Formalize Sign Off Protocol: Develop for... | Pending | Camilo Mogni | Task created |
+| 2026-07-22 | Define Design Workshops: Establish consi... | Pending | Camilo Mogni | Task created |
+| 2026-07-22 | Implement Meeting Register: Research sof... | Pending | Camilo Mogni | Task created |
+| 2026-07-22 | Review Minutes Template: Examine newly p... | Pending | Group | Task created |
+| 2026-07-22 | Setup Meeting Cadence: Define a recurrin... | Pending | Group | Task created |
+| 2026-07-22 | Implement Milestone Reviews: Schedule re... | Pending | Camilo Mogni | Task created |
 | 2026-05-18 | **Split Citra Costs:** Separate the syst... | Pending | Yanga Mqhatu | Task created |
 | 2026-05-18 | **Test Castellated EPS Concept:** Conduc... | Pending | Dwayne Jacobs & Camilo Mogni | Task created |
 | 2026-05-18 | **Track Factory Labor:** Monitor factory... | Pending | Etumeleng Maloma & Kofi | Task created |
@@ -195,17 +222,4 @@ This page represents the compiled and aggregated tracking of all action items an
 | 2026-05-18 | **Finalize BOQ:** Incorporate the latest... | Pending | Yanga Mqhatu & Etumeleng Maloma | Task created |
 | 2026-05-11 | Deliver amended BOQ and long-lead item d... | Pending | Ryno Van Den Berg | Task created |
 | 2026-05-11 | Amend existing EPS material order to ens... | Pending | Ryno Van Den Berg | Task created |
-| 2026-05-11 | Send formal email demanding "For Constru... | Pending | Kirsten | Task created |
-| 2026-05-11 | Clarify exact start and completion dates... | Pending | Kirsten | Task created |
-| 2026-05-11 | Request Celoxis plan based... | Pending | Kirsten | Task created |
-| 2026-05-05 | **Finalize & Issue Baseline Program:** O... | Pending | Yanga Mqhatu | Task created |
-| 2026-05-05 | **Initiate RFI Register:** Register know... | Pending | All Team Members | Task created |
-| 2026-05-05 | **Issue Rev 0 Drawings:** Print and offi... | Pending | Stacey Farrant | Task created |
-| 2026-05-05 | **Adjust Program Sequencing:** Minor twe... | Pending | Camilo Mogni | Task created |
-| 2026-05-05 | **Specify Curing Times in QM Docs:** Doc... | Pending | Daniel Mnthambala | Task created |
-| 2026-05-05 | **Issue Critical Long Lead Schedule:** C... | Pending | Yanga Mqhatu | Task created |
-| 2026-05-05 | **Review BoQ Baseline:** Review the issu... | Pending | Daniel Mnthambala | Task created |
-| 2026-05-05 | **Issue Updated BoQ:** Distribute the up... | Pending | Yanga Mqhatu | Task created |
-| 2026-05-05 | **Develop Project-Specific QC:** Meet wi... | Pending | Ryno Van Den Berg | Task created |
-| 2026-05-05 | **Share Generic QC Checklists:** Email t... | Pending | Stacey Farrant | Task created |
 

@@ -19,7 +19,7 @@ Welcome to the **prj045 (Wimberley Model Home)** Project Knowledge Environment. 
 
 ## Raw Ingestion Timeline
 
-Currently, the project knowledge environment contains **17 meetings** processed from `2025-12-11` to `2026-05-18`:
+Currently, the project knowledge environment contains **18 meetings** processed from `2025-12-11` to `2026-07-22`:
 
 - Meeting Kick-off: `2025-12-11`
 - Management Meeting: `2026-01-22`

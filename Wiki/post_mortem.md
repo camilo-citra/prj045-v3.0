@@ -172,6 +172,34 @@ This register compiles key project issues, problems, root causes, and learnings 
 - **Action Item Status**: **Pending**
 - **Severity**: How Bad = 2, Impact = 2 (Overall Score = 4)
 
+### Production team experienced severe workload pressu... *(2026-07-22)*
+
+- **Description**: Production team experienced severe workload pressure and rework during assembly drawing creation. **
+- **Assumed Root Causes**: Late onboarding of the production unit after architectural and structural engineering coordination was already finalized. **
+- **Proposed Measures (Prevention)**: Involve production specialists from project kickoff to model concepts and review constructability concurrently.
+- **Specific Action Item**: Implement Milestone Reviews: Schedule regular interim reviews with the CEO to align on major project decisions and communicate updates to the team. *([Raw Minutes](file:///Users/camilomogni/Library/CloudStorage/GoogleDrive-camilo.mogni@citra.build/My%20Drive/prj045_First_Home_US/prj045/Raw/prj045 Prototype 1_PM_Meeting minutes 23.md))*
+- **Accountable Person**: Camilo Mogni
+- **Action Item Status**: **Pending**
+- **Severity**: How Bad = 2, Impact = 2 (Overall Score = 4)
+
+### Panel identification codes output inconsistently b... *(2026-07-22)*
+
+- **Description**: Panel identification codes output inconsistently by software during production export. **
+- **Assumed Root Causes**: Volume rounding variances and improper profile ID nesting during nest-and-cut website exports. **
+- **Proposed Measures (Prevention)**: Deploy updated software release with database-connected incremental numbering for elements and panels.
+- **Specific Action Item**: Update element codes: Locate all components and reassign the correct element type identification codes using the new software release. *([Raw Minutes](file:///Users/camilomogni/Library/CloudStorage/GoogleDrive-camilo.mogni@citra.build/My%20Drive/prj045_First_Home_US/prj045/Raw/prj045 Prototype 1_PM_Meeting minutes 23.md))*
+- **Accountable Person**: Kirsten
+- **Action Item Status**: **Pending**
+- **Severity**: How Bad = 2, Impact = 2 (Overall Score = 4)
+
+### [Occurrence of Risk #13] Five panels damaged durin... *(2026-07-22)*
+
+- **Description**: [Occurrence of Risk #13] Five panels damaged during transit from factory to site. **
+- **Assumed Root Causes**: Excessive panel weight, web flexing, and reliance on manual offloading methods. **
+- **Proposed Measures (Prevention)**: Consolidated with Risk #13. Mitigated via crane trucks for mechanical offloading/erection and kayak-style storage racks.
+- **Status**: Resolved / Implemented implicitly in meeting *([Raw Minutes](file:///Users/camilomogni/Library/CloudStorage/GoogleDrive-camilo.mogni@citra.build/My%20Drive/prj045_First_Home_US/prj045/Raw/prj045 Prototype 1_PM_Meeting minutes 23.md))*
+- **Severity**: How Bad = 2, Impact = 2 (Overall Score = 4)
+
 ## Timeline & Scheduling
 
 ### The impending delivery of the structural design (A... *(2026-03-24)*
@@ -239,6 +267,16 @@ This register compiles key project issues, problems, root causes, and learnings 
 - **Proposed Measures (Prevention)**: Ryno is bypassing the wait and amending the existing EPS order to ensure sufficient MVP coverage immediately.
 - **Specific Action Item**: Amend existing EPS material order to ensure sufficient coverage for the MVP. *([Raw Minutes](file:///Users/camilomogni/Library/CloudStorage/GoogleDrive-camilo.mogni@citra.build/My%20Drive/prj045_First_Home_US/prj045/Raw/prj045 Prototype 1_PM_Meeting minutes 16.md))*
 - **Accountable Person**: Ryno Van Den Berg
+- **Action Item Status**: **Pending**
+- **Severity**: How Bad = 2, Impact = 2 (Overall Score = 4)
+
+### [Occurrence of Risk #14] Late change in beam const... *(2026-07-22)*
+
+- **Description**: [Occurrence of Risk #14] Late change in beam construction sequence required rework on production models and cutting schedules. **
+- **Assumed Root Causes**: Disconnected discussions with executive leadership without PM-centralized alignment or early detailed construction programs. **
+- **Proposed Measures (Prevention)**: Consolidated with Risk #14. Mitigated via centralizing all scope discussions through the PM and introducing CEO milestone review gates.
+- **Specific Action Item**: Implement Milestone Reviews: Schedule regular interim reviews with the CEO to align on major project decisions and communicate updates to the team. *([Raw Minutes](file:///Users/camilomogni/Library/CloudStorage/GoogleDrive-camilo.mogni@citra.build/My%20Drive/prj045_First_Home_US/prj045/Raw/prj045 Prototype 1_PM_Meeting minutes 23.md))*
+- **Accountable Person**: Camilo Mogni
 - **Action Item Status**: **Pending**
 - **Severity**: How Bad = 2, Impact = 2 (Overall Score = 4)
 

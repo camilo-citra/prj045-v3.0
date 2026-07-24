@@ -87,17 +87,17 @@ The session systematically evaluated high-impact challenges and operational bott
 
 | Risk Name | Description | Mitigation |
 | :---- | :---- | :---- |
-| Panel Transport Breakage (High) | Heavy roof and wall panels experiencing cracking and structural damage during transport and handling. | Deploy crane trucks for mechanical handling and implement trolley/rack storage systems to protect panels. |
-| Unaligned CEO Sequence Changes (High) | Late-stage changes to construction sequences causing rework in cutting schedules and assembly models. | Schedule formal PM-led milestone reviews with executive leadership and enforce centralized communication protocols. |
+| Panel Transport Breakage (High) | Heavy roof and wall panels experiencing cracking and structural damage during transport and handling. (Occurred: 5 panels damaged during transit, logged as Concern #30). | Deploy crane trucks for mechanical handling and implement trolley/rack storage systems to protect panels. |
+| Unaligned CEO Sequence Changes (High) | Late-stage changes to construction sequences causing rework in cutting schedules and assembly models. (Occurred: Late beam sequence changes required drawing rework, logged as Concern #27). | Schedule formal PM-led milestone reviews with executive leadership and enforce centralized communication protocols. |
 | Unengineered Roof Web Complexity (Medium) | Oversized 10mm thick webs with sharp notches invite cracking, increase material costs, and impede HVAC routing. | Value-engineer roof panels using castellated beam concepts and involve HVAC specialists early in design sprints. |
 | Unacknowledged Information Gates (Low) | Critical design updates and meeting decisions unread by key team members leading to execution gaps. | Deploy digital reading registers and checkbox sign-off templates for meeting minutes and production gates. |
 
 ## **Issue Register**
 
-* Issue: Late change in beam construction sequence required rework on production models and cutting schedules. **Root Cause**: Disconnected discussions with executive leadership without PM-centralized alignment or early detailed construction programs. **Proposed Solution**: Centralize all scope discussions through the Project Manager and introduce interim CEO milestone review gates.  
+* Issue: [Occurrence of Risk #14] Late change in beam construction sequence required rework on production models and cutting schedules. **Root Cause**: Disconnected discussions with executive leadership without PM-centralized alignment or early detailed construction programs. **Proposed Solution**: Consolidated with Risk #14. Mitigated via centralizing all scope discussions through the PM and introducing CEO milestone review gates.  
 * Issue: Production team experienced severe workload pressure and rework during assembly drawing creation. **Root Cause**: Late onboarding of the production unit after architectural and structural engineering coordination was already finalized. **Proposed Solution**: Involve production specialists from project kickoff to model concepts and review constructability concurrently.  
 * Issue: Panel identification codes output inconsistently by software during production export. **Root Cause**: Volume rounding variances and improper profile ID nesting during nest-and-cut website exports. **Proposed Solution**: Deploy updated software release with database-connected incremental numbering for elements and panels.  
-* Issue: Five panels damaged during transit from factory to site. **Root Cause**: Excessive panel weight, web flexing, and reliance on manual offloading methods. **Proposed Solution**: Procure crane trucks for mechanical offloading/erection and utilize kayak-style storage racks during transit.
+* Issue: [Occurrence of Risk #13] Five panels damaged during transit from factory to site. **Root Cause**: Excessive panel weight, web flexing, and reliance on manual offloading methods. **Proposed Solution**: Consolidated with Risk #13. Mitigated via crane trucks for mechanical offloading/erection and kayak-style storage racks.
 
 ## **Action Items**
 
