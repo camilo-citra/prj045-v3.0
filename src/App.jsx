@@ -18,11 +18,13 @@ import {
   Layers,
   HelpCircle,
   Percent,
-  Gauge
+  Gauge,
+  ShieldAlert
 } from 'lucide-react';
 import { parseMeetingSummary } from './parser';
 import { PRE_COMPILED_MEETINGS, PROJECT_TEAM } from './meetingsData';
 import citraLogoWhite from './assets/citra_logo_white.png';
+import PostmortemView from './PostmortemView.jsx';
 
 // Normalize risk metrics to number
 const parseRiskMetric = (val) => {
@@ -1270,6 +1272,9 @@ export default function App() {
           <button className={`nav-item ${activeTab === 'registers' ? 'active' : ''}`} onClick={() => handleTabChange('registers')}>
             <Database /> Registers Ledger
           </button>
+          <button className={`nav-item ${activeTab === 'postmortem' ? 'active' : ''}`} onClick={() => handleTabChange('postmortem')}>
+            <ShieldAlert /> Postmortem Report
+          </button>
           <button className={`nav-item ${activeTab === 'upload' ? 'active' : ''}`} onClick={() => handleTabChange('upload')}>
             <Upload /> Ingest Summary
           </button>
@@ -1296,6 +1301,7 @@ export default function App() {
               {activeTab === 'cost' && 'Cost EAC Audit'}
               {activeTab === 'forecasting' && 'Linear Forecast Analytics'}
               {activeTab === 'registers' && 'Consolidated Registers Ledger'}
+              {activeTab === 'postmortem' && 'Postmortem & Learnings Retrospective'}
               {activeTab === 'upload' && 'Raw Meeting Summary Ingestion'}
             </h1>
             <p id="page-subtitle">
@@ -1908,6 +1914,13 @@ export default function App() {
                   )}
                 </div>
               </div>
+            </div>
+          )}
+
+          {/* TAB 7: POSTMORTEM REPORT */}
+          {activeTab === 'postmortem' && (
+            <div className="tab-pane active">
+              <PostmortemView />
             </div>
           )}
 
