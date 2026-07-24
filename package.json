@@ -1,7 +1,7 @@
 {
-  "name": "prj045-postmortem-root",
+  "name": "prj045-v3.0",
   "version": "1.0.0",
-  "description": "Root orchestrator for prj045 Postmortem & Learnings Retrospective",
+  "description": "Root orchestrator for prj045 v3.0 - Project Knowledge & Decision Retrospective",
   "private": true,
   "scripts": {
     "install:all": "npm install && npm install --prefix backend && npm install --prefix frontend",
