@@ -105,16 +105,16 @@ The session systematically evaluated high-impact challenges and operational bott
 | :---- | :---- | :---- | :---- | :---- |
 | ACT-001 | Implement Milestone Reviews: Schedule regular interim reviews with the CEO to align on major project decisions and communicate updates to the team. | Camilo Mogni | 2026-08-01 | Pending |
 | ACT-002 | Setup Meeting Cadence: Define a recurring meeting cadence during the initial project kickoff phase as standing calendar appointments. | Group | 2026-07-29 | Pending |
-| ACT-003 | Review Minutes Template: Examine newly proposed meeting minutes template containing checkbox sign-off features. | Group | 2026-07-31 | Pending |
+| ACT-003 | Review Minutes Template: Examine newly proposed meeting minutes template containing checkbox sign-off features. | Group | 2026-07-31 | Closed |
 | ACT-004 | Implement Meeting Register: Research software tools or processes to implement a formal meeting reading register to track acknowledgment of meeting notes. | Camilo Mogni | 2026-08-07 | Pending |
 | ACT-005 | Define Design Workshops: Establish consistent weekly design workshop times (e.g., Fridays) to ensure cross-functional coordination. | Camilo Mogni | 2026-07-31 | Pending |
 | ACT-006 | Formalize Sign Off Protocol: Develop formal sign-off protocol for production models between engineering and construction divisions as a required gate before assembly drawings. | Camilo Mogni | 2026-08-05 | Pending |
 | ACT-007 | Update element codes: Locate all components and reassign the correct element type identification codes using the new software release. | Kirsten Wall | 2026-07-27 | Pending |
 | ACT-008 | Arrange reconstructability meeting: Schedule a discussion session regarding fiber reconstructability and design feasibility. | Nicole Vivier | 2026-07-27 | Closed |
-| ACT-009 | Align quantities: Meet to reconcile model takeoff quantities with quantity surveyor measurements. | Yanga Mqhatu, Adrien Gesulfo | 2026-07-24 | Pending |
+| ACT-009 | Align quantities: Meet to reconcile model takeoff quantities with quantity surveyor measurements. | Yanga Mqhatu, Adrien Gesulfo | 2026-07-24 | Closed |
 | ACT-010 | Address roof challenges: Consult with engineering and production teams to identify solutions for roof design complexities and web optimization. | Nicole Vivier | 2026-08-03 | Closed |
 | ACT-011 | Consult ventilation specialists: Engage HVAC experts to evaluate panel integration possibilities and ducting pathways. | Group | 2026-08-10 | Pending |
-| ACT-012 | Review approvals: Process project bills and vendor invoices to ensure payment continuity. | Camilo Mogni | 2026-07-25 | Pending |
+| ACT-012 | Review approvals: Process project bills and vendor invoices to ensure payment continuity. | Camilo Mogni | 2026-07-25 | Closed |
 | ACT-013 | Include design specialists: Involve Kirsten Wall and Alan in early design stages to identify structural and manufacturing complexities. | Camilo Mogni | 2026-07-31 | Closed |
 
 ## **Dependency Register**

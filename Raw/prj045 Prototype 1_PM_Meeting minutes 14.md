@@ -69,13 +69,13 @@ The team reviewed the preliminary production model, focusing heavily on resolvin
 | **Check MK2 Process:** Verify Mark 2 plaster continuity details with the site team and confirm the EPS removal process. | Nicole Vivier | ASAP | Closed |
 | **Review Sealant Specs:** Confirm if the selected sealant can handle the 20mm gap tolerance. | Daniel Mnthambala | ASAP | Closed |
 | **Supply Beam Detail:** Provide connection details for the cladding soffit section underneath the T-beam to facilitate drop-in assembly. | Daniel Mnthambala, Lana de Jongh | ASAP | Closed |
-| **Adjust Webs Geometry:** Resolve geometry adjustments for the 30mm dropped beam. | Lana de Jongh | ASAP | Pending |
+| **Adjust Webs Geometry:** Resolve geometry adjustments for the 30mm dropped beam. | Lana de Jongh | ASAP | Closed |
 | **Send Photos:** Share reference photos detailing cracks observed on the US mockup corners. | Adrian Kelly | ASAP | Closed |
-| **Confirm Plaster Allowance:** Check drawings to ensure a 10mm plaster allowance underneath the concrete beam. | Lana de Jongh | ASAP | Pending |
+| **Confirm Plaster Allowance:** Check drawings to ensure a 10mm plaster allowance underneath the concrete beam. | Lana de Jongh | ASAP | Closed |
 | **Issue Lintel/Beam Drawings:** Update and issue drawings adjusting the steel beam height above windows and extending the vertical web in the lintel. | Lana de Jongh, Daniel Mnthambala | ASAP | Closed |
 | **Update Model:** Issue the updated production model to reflect all discussed structural and joint changes. | Stacey Farrant | ASAP | Closed |
 | **Issue Electricals:** Issue non-loadbearing wall drawings accommodating the 3-4 electrical boxes. | Adrian Kelly | ASAP | Closed |
-| **Revise Joint Detail:** Update the T-top beam joint detail (place double mouth on the concrete beam side). | Daniel Mnthambala | ASAP | Pending |
+| **Revise Joint Detail:** Update the T-top beam joint detail (place double mouth on the concrete beam side). | Daniel Mnthambala | ASAP | Closed |
 
 ## **6\. Action Items from construction catch up(Task List)**
 

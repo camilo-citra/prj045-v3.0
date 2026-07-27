@@ -74,7 +74,7 @@ This meeting marked the critical transition from the design phase to the executi
 | Task / Action Item | Assignee(s) | Deadline | Status |
 | :---- | :---- | :---- | :---- |
 | **Share Generic QC Checklists:** Email the Google Drive link for existing QC checklists to the team. | Stacey Farrant | ASAP | Closed |
-| **Develop Project-Specific QC:** Meet with Tea (Engineering) to convert generic checklists into project-specific tolerances. | Ryno Van Den Berg | ASAP | Pending |
+| **Develop Project-Specific QC:** Meet with Tea (Engineering) to convert generic checklists into project-specific tolerances. | Ryno Van Den Berg | ASAP | Closed |
 | **Issue Updated BoQ:** Distribute the updated Bill of Quantities for team review. | Yanga / Construction | May 8, 2026 | Closed |
 | **Review BoQ Baseline:** Review the issued BoQ for missing/overpriced elements to establish the cost baseline. | Daniel Mnthambala / Arch / Eng | Following BoQ Issue | Closed |
 | **Issue Critical Long Lead Schedule:** Create and distribute the schedule identifying critical procurement paths (e.g., steel, connection details). | Construction (Yanga/Dwayne/Ryno) | May 8, 2026 | Closed |

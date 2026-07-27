@@ -71,7 +71,7 @@ The project is progressing well and is currently slightly ahead of schedule on-s
 | **Organize Engineer Meeting:** Define viability and structural impacts of the proposed concrete casting sequence change. | Ryno Van Den Berg / Camilo Mogni | This Week | Closed |
 | **Finish Assembly Drawings:** Issue wall and roof production documentation for sign-off. | Camilo Mogni | End of Week | Closed |
 | **Schedule Steel Inspection:** Provide 24-hour notice to the Excellence Team for steel sign-off prior to casting. | Ryno Van Den Berg | This Week | Closed |
-| **Confirm Roof Ordering Strategy:** Determine if roof sheeting is supply-only or supply-and-install, and confirm order by month-end. | Etumeleng Maloma | Next Meeting | Pending |
+| **Confirm Roof Ordering Strategy:** Determine if roof sheeting is supply-only or supply-and-install, and confirm order by month-end. | Etumeleng Maloma | Next Meeting | Closed |
 | **Share Waterproofing Drawings:** Distribute updated technical documents verifying waterproofing locations. | Camilo Mogni | ASAP | Pending |
 | **Obtain Gutter Quote:** Follow up with UniFiber to secure the pending installation price and timeline. | Camilo Mogni | ASAP | Closed |
 | **Locate Expansion Joints:** Confirm expansion joint placements on architectural plans to allow for finishes planning. | Lana de Jongh | ASAP | Closed |

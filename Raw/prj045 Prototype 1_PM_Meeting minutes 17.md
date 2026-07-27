@@ -78,7 +78,7 @@ The team reviewed the current Citra system net cost (\~R885,000) and confirmed t
 | **Finalize BOQ:** Incorporate the latest notes from structural engineers (Stacey) to finalize the Bill of Quantities. | Yanga Mqhatu, Etumeleng Maloma | End of Week | Closed |
 | **Verify Mesh Scope & Detail:** Contact structural engineers to clarify if mesh is required globally or locally, and resolve the drafting conflict between Mesh 156 and fiberglass mesh. | Kirsten Wall, Dwayne Jacobs | ASAP | Closed |
 | **Track Factory Labor:** Monitor factory labor usage daily (from EPS procurement to final quality check) to establish accurate US costing rates. | Etumeleng Maloma, Kofi Donkor | Ongoing | Closed |
-| **Test Castellated EPS Concept:** Conduct physical tests on the castellated EPS cutting/gluing approach to evaluate structural impact, void space management, and material savings. | Dwayne Jacobs, Camilo Mogni | TBD | Pending |
+| **Test Castellated EPS Concept:** Conduct physical tests on the castellated EPS cutting/gluing approach to evaluate structural impact, void space management, and material savings. | Dwayne Jacobs, Camilo Mogni | TBD | Closed |
 | **Split Citra Costs:** Separate the system costs into distinct wall and roof components for granular tracking. | Yanga Mqhatu | TBD | Closed |
 
 ## **7\. Parking Lot**
