@@ -66,27 +66,27 @@ The team reviewed the preliminary production model, focusing heavily on resolvin
 
 | Task / Action Item | Assignee(s) | Deadline | Status |
 | :---- | :---- | :---- | :---- |
-| **Check MK2 Process:** Verify Mark 2 plaster continuity details with the site team and confirm the EPS removal process. | Nicole Vivier | ASAP | Pending |
-| **Review Sealant Specs:** Confirm if the selected sealant can handle the 20mm gap tolerance. | Daniel Mnthambala | ASAP | Pending |
-| **Supply Beam Detail:** Provide connection details for the cladding soffit section underneath the T-beam to facilitate drop-in assembly. | Daniel Mnthambala, Lana de Jongh | ASAP | Pending |
-| **Adjust Webs Geometry:** Resolve geometry adjustments for the 30mm dropped beam. | Lana de Jongh | ASAP | Pending |
-| **Send Photos:** Share reference photos detailing cracks observed on the US mockup corners. | Adrian Kelly | ASAP | Pending |
-| **Confirm Plaster Allowance:** Check drawings to ensure a 10mm plaster allowance underneath the concrete beam. | Lana de Jongh | ASAP | Pending |
-| **Issue Lintel/Beam Drawings:** Update and issue drawings adjusting the steel beam height above windows and extending the vertical web in the lintel. | Lana de Jongh, Daniel Mnthambala | ASAP | Pending |
-| **Update Model:** Issue the updated production model to reflect all discussed structural and joint changes. | Stacey Farrant | ASAP | Pending |
-| **Issue Electricals:** Issue non-loadbearing wall drawings accommodating the 3-4 electrical boxes. | Adrian Kelly | ASAP | Pending |
-| **Revise Joint Detail:** Update the T-top beam joint detail (place double mouth on the concrete beam side). | Daniel Mnthambala | ASAP | Pending |
+| **Check MK2 Process:** Verify Mark 2 plaster continuity details with the site team and confirm the EPS removal process. | Nicole Vivier | ASAP | Closed |
+| **Review Sealant Specs:** Confirm if the selected sealant can handle the 20mm gap tolerance. | Daniel Mnthambala | ASAP | Closed |
+| **Supply Beam Detail:** Provide connection details for the cladding soffit section underneath the T-beam to facilitate drop-in assembly. | Daniel Mnthambala, Lana de Jongh | ASAP | Closed |
+| **Adjust Webs Geometry:** Resolve geometry adjustments for the 30mm dropped beam. | Lana de Jongh | ASAP | Closed |
+| **Send Photos:** Share reference photos detailing cracks observed on the US mockup corners. | Adrian Kelly | ASAP | Closed |
+| **Confirm Plaster Allowance:** Check drawings to ensure a 10mm plaster allowance underneath the concrete beam. | Lana de Jongh | ASAP | Closed |
+| **Issue Lintel/Beam Drawings:** Update and issue drawings adjusting the steel beam height above windows and extending the vertical web in the lintel. | Lana de Jongh, Daniel Mnthambala | ASAP | Closed |
+| **Update Model:** Issue the updated production model to reflect all discussed structural and joint changes. | Stacey Farrant | ASAP | Closed |
+| **Issue Electricals:** Issue non-loadbearing wall drawings accommodating the 3-4 electrical boxes. | Adrian Kelly | ASAP | Closed |
+| **Revise Joint Detail:** Update the T-top beam joint detail (place double mouth on the concrete beam side). | Daniel Mnthambala | ASAP | Closed |
 
 ## **6\. Action Items from construction catch up(Task List)**
 
 | Task / Action Item | Assignee(s) | Deadline | Status |
 | :---- | :---- | :---- | :---- |
-| Send project planning program screenshot or export from Candy | Yanga Mqhatu | May 4, 2026 (COB) | Pending |
-| Review the Bill of Quantities (BOQ) and send to Camilo for approval | Yanga Mqhatu | May 4, 2026 | Pending |
-| Finalize Quality Control policies and SOPs with engineers | Ryno Van Den Berg | 2 weeks before construction | In Progress |
-| Send complete construction planning bundle (timeline/methodology) | Yanga Mqhatu / Ryno | Early Next Week | Pending |
-| Print hard copy construction drawings to scale and issue with register | Camilo Mogni | May 4, 2026 | Pending |
-| Schedule & conduct cost tracking methodology & template review | Yanga Mqhatu / Camilo | May 4, 2026 (3:00 PM) | Pending |
+| Send project planning program screenshot or export from Candy | Yanga Mqhatu | May 4, 2026 (COB) | Closed |
+| Review the Bill of Quantities (BOQ) and send to Camilo for approval | Yanga Mqhatu | May 4, 2026 | Closed |
+| Finalize Quality Control policies and SOPs with engineers | Ryno Van Den Berg | 2 weeks before construction | Closed |
+| Send complete construction planning bundle (timeline/methodology) | Yanga Mqhatu / Ryno | Early Next Week | Closed |
+| Print hard copy construction drawings to scale and issue with register | Camilo Mogni | May 4, 2026 | Closed |
+| Schedule & conduct cost tracking methodology & template review | Yanga Mqhatu / Camilo | May 4, 2026 (3:00 PM) | Closed |
 
 ## **7\. Parking Lot**
 

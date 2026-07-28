@@ -21,6 +21,7 @@ import {
   Code,
   Sparkles
 } from 'lucide-react';
+import peopleRaw from '../Wiki/people.md?raw';
 
 const PREDEFINED_AREAS = [
   'Architecture & Concept',
@@ -30,6 +31,44 @@ const PREDEFINED_AREAS = [
   'Timeline & Scheduling',
   'Other / General'
 ];
+
+function parsePeopleFromMarkdown(mdContent) {
+  if (!mdContent) return [];
+  const lines = mdContent.split('\n');
+  const people = [];
+  const genericGroups = ['group', 'all team members', 'architects / engineers', 'engineering', 'project team'];
+  let inTable = false;
+
+  for (const line of lines) {
+    if (line.includes('| Member Name |')) {
+      inTable = true;
+      continue;
+    }
+    if (inTable) {
+      if (line.trim().startsWith('| :---') || line.trim().startsWith('|---')) continue;
+      if (!line.trim().startsWith('|')) break;
+      const parts = line.split('|');
+      if (parts.length >= 2) {
+        let rawName = parts[1].trim().replace(/\*\*/g, '').trim();
+        if (!rawName) continue;
+
+        // Split joint pairings (e.g., "Yanga Mqhatu & Adrien Gesulfo") into individual people
+        const names = rawName.split('&').map(n => n.trim()).filter(Boolean);
+
+        for (const name of names) {
+          const lower = name.toLowerCase();
+          if (genericGroups.includes(lower)) continue;
+          if (!people.includes(name)) {
+            people.push(name);
+          }
+        }
+      }
+    }
+  }
+  return people.sort((a, b) => a.localeCompare(b));
+}
+
+const PEOPLE_OPTIONS = parsePeopleFromMarkdown(peopleRaw);
 
 // Extracted directly from backend/project_pm.db (27 records)
 const INITIAL_POSTMORTEM_DATA = [
@@ -79,6 +118,7 @@ export default function PostmortemView() {
   // Drawer Form State
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [editingId, setEditingId] = useState(null);
+  const [isCustomPerson, setIsCustomPerson] = useState(false);
 
   // Form Fields State
   const [formData, setFormData] = useState({
@@ -138,6 +178,7 @@ export default function PostmortemView() {
 
   const handleOpenNew = () => {
     setEditingId(null);
+    setIsCustomPerson(false);
     setFormData({
       area: PREDEFINED_AREAS[0],
       concern: '',
@@ -155,6 +196,8 @@ export default function PostmortemView() {
 
   const handleOpenEdit = (item) => {
     setEditingId(item.id);
+    const person = item.accountable_person || '';
+    setIsCustomPerson(Boolean(person && !PEOPLE_OPTIONS.includes(person)));
     setFormData({
       area: item.area,
       concern: item.concern,
@@ -164,7 +207,7 @@ export default function PostmortemView() {
       root_causes: item.root_causes || '',
       proposed_measures: item.proposed_measures || '',
       action_items: item.action_items || '',
-      accountable_person: item.accountable_person || '',
+      accountable_person: person,
       status: item.status || 'Pending'
     });
     setDrawerOpen(true);
@@ -442,7 +485,50 @@ export default function PostmortemView() {
               </div>
               <div>
                 <label style={{ display: 'block', fontSize: '0.8rem', color: '#94a3b8', marginBottom: '4px' }}>Accountable Person (DRI)</label>
-                <input type="text" value={formData.accountable_person} onChange={(e) => setFormData({ ...formData, accountable_person: e.target.value })} style={{ width: '100%', padding: '0.5rem', background: '#1e293b', color: '#fff', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px' }} />
+                {!isCustomPerson ? (
+                  <div style={{ display: 'flex', gap: '8px' }}>
+                    <select 
+                      value={PEOPLE_OPTIONS.includes(formData.accountable_person) ? formData.accountable_person : (formData.accountable_person ? '__custom_val__' : '')} 
+                      onChange={(e) => {
+                        if (e.target.value === '__custom__') {
+                          setIsCustomPerson(true);
+                        } else if (e.target.value === '__custom_val__') {
+                          // Keep existing custom value
+                        } else {
+                          setFormData({ ...formData, accountable_person: e.target.value });
+                        }
+                      }} 
+                      style={{ width: '100%', padding: '0.5rem', background: '#1e293b', color: '#fff', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px' }}
+                    >
+                      <option value="">-- Select Accountable Person --</option>
+                      {PEOPLE_OPTIONS.map(person => (
+                        <option key={person} value={person}>{person}</option>
+                      ))}
+                      {formData.accountable_person && !PEOPLE_OPTIONS.includes(formData.accountable_person) && (
+                        <option value="__custom_val__">{formData.accountable_person} (Current)</option>
+                      )}
+                      <option value="__custom__">+ Enter Custom Name...</option>
+                    </select>
+                  </div>
+                ) : (
+                  <div style={{ display: 'flex', gap: '8px' }}>
+                    <input 
+                      type="text" 
+                      value={formData.accountable_person} 
+                      onChange={(e) => setFormData({ ...formData, accountable_person: e.target.value })} 
+                      placeholder="Enter custom accountable person..."
+                      style={{ flex: 1, padding: '0.5rem', background: '#1e293b', color: '#fff', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px' }} 
+                    />
+                    <button 
+                      type="button" 
+                      onClick={() => setIsCustomPerson(false)}
+                      style={{ padding: '0.5rem 0.75rem', background: 'rgba(255,255,255,0.1)', color: '#94a3b8', border: 'none', borderRadius: '6px', cursor: 'pointer', fontSize: '0.8rem' }}
+                      title="Select from list"
+                    >
+                      Select List
+                    </button>
+                  </div>
+                )}
               </div>
               <div>
                 <label style={{ display: 'block', fontSize: '0.8rem', color: '#94a3b8', marginBottom: '4px' }}>Status</label>

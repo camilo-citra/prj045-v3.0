@@ -74,14 +74,14 @@ The design for Prototype 1 is officially frozen, shifting the project into the p
 
 | Task / Action Item | Assignee(s) | Deadline | Status |
 | :---- | :---- | :---- | :---- |
-| **Review Engineering Package:** Generate questions/clarifications regarding missing details (e.g., web-to-beam connections) and present them. | Ryno Van Den Berg | April 17, 2026 | Pending |
-| **Cost Production Tracking:** Implement a measurement plan during production to calculate time, waste, and exact material usage. | Yanga Mahatu | Ongoing | Pending |
-| **R\&D Priority Alignment:** Meet with Jared to discuss the priority program sequence and lab testing requirements to avoid factory clashes. | Ryno Van Den Berg | April 16, 2026 | Pending |
-| **Procurement Workflow:** Finalize the budget holder and set up the 3-person approval workflow for "Wimberly Prototypes" in Zero/Max. | Camilo Mogni | ASAP | Pending |
-| **Distribute BoQ:** Distribute the detailed, updated Bill of Quantities incorporating actual supplier quotes. | Ryno / QS Team | May 8, 2026 | Pending |
-| **Review Costing:** Review the distributed project BoQ and provide necessary feedback. | Architects / Engineers | Post-May 8 | Pending |
-| **Acquire QC Policies:** Request the Excellence Department to issue the relevant QC policies and SOPs specific to this project. | Ryno Van Den Berg | ASAP | Pending |
-| **Define Hold Points:** Consult with TA and Dan to determine the specific inspection intervals and hold points required for the structure. | Ryno Van Den Berg | ASAP | Pending |
+| **Review Engineering Package:** Generate questions/clarifications regarding missing details (e.g., web-to-beam connections) and present them. | Ryno Van Den Berg | April 17, 2026 | Closed |
+| **Cost Production Tracking:** Implement a measurement plan during production to calculate time, waste, and exact material usage. | Yanga Mahatu | Ongoing | Closed |
+| **R\&D Priority Alignment:** Meet with Jared to discuss the priority program sequence and lab testing requirements to avoid factory clashes. | Ryno Van Den Berg | April 16, 2026 | Closed |
+| **Procurement Workflow:** Finalize the budget holder and set up the 3-person approval workflow for "Wimberly Prototypes" in Zero/Max. | Camilo Mogni | ASAP | Closed |
+| **Distribute BoQ:** Distribute the detailed, updated Bill of Quantities incorporating actual supplier quotes. | Ryno / QS Team | May 8, 2026 | Closed |
+| **Review Costing:** Review the distributed project BoQ and provide necessary feedback. | Architects / Engineers | Post-May 8 | Closed |
+| **Acquire QC Policies:** Request the Excellence Department to issue the relevant QC policies and SOPs specific to this project. | Ryno Van Den Berg | ASAP | Closed |
+| **Define Hold Points:** Consult with TA and Dan to determine the specific inspection intervals and hold points required for the structure. | Ryno Van Den Berg | ASAP | Closed |
 
 ### **7\. Parking Lot**
 

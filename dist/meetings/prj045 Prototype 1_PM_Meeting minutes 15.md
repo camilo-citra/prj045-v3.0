@@ -73,16 +73,16 @@ This meeting marked the critical transition from the design phase to the executi
 
 | Task / Action Item | Assignee(s) | Deadline | Status |
 | :---- | :---- | :---- | :---- |
-| **Share Generic QC Checklists:** Email the Google Drive link for existing QC checklists to the team. | Stacey Farrant | ASAP | Pending |
-| **Develop Project-Specific QC:** Meet with Tea (Engineering) to convert generic checklists into project-specific tolerances. | Ryno Van Den Berg | ASAP | Pending |
-| **Issue Updated BoQ:** Distribute the updated Bill of Quantities for team review. | Yanga / Construction | May 8, 2026 | Pending |
-| **Review BoQ Baseline:** Review the issued BoQ for missing/overpriced elements to establish the cost baseline. | Daniel Mnthambala / Arch / Eng | Following BoQ Issue | Pending |
-| **Issue Critical Long Lead Schedule:** Create and distribute the schedule identifying critical procurement paths (e.g., steel, connection details). | Construction (Yanga/Dwayne/Ryno) | May 8, 2026 | Pending |
-| **Specify Curing Times in QM Docs:** Document strict minimum concrete curing timelines for drilling and unpropping. | Daniel Mnthambala / Engineering | ASAP | Pending |
-| **Adjust Program Sequencing:** Minor tweak to the program to ensure Roof \-\> Ext Walls \-\> Int Walls \-\> Plastering sequence is accurately reflected. | Ryno / Dwayne / Camilo | May 6, 2026 | Pending |
-| **Issue Rev 0 Drawings:** Print and officially issue the foundation/architectural drawings to the construction team. | Adrian / Stacey / Daniel | May 5/6, 2026 | Pending |
-| **Initiate RFI Register:** Register known outstanding changes/issues on the official RFI tracker. | All Teams | Following Rev 0 Issue | Pending |
-| **Finalize & Issue Baseline Program:** Obtain feedback and issue the approved construction program. | Yanga Mqhatu | May 12, 2026 | Pending |
+| **Share Generic QC Checklists:** Email the Google Drive link for existing QC checklists to the team. | Stacey Farrant | ASAP | Closed |
+| **Develop Project-Specific QC:** Meet with Tea (Engineering) to convert generic checklists into project-specific tolerances. | Ryno Van Den Berg | ASAP | Closed |
+| **Issue Updated BoQ:** Distribute the updated Bill of Quantities for team review. | Yanga / Construction | May 8, 2026 | Closed |
+| **Review BoQ Baseline:** Review the issued BoQ for missing/overpriced elements to establish the cost baseline. | Daniel Mnthambala / Arch / Eng | Following BoQ Issue | Closed |
+| **Issue Critical Long Lead Schedule:** Create and distribute the schedule identifying critical procurement paths (e.g., steel, connection details). | Construction (Yanga/Dwayne/Ryno) | May 8, 2026 | Closed |
+| **Specify Curing Times in QM Docs:** Document strict minimum concrete curing timelines for drilling and unpropping. | Daniel Mnthambala / Engineering | ASAP | Closed |
+| **Adjust Program Sequencing:** Minor tweak to the program to ensure Roof \-\> Ext Walls \-\> Int Walls \-\> Plastering sequence is accurately reflected. | Ryno / Dwayne / Camilo | May 6, 2026 | Closed |
+| **Issue Rev 0 Drawings:** Print and officially issue the foundation/architectural drawings to the construction team. | Adrian / Stacey / Daniel | May 5/6, 2026 | Closed |
+| **Initiate RFI Register:** Register known outstanding changes/issues on the official RFI tracker. | All Teams | Following Rev 0 Issue | Closed |
+| **Finalize & Issue Baseline Program:** Obtain feedback and issue the approved construction program. | Yanga Mqhatu | May 12, 2026 | Closed |
 
 ### **7\. Parking Lot**
 

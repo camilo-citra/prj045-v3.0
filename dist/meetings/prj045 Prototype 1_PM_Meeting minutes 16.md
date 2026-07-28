@@ -53,11 +53,11 @@ Agenda Item 4: BOQ & Long Lead Items
 
 | Task / Action Item | Assignee(s) | Deadline | Status |
 | :---- | :---- | :---- | :---- |
-| Request Celoxis plan based | Kirsten Wall | ASAP | Pending |
-| Clarify exact start and completion dates for MVP boards/roof program with Adam. | Kirsten Wall | ASAP | Pending |
-| Send formal email demanding "For Construction" drawings and rejecting "For Information" drawings. | Kirsten Wall / Ryno Van Den Berg | May 11, 2026 | Pending |
-| Amend existing EPS material order to ensure sufficient coverage for the MVP. | Ryno Van Den Berg | May 11, 2026 | Pending |
-| Deliver amended BOQ and long-lead item details (via Yang) to the PM. | Ryno Van Den Berg | May 11, 2026 | Pending |
+| Request Celoxis plan based | Kirsten Wall | ASAP | Closed |
+| Clarify exact start and completion dates for MVP boards/roof program with Adam. | Kirsten Wall | ASAP | Closed |
+| Send formal email demanding "For Construction" drawings and rejecting "For Information" drawings. | Kirsten Wall / Ryno Van Den Berg | May 11, 2026 | Closed |
+| Amend existing EPS material order to ensure sufficient coverage for the MVP. | Ryno Van Den Berg | May 11, 2026 | Closed |
+| Deliver amended BOQ and long-lead item details (via Yang) to the PM. | Ryno Van Den Berg | May 11, 2026 | Closed |
 
 7. Parking Lot  
 * Long-term resource planning and recruitment to assist Kirsten with the heavy documentation workload (currently utilizing Bamboo/recruiters).  

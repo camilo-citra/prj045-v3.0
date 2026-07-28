@@ -66,15 +66,15 @@ The meeting confirmed that construction remains on schedule, with the critical r
 
 | Task / Action Item | Assignee(s) | Deadline | Status |
 | :---- | :---- | :---- | :---- |
-| **\[From May 5\]** Issue Critical Long Lead Schedule | Yanga Mqhatu | End of Day | In Progress |
-| **\[From May 5\]** Update BOQ with Final Arch Comments | Yanga Mqhatu / Adrian Kelly | ASAP | In Progress |
-| Submit BOQ Comments to the project team | Adrian Kelly | May 18, EOD | Pending |
-| Provide 24 hours notice for steel inspections | Ryno Van Den Berg | Ongoing | Pending |
-| Update construction program to include roof sheeting, gutters, and ceilings | Ryno Van Den Berg | ASAP | Pending |
-| Verify quote info, site timing, and pre-manufacturing capability with UniFiber | Adrian Kelly | May 19, Morning | Pending |
-| Update hoop iron spec to 1.6mm in documentation | Adrian Kelly | ASAP | Pending |
-| Publish Production Model to cloud and email version link | Adrian Kelly | ASAP | Pending |
-| Document lateral push risk and wall propping requirements | Daniel Mnthambala | ASAP | Pending |
+| **\[From May 5\]** Issue Critical Long Lead Schedule | Yanga Mqhatu | End of Day | Closed |
+| **\[From May 5\]** Update BOQ with Final Arch Comments | Yanga Mqhatu / Adrian Kelly | ASAP | Closed |
+| Submit BOQ Comments to the project team | Adrian Kelly | May 18, EOD | Closed |
+| Provide 24 hours notice for steel inspections | Ryno Van Den Berg | Ongoing | Closed |
+| Update construction program to include roof sheeting, gutters, and ceilings | Ryno Van Den Berg | ASAP | Closed |
+| Verify quote info, site timing, and pre-manufacturing capability with UniFiber | Adrian Kelly | May 19, Morning | Closed |
+| Update hoop iron spec to 1.6mm in documentation | Adrian Kelly | ASAP | Closed |
+| Publish Production Model to cloud and email version link | Adrian Kelly | ASAP | Closed |
+| Document lateral push risk and wall propping requirements | Daniel Mnthambala | ASAP | Closed |
 | Define specs for roof testing section (no waterproofing layer) | Adrian / Philip | ASAP | Pending |
 
 ### **7\. Parking Lot**

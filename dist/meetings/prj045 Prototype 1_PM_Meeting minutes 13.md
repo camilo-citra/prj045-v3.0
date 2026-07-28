@@ -75,12 +75,12 @@ The team successfully aligned on critical timeline dependencies, specifically ac
 
 | Task / Action Item | Assignee(s) | Deadline | Status |
 | :---- | :---- | :---- | :---- |
-| Send project planning program screenshot or export from Candy | Yanga Mqhatu | May 4, 2026 (COB) | Open |
-| Review the Bill of Quantities (BOQ) and send to Camilo for approval | Yanga Mqhatu | May 4, 2026 | Pending |
-| Finalize Quality Control policies and SOPs with engineers | Ryno Van Den Berg | 2 weeks before construction | In Progress |
-| Send complete construction planning bundle (timeline/methodology) | Yanga Mqhatu / Ryno | Early Next Week | Pending |
-| Print hard copy construction drawings to scale and issue with register | Camilo Mogni | May 4, 2026 | Pending |
-| Schedule & conduct cost tracking methodology & template review | Yanga Mqhatu / Camilo | May 4, 2026 (3:00 PM) | Pending |
+| Send project planning program screenshot or export from Candy | Yanga Mqhatu | May 4, 2026 (COB) | Closed |
+| Review the Bill of Quantities (BOQ) and send to Camilo for approval | Yanga Mqhatu | May 4, 2026 | Closed |
+| Finalize Quality Control policies and SOPs with engineers | Ryno Van Den Berg | 2 weeks before construction | Closed |
+| Send complete construction planning bundle (timeline/methodology) | Yanga Mqhatu / Ryno | Early Next Week | Closed |
+| Print hard copy construction drawings to scale and issue with register | Camilo Mogni | May 4, 2026 | Closed |
+| Schedule & conduct cost tracking methodology & template review | Yanga Mqhatu / Camilo | May 4, 2026 (3:00 PM) | Closed |
 
 ## **7\. Parking Lot**
 

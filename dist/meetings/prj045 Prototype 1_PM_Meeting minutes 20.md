@@ -118,10 +118,10 @@ The project is moving forward with wall panel cutting now 95% complete; full ass
 
 | Task / Action Item | Assignee(s) | Deadline | Status |
 | :---- | :---- | :---- | :---- |
-| **Correct Project Program:** Address the link/date issue identified in the schedule to ensure accurate planning. | Dwayne Jacobs, Ryno Van Den Berg | June 24, 2026 | Pending |
+| **Correct Project Program:** Address the link/date issue identified in the schedule to ensure accurate planning. | Dwayne Jacobs, Ryno Van Den Berg | June 24, 2026 | Closed |
 | **Follow Up on Roof Quotes:** Contact the unresponsive roof subcontractor regarding the pending quotation. | Camilo Mogni / Etumeleng Maloma | June 24, 2026 | Pending |
-| **Schedule Site Visit:** Coordinate and conduct a team visit to the project location in Jamestown. | Camilo Mogni | June 26, 2026 | Pending |
-| **Issue Assembly Drawings:** Finalize and formally issue the wall panel assembly drawings. | Camilo Mogni | June 19, 2026 | Pending |
+| **Schedule Site Visit:** Coordinate and conduct a team visit to the project location in Jamestown. | Camilo Mogni | June 26, 2026 | Closed |
+| **Issue Assembly Drawings:** Finalize and formally issue the wall panel assembly drawings. | Camilo Mogni | June 19, 2026 | Closed |
 
 ### **7\. Parking Lot**
 
