@@ -70,26 +70,29 @@ Create a `## Decisions Made` section listing decisions as numbered bullets. Use 
 ```
 *Reason: Matches the explicit "Decision X: " matches in both JS regex and Python keyword matching.*
 
-## 6. Risks Register Table (3-Column Table)
+## 6. Risk Register Table (3-Column Table)
 Create a `## Risk Register` section. You MUST use a 3-column table:
 ```markdown
 ## Risk Register
 | Risk Name | Description | Mitigation |
 | :--- | :--- | :--- |
-| [Risk Name] (Level) | [Description of the risk] | [Mitigation details] |
+| [Risk Name] (Level) | [Description of the risk + Quantifiable Justification for Probability & Impact Score] | [Mitigation details] |
 ```
 *Rules:*
 - **Header**: The section header MUST contain both words "Risk" and "Register" (e.g. `## Risk Register`).
 - **Columns**: The table MUST have exactly 3 columns. If it has more, the Python parser will map the wrong columns into the database.
-- **Probability/Impact**: Append the probability level `(High)`, `(Medium)`, or `(Low)` in parentheses to the Risk Name in Column 1 (e.g., `Regulatory Risk (High)`) so the Python engine can extract the risk level.
+- **Probability/Impact**: Append the probability level `(High)`, `(Medium)`, or `(Low)` in parentheses to the Risk Name in Column 1 (e.g., `Regulatory Risk (High)`).
+- **Mandatory Score Justification**: NEVER default to a generic "2x2" or ungrounded score. You MUST provide a quantifiable justification in the Description column (e.g. `Score: High (Prob=4/5, Impact=4/5) due to R150k exposure and 14-day path delay`).
 
 ## 7. Issue Register / Post-Mortem Bullet List
-Create an `## Issue Register` (or `## Issues & Roadblocks`) section. Do NOT use a table. Format each issue as a bullet point exactly as follows:
+Create an `## Issue Register` (or `## Issues & Roadblocks`) section. Do NOT use a table. Format each issue as a bullet point using the mandatory **5 Whys** and **Variance Tracking** standards:
 ```markdown
-- Issue: [Description of issue]. **Root Cause**: [Root cause description]. **Proposed Solution**: [Solution or mitigation].
+- Issue: [Description of issue]. **Root Cause**: [Symptom -> Cause 1 -> Cause 2 -> Root Cause]. **Cost Impact**: [R/USD Estimated Cost]. **Schedule Delay**: [X Days]. **Proposed Solution**: [Solution or mitigation].
 ```
-*WARNING*: Do NOT bold the leading `Issue:`, but DO bold `**Root Cause**:` and `**Proposed Solution**:` within the line.
-*Reason: The Python parser splits the line on these exact bolded labels to extract the post-mortem fields. The JS parser reads the line starting with "Issue:" to create the frontend issue entry.*
+*Rules & Formatting:*
+- **5 Whys Root Cause**: Stop logging surface symptoms alone. Always trace the causal chain down to the systemic root cause (e.g., `5 panels damaged -> excessive weight & manual offloading -> crane not budgeted -> sequence was rushed without PM alignment`).
+- **Financial & Schedule Variance**: Every issue MUST estimate the financial exposure (e.g. `Cost Impact: R45,000`) and delay (e.g. `Schedule Delay: 5 Days`).
+- **Bolded Labels**: Do NOT bold the leading `Issue:`, but DO bold `**Root Cause**:`, `**Cost Impact**:`, `**Schedule Delay**:`, and `**Proposed Solution**:` within the line.
 
 ## 8. Action Items Table
 Create a `## Action Items` section. Use a Markdown table with these exact headers:
@@ -99,9 +102,10 @@ Create a `## Action Items` section. Use a Markdown table with these exact header
 | :--- | :--- | :--- | :--- | :--- |
 | ACT-001 | [Description] | [Assignee Name] | YYYY-MM-DD or ASAP | Pending |
 ```
-*Rules:*
+*Rules & Action Item SLAs:*
 - **Carrying Forward Tasks**: The Python database engine marks any active task as `Done` if it is not explicitly listed in the current meeting summary's Action Items table. Therefore, you **MUST** list both **new action items** and **all incomplete/active action items** from prior meetings to carry them forward.
-- **Headers**: The header names must contain the words `ID`, `Task Description`, `Assignee`, `Deadline`, and `Status` respectively for the column mapping to succeed in both JS and Python.
+- **Action Item SLA & Escalation**: "Pending" is not an acceptable long-term status. Track Time-to-Resolution (TTR). Any task remaining in `Pending` for >7 days MUST be flagged as `[ESCALATED - Pending >7 Days]` in the Status column.
+- **Headers**: The header names must contain the words `ID`, `Task Description`, `Assignee`, `Deadline`, and `Status` respectively.
 
 ## 9. Optional Registers (Dependencies, Assumptions, Schedule)
 If applicable, include these tables using the exact headers below (these are parsed by the JS frontend):
@@ -140,5 +144,6 @@ Create `## Metrics` and `## Tags` sections:
 1. Output ONLY the finalized Markdown meeting summary.
 2. Ensure every section matches the templates and formatting rules above.
 3. Validate that the `Date:` and `Attendees:` labels under `## Meeting Details` are NOT bolded (no asterisks).
-4. Double check that the Action Items table carries forward any prior outstanding tasks that were discussed.
+4. Enforce 5 Whys Root Cause Analysis, Quantifiable Risk Matrix Justifications, Variance Tracking, and Action Item SLAs across all registers.
+5. Double check that the Action Items table carries forward any prior outstanding tasks that were discussed.
 ```

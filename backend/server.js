@@ -93,7 +93,13 @@ app.post('/api/postmortem', (req, res) => {
     action_items,
     accountable_person,
     status,
-    meeting_id
+    meeting_id,
+    estimated_cost_impact,
+    estimated_days_delayed,
+    score_justification,
+    date_raised,
+    date_acknowledged,
+    date_resolved
   } = req.body;
 
   if (!area || !concern) {
@@ -108,8 +114,9 @@ app.post('/api/postmortem', (req, res) => {
 
   const query = `
     INSERT INTO post_mortem (
-      how_bad, impact, overall, area, concern, raised_by, root_causes, proposed_measures, action_items, accountable_person, status, meeting_id
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      how_bad, impact, overall, area, concern, raised_by, root_causes, proposed_measures, action_items, accountable_person, status, meeting_id,
+      estimated_cost_impact, estimated_days_delayed, score_justification, date_raised, date_acknowledged, date_resolved
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `;
 
   db.run(query, [
@@ -124,7 +131,13 @@ app.post('/api/postmortem', (req, res) => {
     action_items || '',
     accountable_person || '',
     statusVal,
-    meeting_id || null
+    meeting_id || null,
+    parseFloat(estimated_cost_impact) || 0,
+    parseInt(estimated_days_delayed) || 0,
+    score_justification || '',
+    date_raised || new Date().toISOString().split('T')[0],
+    date_acknowledged || null,
+    date_resolved || null
   ], function (err) {
     if (err) {
       console.error('Error inserting postmortem:', err);
@@ -155,7 +168,13 @@ app.put('/api/postmortem/:id', (req, res) => {
     action_items,
     accountable_person,
     status,
-    meeting_id
+    meeting_id,
+    estimated_cost_impact,
+    estimated_days_delayed,
+    score_justification,
+    date_raised,
+    date_acknowledged,
+    date_resolved
   } = req.body;
 
   db.get('SELECT * FROM post_mortem WHERE id = ?', [id], (err, row) => {
@@ -183,7 +202,13 @@ app.put('/api/postmortem/:id', (req, res) => {
         action_items = ?,
         accountable_person = ?,
         status = ?,
-        meeting_id = ?
+        meeting_id = ?,
+        estimated_cost_impact = ?,
+        estimated_days_delayed = ?,
+        score_justification = ?,
+        date_raised = ?,
+        date_acknowledged = ?,
+        date_resolved = ?
       WHERE id = ?
     `;
 
@@ -200,6 +225,12 @@ app.put('/api/postmortem/:id', (req, res) => {
       accountable_person !== undefined ? accountable_person : row.accountable_person,
       status !== undefined ? status : row.status,
       meeting_id !== undefined ? meeting_id : row.meeting_id,
+      estimated_cost_impact !== undefined ? parseFloat(estimated_cost_impact) : (row.estimated_cost_impact || 0),
+      estimated_days_delayed !== undefined ? parseInt(estimated_days_delayed) : (row.estimated_days_delayed || 0),
+      score_justification !== undefined ? score_justification : row.score_justification,
+      date_raised !== undefined ? date_raised : row.date_raised,
+      date_acknowledged !== undefined ? date_acknowledged : row.date_acknowledged,
+      date_resolved !== undefined ? date_resolved : row.date_resolved,
       id
     ], (updateErr) => {
       if (updateErr) {
@@ -208,6 +239,50 @@ app.put('/api/postmortem/:id', (req, res) => {
       } else {
         res.json({
           message: 'Postmortem record updated successfully',
+          id
+        });
+      }
+    });
+  });
+});
+
+// 5. GET metrics summary (Total Cost, Days Delayed, Avg TTR per DRI)
+app.get('/api/postmortem/metrics', (req, res) => {
+  const query = `
+    SELECT 
+      SUM(estimated_cost_impact) as total_cost_impact,
+      SUM(estimated_days_delayed) as total_days_delayed,
+      COUNT(id) as total_issues,
+      SUM(CASE WHEN status = 'Resolved' THEN 1 ELSE 0 END) as resolved_issues,
+      SUM(CASE WHEN status = 'Pending' THEN 1 ELSE 0 END) as pending_issues,
+      SUM(CASE WHEN status = 'In Progress' THEN 1 ELSE 0 END) as in_progress_issues
+    FROM post_mortem
+  `;
+
+  db.get(query, [], (err, summary) => {
+    if (err) {
+      return res.status(500).json({ error: err.message });
+    }
+
+    // Get TTR per DRI
+    const driQuery = `
+      SELECT accountable_person as dri, COUNT(id) as total_count, SUM(estimated_cost_impact) as cost_impact
+      FROM post_mortem
+      WHERE accountable_person IS NOT NULL AND accountable_person != ''
+      GROUP BY accountable_person
+    `;
+
+    db.all(driQuery, [], (driErr, driRows) => {
+      if (driErr) {
+        return res.status(500).json({ error: driErr.message });
+      }
+      res.json({
+        summary,
+        driMetrics: driRows
+      });
+    });
+  });
+});
           id,
           how_bad: finalHowBad,
           impact: finalImpact,

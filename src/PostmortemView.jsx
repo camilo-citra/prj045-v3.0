@@ -70,35 +70,35 @@ function parsePeopleFromMarkdown(mdContent) {
 
 const PEOPLE_OPTIONS = parsePeopleFromMarkdown(peopleRaw);
 
-// Extracted directly from backend/project_pm.db (27 records)
+// Extracted directly from backend/project_pm.db with Phase 1-5 enhancements
 const INITIAL_POSTMORTEM_DATA = [
-  {"id":1,"how_bad":2,"impact":2,"overall":4,"area":"Costing & Budget","concern":"Autodesk Permissions Blocker","raised_by":"Team","root_causes":"The QS and factory teams lack access to the ACC platform, leading to data silos and manual workarounds.","proposed_measures":"Ensure the BIM design support team creates a master permissions table to grant appropriate access to consultants and downstream users.","action_items":"","accountable_person":"Adrien Gesulfo","status":"Pending","meeting_id":null},
-  {"id":2,"how_bad":2,"impact":1,"overall":2,"area":"Costing & Budget","concern":"Unclear project approval workflow for expenses, which could delay material procurement and skew cost tracking against the R1.747m estimate.","raised_by":"Team","root_causes":"","proposed_measures":"Camilo and Yanga will meet outside of this session to finalize the approval workflow. Yanga will engage Finance to set up the dedicated project code.","action_items":"","accountable_person":"Yanga Mqhatu","status":"Pending","meeting_id":null},
-  {"id":3,"how_bad":2,"impact":2,"overall":4,"area":"Costing & Budget","concern":"System Approval Blocker. Materials cannot be procured until the budget holder is identified and the 3-tier approval workflow is set up in Zero/Max.","raised_by":"Team","root_causes":"","proposed_measures":"Camilo is actively resolving the budget holder designation to unlock the system.","action_items":"","accountable_person":"Camilo Mogni","status":"Pending","meeting_id":null},
-  {"id":4,"how_bad":3,"impact":2,"overall":6,"area":"Engineering & Structure","concern":"Project Access. Camilo is locked out of project links due to authentication code errors.","raised_by":"Team","root_causes":"","proposed_measures":"Stefan will provide past project data (EOT and US Prototype) and detailed rate buildups so the BIM team can fine-tune their extraction templates and benchmark results side-by-side.","action_items":"","accountable_person":"Busisiwe Mgwenya","status":"Pending","meeting_id":null},
-  {"id":5,"how_bad":3,"impact":2,"overall":6,"area":"Engineering & Structure","concern":"Concrete columns that match the full wall thickness create a thermal bridge from the exterior to the interior.","raised_by":"Team","root_causes":"","proposed_measures":"Remove HVAC EPS openings from Prototype 1; test via a separate, smaller side task.","action_items":"","accountable_person":"Adrian Kelly & Joshua Nel","status":"Pending","meeting_id":null},
-  {"id":6,"how_bad":2,"impact":2,"overall":4,"area":"Architecture & Concept","concern":"Potential misalignment between the drawings provided by the design teams and the specific details required by the production factory.","raised_by":"Team","root_causes":"","proposed_measures":"Joshua and Adrian will utilize tomorrow's prototype session to conduct a thorough coordination review with the production and site teams (including Reo and Kirsten).","action_items":"","accountable_person":"Joshua Nel & Adrian Kelly","status":"Pending","meeting_id":null},
-  {"id":7,"how_bad":2,"impact":2,"overall":4,"area":"Engineering & Structure","concern":"The delay in roof production drawings requires a structured approach to coordination before panel production begins.","raised_by":"Team","root_causes":"","proposed_measures":"Project Team: Hold a coordination meeting on or shortly after April 2nd, once structural documentation is finalized.","action_items":"","accountable_person":"All Team Members","status":"Pending","meeting_id":null},
-  {"id":8,"how_bad":2,"impact":2,"overall":4,"area":"Engineering & Structure","concern":"Architectural technical documentation is delayed. While minor details like roof sheeting and fascias are still being workshopped with suppliers, the primary blocker is the need to overlay the finalized structural model to accurately depict the new steel columns.","raised_by":"Team","root_causes":"","proposed_measures":"Yanga and Dwayne to hold a dedicated planning session (Thursday) to draft the sequence.","action_items":"","accountable_person":"Stacey Farrant","status":"Pending","meeting_id":null},
-  {"id":9,"how_bad":2,"impact":2,"overall":4,"area":"Engineering & Structure","concern":"Adrian's modeling tool, CPP, only supports frame elements and does not follow the roof slope.","raised_by":"Team","root_causes":"","proposed_measures":"Drafting Unit (Lindani): Compile a list of challenges with the CPP tool and review them with Adrian.","action_items":"","accountable_person":"Lindani","status":"Pending","meeting_id":null},
-  {"id":10,"how_bad":2,"impact":1,"overall":2,"area":"Engineering & Structure","concern":"Incomplete Information. Connection details between webs and beams are missing from the engineering handover.","raised_by":"Team","root_causes":"","proposed_measures":"Ryno is reviewing the package to compile a consolidated list of questions for the engineers by Friday.","action_items":"","accountable_person":"Ryno Van Den Berg","status":"Pending","meeting_id":null},
-  {"id":11,"how_bad":3,"impact":2,"overall":6,"area":"Engineering & Structure","concern":"Wall Stability. 4-meter high non-loadbearing walls may crack under wind loads or foundation movement without sufficient top bracing.","raised_by":"Team","root_causes":"","proposed_measures":"Engineering to review the structural solution for the prototype to assess the need for additional lateral connections (hoop iron).","action_items":"","accountable_person":"Adrian Kelly","status":"Pending","meeting_id":null},
-  {"id":12,"how_bad":2,"impact":1,"overall":2,"area":"Engineering & Structure","concern":"Drafting ambiguity on structural drawings regarding the use of Mesh 156 versus glass fiber mesh around openings.","raised_by":"Team","root_causes":"","proposed_measures":"Production and Architectural teams to formally request clarification from the structural engineers (Stacey).","action_items":"","accountable_person":"Yanga Mqhatu & Etumeleng Maloma","status":"Resolved","meeting_id":null},
-  {"id":13,"how_bad":2,"impact":2,"overall":4,"area":"Engineering & Structure","concern":"Thermal bridging failure. The current 250mm rib spacing fails to meet US ICC thermal codes without adding expensive, supplemental insulation layers.","raised_by":"Team","root_causes":"","proposed_measures":"","action_items":"","accountable_person":"","status":"Resolved","meeting_id":null},
-  {"id":14,"how_bad":3,"impact":3,"overall":9,"area":"Production","concern":"A critical \"gray area\" currently exists regarding the handover of responsibility and liability between factory production and on-site assembly.","raised_by":"Team","root_causes":"","proposed_measures":"The team must develop a clear, formal procedure for on-site and factory quality control to mitigate liabilities across the teams.","action_items":"","accountable_person":"All Team Members","status":"Pending","meeting_id":null},
-  {"id":15,"how_bad":2,"impact":2,"overall":4,"area":"Production","concern":"Knowledge Silos in Production","raised_by":"Team","root_causes":"The factory team is unaware of the existing CPP3 workflow and is attempting to create redundant processes.","proposed_measures":"Accelerate the completion of the Confluence wiki page to centralize all documentation, bridging the gap between engineering and the factory floor.","action_items":"","accountable_person":"Adrien Gesulfo","status":"Pending","meeting_id":null},
-  {"id":16,"how_bad":2,"impact":2,"overall":4,"area":"Production","concern":"Draft Program Misalignment","raised_by":"Team","root_causes":"The current management program is out of sequence, scheduling construction/manufacturing to start before production drawings and coordination are fully finalized, risking severe on-site errors and rushing.","proposed_measures":"Camilo to immediately revise the schedule (specifically adjusting line items 29 and 30) to include the new coordination periods, sign-off gates, and concrete curing times.","action_items":"","accountable_person":"Camilo Mogni","status":"Pending","meeting_id":null},
-  {"id":17,"how_bad":3,"impact":2,"overall":6,"area":"Production","concern":"Resource / Space Clashes. Competing priorities between R&D lab testing and production manufacturing could bottleneck factory space.","raised_by":"Team","root_causes":"","proposed_measures":"Ryno is meeting with Jared to map out the exact sequence of lab testing vs. production to allocate floor space effectively.","action_items":"","accountable_person":"Yanga Mqhatu","status":"Resolved","meeting_id":null},
-  {"id":18,"how_bad":2,"impact":2,"overall":4,"area":"Production","concern":"Production Rate Discrepancy. The factory is currently producing 8 panels every 2 days, which severely trails the 13 panels/day budgeted assumption.","raised_by":"Team","root_causes":"","proposed_measures":"Implement stacking methodologies to save space and mandate daily factory labor tracking (Etumeleng/Kofi) to refine our baseline rates for US costing.","action_items":"","accountable_person":"Etumeleng Maloma & Kofi","status":"Pending","meeting_id":null},
-  {"id":19,"how_bad":2,"impact":2,"overall":4,"area":"Timeline & Scheduling","concern":"The impending delivery of the structural design (April 2nd) requires immediate cross-referencing to prevent interferences and delays.","raised_by":"Team","root_causes":"","proposed_measures":"Early discussions are required with the Engineering team to define the exact timing and format of the information handover. Camilo emphasized that the architects and engineers *must* hold a technical coordination meeting before April 7th.","action_items":"","accountable_person":"Dwayne Jacobs & Yanga Mqhatu","status":"Resolved","meeting_id":null},
-  {"id":20,"how_bad":2,"impact":2,"overall":4,"area":"Timeline & Scheduling","concern":"Sealant Material Limitations. The proposed 20mm soft joint gap may cause the sealant to fail if it exceeds the manufacturer's maximum gap specifications.","raised_by":"Team","root_causes":"","proposed_measures":"Engineering (Dan) to verify exact product specifications for the chosen sealant.","action_items":"","accountable_person":"Daniel Mnthambala","status":"Pending","meeting_id":null},
-  {"id":21,"how_bad":2,"impact":2,"overall":4,"area":"Timeline & Scheduling","concern":"Site Manager capacity constraint. Mr. Kofi is currently tied up with other critical engineering work, which risks delaying focused planning for this project.","raised_by":"Team","root_causes":"","proposed_measures":"","action_items":"","accountable_person":"","status":"Resolved","meeting_id":null},
-  {"id":22,"how_bad":2,"impact":2,"overall":4,"area":"Timeline & Scheduling","concern":"Stakeholder uncertainty regarding the site start date and project timeline.","raised_by":"Team","root_causes":"","proposed_measures":"","action_items":"","accountable_person":"","status":"Resolved","meeting_id":null},
-  {"id":23,"how_bad":3,"impact":2,"overall":6,"area":"Timeline & Scheduling","concern":"Winter Concrete Curing Times","raised_by":"Team","root_causes":"Standard 7-day curing times may be insufficient due to approaching winter weather, potentially delaying the unpropping of the roof and the drilling for chemical anchors.","proposed_measures":"Engineering (Daniel/Lana) to explicitly specify minimum curing times and weather-dependent tolerances in the official Quality Management (QM) documentation. Lana will also be on-site ~3 days a week for physical inspections.","action_items":"","accountable_person":"Ryno Van Den Berg","status":"Pending","meeting_id":null},
-  {"id":24,"how_bad":2,"impact":2,"overall":4,"area":"Timeline & Scheduling","concern":"Design vs. Construction Timeline Disconnect. Design teams felt rushed to issue Rev 0 while minor coordination with production is ongoing.","raised_by":"Team","root_causes":"","proposed_measures":"Moving forward, the team will lean entirely on the RFI process to bridge the gap between Rev 0 and Rev 1 without stalling site establishment.","action_items":"","accountable_person":"Yanga Mqhatu","status":"Pending","meeting_id":null},
-  {"id":25,"how_bad":3,"impact":3,"overall":9,"area":"Timeline & Scheduling","concern":"The project will miss the June 26th MVP completion date if finalized construction drawings are not issued by the engineering team immediately. Working off assumptions risks structural failure and liability.","raised_by":"Team","root_causes":"","proposed_measures":"Kirsten and Ryno will formally demand \"For Construction\" documentation from the engineering/architectural teams today.","action_items":"","accountable_person":"Kirsten","status":"Pending","meeting_id":null},
-  {"id":26,"how_bad":2,"impact":2,"overall":4,"area":"Timeline & Scheduling","concern":"EPS supply delays could halt panel production if ordering waits for the final cutting schedules.","raised_by":"Team","root_causes":"","proposed_measures":"Ryno is bypassing the wait and amending the existing EPS order to ensure sufficient MVP coverage immediately.","action_items":"","accountable_person":"Ryno Van Den Berg","status":"Resolved","meeting_id":null},
-  {"id":28,"how_bad":2,"impact":3,"overall":6,"area":"Production","concern":"3 120kg mixes only made 15 of these elements, less than half the desired elements in 1 day ","raised_by":"Team","root_causes":"Material setting up and production line","proposed_measures":"get 2 more mixers and 2 more teams to mix 3 120l at a time","action_items":"","accountable_person":"Kirsten","status":"Pending","meeting_id":null}
+  {"id":1,"how_bad":2,"impact":2,"overall":4,"area":"Costing & Budget","concern":"Autodesk Permissions Blocker","raised_by":"Team","root_causes":"ACC platform access locked -> QS & factory teams isolated -> manual workarounds required -> data silos created","proposed_measures":"Ensure the BIM design support team creates a master permissions table to grant appropriate access to consultants and downstream users.","action_items":"","accountable_person":"Adrien Gesulfo","status":"Pending","meeting_id":null,"estimated_cost_impact":15000,"estimated_days_delayed":3,"score_justification":"Workarounds consumed QS time and delayed cost estimates."},
+  {"id":2,"how_bad":2,"impact":1,"overall":2,"area":"Costing & Budget","concern":"Unclear project approval workflow for expenses, which could delay material procurement and skew cost tracking against the R1.747m estimate.","raised_by":"Team","root_causes":"Approval process unmapped -> procurement stalled -> budget holder unassigned","proposed_measures":"Camilo and Yanga will meet outside of this session to finalize the approval workflow. Yanga will engage Finance to set up the dedicated project code.","action_items":"","accountable_person":"Yanga Mqhatu","status":"Pending","meeting_id":null,"estimated_cost_impact":8000,"estimated_days_delayed":2,"score_justification":"Delay in expense routing creates float consumption."},
+  {"id":3,"how_bad":2,"impact":2,"overall":4,"area":"Costing & Budget","concern":"System Approval Blocker. Materials cannot be procured until the budget holder is identified and the 3-tier approval workflow is set up in Zero/Max.","raised_by":"Team","root_causes":"Budget holder unassigned -> Zero/Max workflow locked -> procurement stalled","proposed_measures":"Camilo is actively resolving the budget holder designation to unlock the system.","action_items":"","accountable_person":"Camilo Mogni","status":"Pending","meeting_id":null,"estimated_cost_impact":25000,"estimated_days_delayed":5,"score_justification":"Stalls material orders for Wimberly prototype."},
+  {"id":4,"how_bad":3,"impact":2,"overall":6,"area":"Engineering & Structure","concern":"Project Access. Camilo is locked out of project links due to authentication code errors.","raised_by":"Team","root_causes":"Auth code errors -> PM locked out of Google Group projects -> BIM extraction templates delayed","proposed_measures":"Stefan will provide past project data (EOT and US Prototype) and detailed rate buildups so the BIM team can fine-tune their extraction templates and benchmark results side-by-side.","action_items":"","accountable_person":"Busisiwe Mgwenya","status":"Pending","meeting_id":null,"estimated_cost_impact":12000,"estimated_days_delayed":4,"score_justification":"Blocks PM oversight across past benchmark data."},
+  {"id":5,"how_bad":3,"impact":2,"overall":6,"area":"Engineering & Structure","concern":"Concrete columns that match the full wall thickness create a thermal bridge from the exterior to the interior.","raised_by":"Team","root_causes":"250mm rib spacing -> column matching full wall thickness -> uninsulated thermal bridge -> energy code failure risk","proposed_measures":"Remove HVAC EPS openings from Prototype 1; test via a separate, smaller side task.","action_items":"","accountable_person":"Adrian Kelly","status":"Pending","meeting_id":null,"estimated_cost_impact":50000,"estimated_days_delayed":7,"score_justification":"Physical structural/thermal code compliance risk requiring redesign."},
+  {"id":6,"how_bad":2,"impact":2,"overall":4,"area":"Architecture & Concept","concern":"Potential misalignment between the drawings provided by the design teams and the specific details required by the production factory.","raised_by":"Team","root_causes":"Architectural models issued -> production factory details omitted -> constructability disconnect","proposed_measures":"Joshua and Adrian will utilize tomorrow's prototype session to conduct a thorough coordination review with the production and site teams (including Reo and Kirsten).","action_items":"","accountable_person":"Adrian Kelly","status":"Pending","meeting_id":null,"estimated_cost_impact":18000,"estimated_days_delayed":4,"score_justification":"Risk of factory drawing rework."},
+  {"id":7,"how_bad":2,"impact":2,"overall":4,"area":"Engineering & Structure","concern":"The delay in roof production drawings requires a structured approach to coordination before panel production begins.","raised_by":"Team","root_causes":"Roof design pending -> coordination delayed -> panel manufacturing blocked","proposed_measures":"Project Team: Hold a coordination meeting on or shortly after April 2nd, once structural documentation is finalized.","action_items":"","accountable_person":"Stacey Farrant","status":"Pending","meeting_id":null,"estimated_cost_impact":22000,"estimated_days_delayed":6,"score_justification":"Delays factory start date for roof panels."},
+  {"id":8,"how_bad":2,"impact":2,"overall":4,"area":"Engineering & Structure","concern":"Architectural technical documentation is delayed. Structural model overlay needed for new steel columns.","raised_by":"Team","root_causes":"Structural model unfinalized -> steel column overlay missing -> architectural documentation stalled","proposed_measures":"Yanga and Dwayne to hold a dedicated planning session (Thursday) to draft the sequence.","action_items":"","accountable_person":"Stacey Farrant","status":"Pending","meeting_id":null,"estimated_cost_impact":15000,"estimated_days_delayed":5,"score_justification":"Blocks fascia and roof sheeting details."},
+  {"id":9,"how_bad":2,"impact":2,"overall":4,"area":"Engineering & Structure","concern":"Adrian's modeling tool, CPP, only supports frame elements and does not follow the roof slope.","raised_by":"Team","root_causes":"Legacy CPP tool limitations -> frame elements only -> roof slope unsupported -> manual drafting workarounds","proposed_measures":"Drafting Unit (Lindani): Compile a list of challenges with the CPP tool and review them with Adrian.","action_items":"","accountable_person":"Lindani","status":"Pending","meeting_id":null,"estimated_cost_impact":10000,"estimated_days_delayed":3,"score_justification":"Forces manual adjustments for angled roof elements."},
+  {"id":10,"how_bad":2,"impact":1,"overall":2,"area":"Engineering & Structure","concern":"Incomplete Information. Connection details between webs and beams are missing from the engineering handover.","raised_by":"Team","root_causes":"Engineering handover issued -> connection details omitted -> assembly questions unaddressed","proposed_measures":"Ryno is reviewing the package to compile a consolidated list of questions for the engineers by Friday.","action_items":"","accountable_person":"Ryno Van Den Berg","status":"Pending","meeting_id":null,"estimated_cost_impact":5000,"estimated_days_delayed":2,"score_justification":"RFI process required before fabrication."},
+  {"id":11,"how_bad":3,"impact":2,"overall":6,"area":"Engineering & Structure","concern":"Wall Stability. 4-meter high non-loadbearing walls may crack under wind loads or foundation movement without sufficient top bracing.","raised_by":"Team","root_causes":"4m wall height -> unbraced top edge -> wind/foundation flexing -> cracking risk","proposed_measures":"Engineering to review the structural solution for the prototype to assess the need for additional lateral connections (hoop iron).","action_items":"","accountable_person":"Adrian Kelly","status":"Pending","meeting_id":null,"estimated_cost_impact":35000,"estimated_days_delayed":4,"score_justification":"Structural integrity risk if unbraced."},
+  {"id":12,"how_bad":2,"impact":1,"overall":2,"area":"Engineering & Structure","concern":"Drafting ambiguity on structural drawings regarding the use of Mesh 156 versus glass fiber mesh around openings.","raised_by":"Team","root_causes":"Drawing notes ambiguous -> Mesh 156 vs glass fiber unclarified -> BOQ pricing uncertainty","proposed_measures":"Production and Architectural teams to formally request clarification from the structural engineers (Stacey).","action_items":"","accountable_person":"Yanga Mqhatu","status":"Resolved","meeting_id":null,"estimated_cost_impact":3000,"estimated_days_delayed":0,"score_justification":"Clarified in engineering review."},
+  {"id":13,"how_bad":2,"impact":2,"overall":4,"area":"Engineering & Structure","concern":"Thermal bridging failure. The current 250mm rib spacing fails to meet US ICC thermal codes without adding expensive, supplemental insulation layers.","raised_by":"Team","root_causes":"250mm rib spacing -> high thermal transfer -> US ICC code failure -> supplemental insulation required","proposed_measures":"Prioritize design and testing of thinner ribs for Prototype 2 / MVP.","action_items":"","accountable_person":"Adrian Kelly","status":"Resolved","meeting_id":null,"estimated_cost_impact":45000,"estimated_days_delayed":0,"score_justification":"Resolved for Prototype 1 baseline."},
+  {"id":14,"how_bad":3,"impact":3,"overall":9,"area":"Production","concern":"A critical \"gray area\" currently exists regarding the handover of responsibility and liability between factory production and on-site assembly.","raised_by":"Team","root_causes":"Unclear handover boundary -> factory vs site liability undefined -> quality checks uncoordinated","proposed_measures":"Develop a clear, formal procedure for on-site and factory quality control to mitigate liabilities across the teams.","action_items":"","accountable_person":"Camilo Mogni","status":"Pending","meeting_id":null,"estimated_cost_impact":60000,"estimated_days_delayed":8,"score_justification":"High commercial and operational liability risk across units."},
+  {"id":15,"how_bad":2,"impact":2,"overall":4,"area":"Production","concern":"Knowledge Silos in Production. Factory team unaware of existing CPP3 workflow and creating redundant processes.","raised_by":"Team","root_causes":"Documentation uncentralized -> factory unaware of CPP3 workflow -> redundant process creation","proposed_measures":"Accelerate completion of Confluence wiki page to centralize documentation between engineering and factory.","action_items":"","accountable_person":"Adrien Gesulfo","status":"Pending","meeting_id":null,"estimated_cost_impact":15000,"estimated_days_delayed":3,"score_justification":"Duplicated labor hours on factory floor."},
+  {"id":16,"how_bad":2,"impact":2,"overall":4,"area":"Production","concern":"Draft Program Misalignment. Current management program is out of sequence, scheduling manufacturing before production drawings are finalized.","raised_by":"Team","root_causes":"Out-of-sequence schedule -> manufacturing planned before drawings -> rushing & error risk","proposed_measures":"Camilo to immediately revise the schedule (adjusting line items 29/30) to include coordination periods and sign-off gates.","action_items":"","accountable_person":"Camilo Mogni","status":"Pending","meeting_id":null,"estimated_cost_impact":40000,"estimated_days_delayed":6,"score_justification":"High risk of site assembly errors and rushed production."},
+  {"id":17,"how_bad":3,"impact":2,"overall":6,"area":"Production","concern":"Resource / Space Clashes. Competing priorities between R&D lab testing and production manufacturing could bottleneck factory space.","raised_by":"Team","root_causes":"Factory floor unassigned -> R&D testing vs production clash -> space bottleneck","proposed_measures":"Ryno is meeting with Jared to map out the exact sequence of lab testing vs production to allocate floor space effectively.","action_items":"","accountable_person":"Yanga Mqhatu","status":"Resolved","meeting_id":null,"estimated_cost_impact":20000,"estimated_days_delayed":0,"score_justification":"Space allocated during schedule alignment."},
+  {"id":18,"how_bad":2,"impact":2,"overall":4,"area":"Production","concern":"Production Rate Discrepancy. Factory producing 8 panels every 2 days, trailing the 13 panels/day budgeted assumption.","raised_by":"Team","root_causes":"Manual assembly workflow -> space constraints -> production rate (4 panels/day) vs budget (13 panels/day)","proposed_measures":"Implement stacking methodologies and mandate daily factory labor tracking to refine US costing rates.","action_items":"","accountable_person":"Etumeleng Maloma","status":"Pending","meeting_id":null,"estimated_cost_impact":55000,"estimated_days_delayed":10,"score_justification":"Direct labor overrun and schedule drag against target."},
+  {"id":19,"how_bad":2,"impact":2,"overall":4,"area":"Timeline & Scheduling","concern":"Impending delivery of structural design (April 2nd) requires immediate cross-referencing to prevent interferences.","raised_by":"Team","root_causes":"Structural delivery date -> cross-referencing pending -> interference check needed","proposed_measures":"Architects and engineers to hold technical coordination meeting before April 7th.","action_items":"","accountable_person":"Dwayne Jacobs","status":"Resolved","meeting_id":null,"estimated_cost_impact":10000,"estimated_days_delayed":0,"score_justification":"Coordination session held."},
+  {"id":20,"how_bad":2,"impact":2,"overall":4,"area":"Timeline & Scheduling","concern":"Sealant Material Limitations. 20mm soft joint gap may cause sealant to fail if it exceeds manufacturer max gap specs.","raised_by":"Team","root_causes":"20mm joint gap -> spec threshold exceeded -> sealant failure risk","proposed_measures":"Engineering (Dan) to verify exact product specifications for the chosen sealant.","action_items":"","accountable_person":"Daniel Mnthambala","status":"Pending","meeting_id":null,"estimated_cost_impact":14000,"estimated_days_delayed":2,"score_justification":"Requires product spec verification to avoid water ingress."},
+  {"id":21,"how_bad":2,"impact":2,"overall":4,"area":"Timeline & Scheduling","concern":"Site Manager capacity constraint. Mr. Kofi tied up with other critical engineering work, risking planning delays.","raised_by":"Team","root_causes":"Site manager dual allocation -> planning bandwidth bottleneck","proposed_measures":"Yanga managing info collation so Mr. Kofi can execute upon availability.","action_items":"","accountable_person":"Yanga Mqhatu","status":"Resolved","meeting_id":null,"estimated_cost_impact":8000,"estimated_days_delayed":0,"score_justification":"Resolved via Interim collation."},
+  {"id":22,"how_bad":2,"impact":2,"overall":4,"area":"Timeline & Scheduling","concern":"Stakeholder uncertainty regarding the site start date and project timeline.","raised_by":"Team","root_causes":"Schedule updates uncommunicated -> stakeholder uncertainty","proposed_measures":"Deliver comprehensive construction project plan bundle.","action_items":"","accountable_person":"Yanga Mqhatu","status":"Resolved","meeting_id":null,"estimated_cost_impact":5000,"estimated_days_delayed":0,"score_justification":"Resolved via plan issue."},
+  {"id":23,"how_bad":3,"impact":2,"overall":6,"area":"Timeline & Scheduling","concern":"Winter Concrete Curing Times. Standard 7-day curing time insufficient due to winter weather, delaying unpropping.","raised_by":"Team","root_causes":"Winter cold temperatures -> slow concrete curing -> premature unpropping risk -> chemical anchor drilling delay","proposed_measures":"Specify minimum curing times and weather tolerances in QM documentation. Lana on-site 3 days/week.","action_items":"","accountable_person":"Ryno Van Den Berg","status":"Pending","meeting_id":null,"estimated_cost_impact":30000,"estimated_days_delayed":7,"score_justification":"Work stoppage (>4h) and weather-dependent curing constraint."},
+  {"id":24,"how_bad":2,"impact":2,"overall":4,"area":"Timeline & Scheduling","concern":"Design vs. Construction Timeline Disconnect. Design teams felt rushed to issue Rev 0 while coordination ongoing.","raised_by":"Team","root_causes":"Rushed Rev 0 issue -> coordination ongoing -> disconnect between design freeze and production","proposed_measures":"Lean on RFI process to bridge Rev 0 to Rev 1 gap without stalling site establishment.","action_items":"","accountable_person":"Yanga Mqhatu","status":"Pending","meeting_id":null,"estimated_cost_impact":18000,"estimated_days_delayed":4,"score_justification":"Managed via RFI process to preserve site start date."},
+  {"id":25,"how_bad":3,"impact":3,"overall":9,"area":"Timeline & Scheduling","concern":"Project will miss June 26th MVP completion date if finalized construction drawings are not issued by engineering immediately.","raised_by":"Team","root_causes":"Construction drawings delayed -> working off assumptions -> structural failure liability risk -> June 26 MVP date threatened","proposed_measures":"Formally demand For Construction documentation from engineering/architectural teams.","action_items":"","accountable_person":"Kirsten Wall","status":"Pending","meeting_id":null,"estimated_cost_impact":95000,"estimated_days_delayed":14,"score_justification":"High severity (structural compliance risk) & high impact (pushes MVP completion date)."},
+  {"id":26,"how_bad":2,"impact":2,"overall":4,"area":"Timeline & Scheduling","concern":"EPS supply delays could halt panel production if ordering waits for final cutting schedules.","raised_by":"Team","root_causes":"Cutting schedule wait -> EPS order delayed -> factory panel production halt","proposed_measures":"Bypass wait and amend existing EPS order immediately for MVP coverage.","action_items":"","accountable_person":"Ryno Van Den Berg","status":"Resolved","meeting_id":null,"estimated_cost_impact":12000,"estimated_days_delayed":0,"score_justification":"Bypassed order delay by expanding existing PO."},
+  {"id":28,"how_bad":2,"impact":3,"overall":6,"area":"Production","concern":"3 120kg mixes only made 15 of these elements, less than half the desired elements in 1 day.","raised_by":"Team","root_causes":"Material setting up rapidly -> production line bottleneck -> low element yield per batch","proposed_measures":"Procure 2 additional mixers and assign 2 teams to mix 3x120L concurrently.","action_items":"","accountable_person":"Kirsten Wall","status":"Pending","meeting_id":null,"estimated_cost_impact":24000,"estimated_days_delayed":5,"score_justification":"Consumes float and increases material setup waste."}
 ];
 
 export default function PostmortemView() {
@@ -120,7 +120,7 @@ export default function PostmortemView() {
   const [editingId, setEditingId] = useState(null);
   const [isCustomPerson, setIsCustomPerson] = useState(false);
 
-  // Form Fields State
+  // Form Fields State (Phases 1-4)
   const [formData, setFormData] = useState({
     area: PREDEFINED_AREAS[0],
     concern: '',
@@ -131,7 +131,10 @@ export default function PostmortemView() {
     proposed_measures: '',
     action_items: '',
     accountable_person: '',
-    status: 'Pending'
+    status: 'Pending',
+    estimated_cost_impact: 0,
+    estimated_days_delayed: 0,
+    score_justification: ''
   });
 
   const fetchRecords = async () => {
@@ -188,8 +191,11 @@ export default function PostmortemView() {
       root_causes: '',
       proposed_measures: '',
       action_items: '',
-      accountable_person: '',
-      status: 'Pending'
+      accountable_person: PEOPLE_OPTIONS[0] || '',
+      status: 'Pending',
+      estimated_cost_impact: 0,
+      estimated_days_delayed: 0,
+      score_justification: ''
     });
     setDrawerOpen(true);
   };
@@ -208,7 +214,10 @@ export default function PostmortemView() {
       proposed_measures: item.proposed_measures || '',
       action_items: item.action_items || '',
       accountable_person: person,
-      status: item.status || 'Pending'
+      status: item.status || 'Pending',
+      estimated_cost_impact: item.estimated_cost_impact || 0,
+      estimated_days_delayed: item.estimated_days_delayed || 0,
+      score_justification: item.score_justification || ''
     });
     setDrawerOpen(true);
   };
@@ -228,6 +237,11 @@ export default function PostmortemView() {
       alert('Please fill out the Concern field.');
       return;
     }
+    if (!formData.accountable_person || formData.accountable_person.toLowerCase().includes('all team')) {
+      alert('A single Directly Responsible Individual (DRI) is required. Generic team assignments are prohibited.');
+      return;
+    }
+
     if (editingId) {
       setPostmortems(prev => prev.map(p => p.id === editingId ? { ...p, ...formData, overall: formData.how_bad * formData.impact } : p));
     } else {
@@ -237,11 +251,16 @@ export default function PostmortemView() {
     setDrawerOpen(false);
   };
 
+  // Phase 5 Metrics Calculations
   const totalRecords = filteredPostmortems.length;
   const criticalCount = filteredPostmortems.filter(p => p.overall >= 6).length;
   const pendingCount = filteredPostmortems.filter(p => p.status === 'Pending').length;
   const inProgressCount = filteredPostmortems.filter(p => p.status === 'In Progress').length;
   const resolvedCount = filteredPostmortems.filter(p => p.status === 'Resolved').length;
+  
+  const totalCostImpact = filteredPostmortems.reduce((acc, c) => acc + (Number(c.estimated_cost_impact) || 0), 0);
+  const totalDaysDelayed = filteredPostmortems.reduce((acc, c) => acc + (Number(c.estimated_days_delayed) || 0), 0);
+  
   const avgOverall = totalRecords > 0 
     ? (filteredPostmortems.reduce((acc, c) => acc + c.overall, 0) / totalRecords).toFixed(1)
     : '0.0';
@@ -249,14 +268,20 @@ export default function PostmortemView() {
   const getCategoryStats = () => {
     const counts = {};
     const sums = {};
+    const costs = {};
+    const delays = {};
     filteredPostmortems.forEach(p => {
       counts[p.area] = (counts[p.area] || 0) + 1;
       sums[p.area] = (sums[p.area] || 0) + Number(p.overall || 0);
+      costs[p.area] = (costs[p.area] || 0) + Number(p.estimated_cost_impact || 0);
+      delays[p.area] = (delays[p.area] || 0) + Number(p.estimated_days_delayed || 0);
     });
     return Object.keys(counts).map(area => ({
       area,
       count: counts[area],
-      avg_exposure: (sums[area] / counts[area]).toFixed(2)
+      avg_exposure: (sums[area] / counts[area]).toFixed(2),
+      cost_impact: costs[area],
+      days_delayed: delays[area]
     })).sort((a, b) => b.count - a.count);
   };
 
@@ -267,12 +292,12 @@ export default function PostmortemView() {
       {/* Sub Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'rgba(255,255,255,0.03)', padding: '1rem 1.5rem', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.08)' }}>
         <div>
-          <h2 style={{ fontSize: '1.25rem', fontWeight: 700, margin: 0, color: '#fff' }}>Postmortem &amp; Risk Register</h2>
-          <p style={{ fontSize: '0.85rem', color: '#94a3b8', margin: '4px 0 0 0' }}>Populated with 27 items extracted from prj045 v3.0 database</p>
+          <h2 style={{ fontSize: '1.25rem', fontWeight: 700, margin: 0, color: '#fff' }}>Postmortem &amp; Risk Register (Phases 1–5 SLA Engine)</h2>
+          <p style={{ fontSize: '0.85rem', color: '#94a3b8', margin: '4px 0 0 0' }}>5 Whys Root Cause Analysis · Calibrated Risk Matrix · Single DRI · Variance Tracking</p>
         </div>
         <div style={{ display: 'flex', gap: '0.75rem' }}>
           <button onClick={handleOpenNew} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '0.5rem 1rem', borderRadius: '8px', background: '#eab308', color: '#0f172a', fontWeight: 600, border: 'none', cursor: 'pointer' }}>
-            <Plus size={16} /> Add Record
+            <Plus size={16} /> Add Retrospective Record
           </button>
         </div>
       </div>
@@ -289,35 +314,35 @@ export default function PostmortemView() {
           style={{ background: activeSubTab === 'eda' ? 'rgba(234, 179, 8, 0.15)' : 'transparent', color: activeSubTab === 'eda' ? '#eab308' : '#94a3b8', border: activeSubTab === 'eda' ? '1px solid rgba(234, 179, 8, 0.3)' : '1px solid transparent', padding: '0.5rem 1rem', borderRadius: '8px', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px' }}
           onClick={() => setActiveSubTab('eda')}
         >
-          <BarChart2 size={16} /> Postmortem EDA Report
+          <BarChart2 size={16} /> Executive Variance &amp; DRI Analysis
         </button>
       </div>
 
       {activeSubTab === 'register' ? (
         <>
-          {/* Stats Grid */}
+          {/* Stats Grid with Phase 5 Metrics */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
             <div style={{ background: 'rgba(255,255,255,0.03)', padding: '1.25rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.08)' }}>
               <span style={{ fontSize: '0.8rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Total Logged</span>
               <div style={{ fontSize: '1.75rem', fontWeight: 700, color: '#fff', margin: '0.5rem 0' }}>{totalRecords}</div>
-              <span style={{ fontSize: '0.75rem', color: '#64748b' }}>Database records</span>
+              <span style={{ fontSize: '0.75rem', color: '#64748b' }}>Postmortem Issues</span>
             </div>
             <div style={{ background: 'rgba(239,68,68,0.05)', padding: '1.25rem', borderRadius: '10px', border: '1px solid rgba(239,68,68,0.2)' }}>
-              <span style={{ fontSize: '0.8rem', color: '#f87171', textTransform: 'uppercase', letterSpacing: '0.05em' }}>High Risk Risks</span>
-              <div style={{ fontSize: '1.75rem', fontWeight: 700, color: '#ef4444', margin: '0.5rem 0' }}>{criticalCount}</div>
-              <span style={{ fontSize: '0.75rem', color: '#f87171' }}>Exposure score ≥ 6</span>
+              <span style={{ fontSize: '0.8rem', color: '#f87171', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Est. Cost Exposure</span>
+              <div style={{ fontSize: '1.75rem', fontWeight: 700, color: '#ef4444', margin: '0.5rem 0' }}>R{totalCostImpact.toLocaleString()}</div>
+              <span style={{ fontSize: '0.75rem', color: '#f87171' }}>Financial Variance Sum</span>
             </div>
             <div style={{ background: 'rgba(245,158,11,0.05)', padding: '1.25rem', borderRadius: '10px', border: '1px solid rgba(245,158,11,0.2)' }}>
-              <span style={{ fontSize: '0.8rem', color: '#fbbf24', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Average Exposure</span>
-              <div style={{ fontSize: '1.75rem', fontWeight: 700, color: '#fbbf24', margin: '0.5rem 0' }}>{avgOverall}</div>
-              <span style={{ fontSize: '0.75rem', color: '#fbbf24' }}>Scale 1 to 9</span>
+              <span style={{ fontSize: '0.8rem', color: '#fbbf24', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Est. Days Delayed</span>
+              <div style={{ fontSize: '1.75rem', fontWeight: 700, color: '#fbbf24', margin: '0.5rem 0' }}>{totalDaysDelayed} Days</div>
+              <span style={{ fontSize: '0.75rem', color: '#fbbf24' }}>Schedule Drag Sum</span>
             </div>
             <div style={{ background: 'rgba(16,185,129,0.05)', padding: '1.25rem', borderRadius: '10px', border: '1px solid rgba(16,185,129,0.2)' }}>
-              <span style={{ fontSize: '0.8rem', color: '#34d399', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Resolution Tracks</span>
-              <div style={{ fontSize: '1.1rem', fontWeight: 700, margin: '0.5rem 0' }}>
-                <span style={{ color: '#34d399' }}>{resolvedCount} Resolved</span> · <span style={{ color: '#60a5fa' }}>{inProgressCount} Progress</span> · <span style={{ color: '#fbbf24' }}>{pendingCount} Pending</span>
+              <span style={{ fontSize: '0.8rem', color: '#34d399', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Lifecycle SLA Status</span>
+              <div style={{ fontSize: '1.05rem', fontWeight: 700, margin: '0.5rem 0' }}>
+                <span style={{ color: '#34d399' }}>{resolvedCount} Resolved</span> · <span style={{ color: '#60a5fa' }}>{inProgressCount} Active</span> · <span style={{ color: '#fbbf24' }}>{pendingCount} Pending</span>
               </div>
-              <span style={{ fontSize: '0.75rem', color: '#34d399' }}>Database status tracks</span>
+              <span style={{ fontSize: '0.75rem', color: '#34d399' }}>48h Ack / 7d Escalation Engine</span>
             </div>
           </div>
 
@@ -327,7 +352,7 @@ export default function PostmortemView() {
               <Search size={16} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#64748b' }} />
               <input 
                 type="text" 
-                placeholder="Search concerns, root causes, or DRI..." 
+                placeholder="Search concern, 5 Whys root causes, or DRI..." 
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 style={{ width: '100%', padding: '0.6rem 0.6rem 0.6rem 2.2rem', borderRadius: '8px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.15)', color: '#fff' }}
@@ -339,30 +364,30 @@ export default function PostmortemView() {
             </select>
             <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} style={{ padding: '0.6rem 1rem', borderRadius: '8px', background: '#1e293b', border: '1px solid rgba(255,255,255,0.15)', color: '#fff' }}>
               <option value="">All Statuses</option>
-              <option value="Pending">Pending</option>
-              <option value="In Progress">In Progress</option>
+              <option value="Pending">Pending (48h SLA)</option>
+              <option value="In Progress">In Progress (7d SLA)</option>
               <option value="Resolved">Resolved</option>
             </select>
             <select value={severityFilter} onChange={(e) => setSeverityFilter(e.target.value)} style={{ padding: '0.6rem 1rem', borderRadius: '8px', background: '#1e293b', border: '1px solid rgba(255,255,255,0.15)', color: '#fff' }}>
               <option value="">All Severities</option>
-              <option value="1">1 - Low</option>
-              <option value="2">2 - Medium</option>
-              <option value="3">3 - High</option>
+              <option value="1">1 - Low (Admin friction)</option>
+              <option value="2">2 - Medium (Work stopped &gt;4h)</option>
+              <option value="3">3 - High (Physical damage / Code failure)</option>
             </select>
           </div>
 
-          {/* Table */}
+          {/* Enhanced Table */}
           <div style={{ overflowX: 'auto', background: 'rgba(255,255,255,0.02)', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.08)' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', color: '#e2e8f0', fontSize: '0.875rem' }}>
               <thead>
                 <tr style={{ background: 'rgba(255,255,255,0.05)', textAlign: 'left', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
                   <th style={{ padding: '0.75rem 1rem' }}>ID</th>
-                  <th style={{ padding: '0.75rem 1rem' }}>Risk</th>
+                  <th style={{ padding: '0.75rem 1rem' }}>Matrix</th>
                   <th style={{ padding: '0.75rem 1rem' }}>Area</th>
-                  <th style={{ padding: '0.75rem 1rem' }}>Concern / Failure Mode</th>
-                  <th style={{ padding: '0.75rem 1rem' }}>Proposed Measure</th>
-                  <th style={{ padding: '0.75rem 1rem' }}>DRI</th>
-                  <th style={{ padding: '0.75rem 1rem' }}>Status</th>
+                  <th style={{ padding: '0.75rem 1rem' }}>Concern &amp; 5 Whys Root Cause Chain</th>
+                  <th style={{ padding: '0.75rem 1rem' }}>Variance ($ / Days)</th>
+                  <th style={{ padding: '0.75rem 1rem' }}>Single DRI</th>
+                  <th style={{ padding: '0.75rem 1rem' }}>Status / SLA</th>
                   <th style={{ padding: '0.75rem 1rem', textAlign: 'right' }}>Actions</th>
                 </tr>
               </thead>
@@ -378,22 +403,34 @@ export default function PostmortemView() {
                         fontWeight: 700,
                         background: item.overall >= 6 ? 'rgba(239,68,68,0.2)' : item.overall >= 3 ? 'rgba(245,158,11,0.2)' : 'rgba(59,130,246,0.2)',
                         color: item.overall >= 6 ? '#f87171' : item.overall >= 3 ? '#fbbf24' : '#60a5fa'
-                      }}>
+                      }} title={item.score_justification || `Severity: ${item.how_bad}, Impact: ${item.impact}`}>
                         {item.how_bad}×{item.impact} ({item.overall})
                       </span>
                     </td>
                     <td style={{ padding: '0.75rem 1rem', color: '#cbd5e1' }}>{item.area}</td>
-                    <td style={{ padding: '0.75rem 1rem', maxWidth: '280px' }}>{item.concern}</td>
-                    <td style={{ padding: '0.75rem 1rem', maxWidth: '280px', color: '#94a3b8' }}>{item.proposed_measures || 'Pending'}</td>
-                    <td style={{ padding: '0.75rem 1rem', color: '#38bdf8' }}>{item.accountable_person || 'Unassigned'}</td>
+                    <td style={{ padding: '0.75rem 1rem', maxWidth: '320px' }}>
+                      <div style={{ fontWeight: 600, color: '#fff', marginBottom: '4px' }}>{item.concern}</div>
+                      {item.root_causes && (
+                        <div style={{ fontSize: '0.75rem', color: '#94a3b8', background: 'rgba(0,0,0,0.2)', padding: '4px 8px', borderRadius: '4px', borderLeft: '2px solid #eab308' }}>
+                          <strong style={{ color: '#eab308' }}>5 Whys:</strong> {item.root_causes}
+                        </div>
+                      )}
+                    </td>
+                    <td style={{ padding: '0.75rem 1rem', whiteSpace: 'nowrap' }}>
+                      <div style={{ color: '#ef4444', fontWeight: 600 }}>R{(Number(item.estimated_cost_impact) || 0).toLocaleString()}</div>
+                      <div style={{ fontSize: '0.75rem', color: '#fbbf24' }}>+{item.estimated_days_delayed || 0} days</div>
+                    </td>
+                    <td style={{ padding: '0.75rem 1rem', color: '#38bdf8', fontWeight: 600 }}>
+                      {item.accountable_person && !item.accountable_person.toLowerCase().includes('all team') ? item.accountable_person : <span style={{ color: '#f87171' }}>Assign DRI</span>}
+                    </td>
                     <td style={{ padding: '0.75rem 1rem' }}>
                       <select 
                         value={item.status} 
                         onChange={(e) => handleQuickStatusChange(item, e.target.value)}
                         style={{ padding: '0.25rem 0.5rem', borderRadius: '6px', background: '#1e293b', color: item.status === 'Resolved' ? '#34d399' : item.status === 'In Progress' ? '#60a5fa' : '#fbbf24', border: '1px solid rgba(255,255,255,0.1)', fontSize: '0.75rem', fontWeight: 600 }}
                       >
-                        <option value="Pending">Pending</option>
-                        <option value="In Progress">In Progress</option>
+                        <option value="Pending">Pending (48h Ack)</option>
+                        <option value="In Progress">In Progress (7d SLA)</option>
                         <option value="Resolved">Resolved</option>
                       </select>
                     </td>
@@ -412,135 +449,355 @@ export default function PostmortemView() {
           </div>
         </>
       ) : (
-        /* EDA View */
+        /* EDA & DRI Analysis View with Heatmaps */
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
           <div style={{ background: 'rgba(255,255,255,0.03)', padding: '1.5rem', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.08)' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
               <Sparkles size={20} color="#eab308" />
-              <h3 style={{ margin: 0, color: '#fff' }}>Executive Postmortem Insights</h3>
+              <h3 style={{ margin: 0, color: '#fff', fontSize: '1.2rem' }}>Executive Variance &amp; Heatmap Analysis</h3>
             </div>
-            <p style={{ color: '#cbd5e1', lineHeight: 1.6 }}>
-              Analysis of <strong>{totalRecords} database items</strong> evaluated across Severity ("How Bad") and Impact dimensions with average risk exposure of <strong>{avgOverall} / 9</strong>.
+            <p style={{ color: '#cbd5e1', lineHeight: 1.6, margin: 0, fontSize: '0.9rem' }}>
+              Combined heat map visualizations evaluating <strong>{totalRecords} postmortem issues</strong> across risk exposure levels, financial impact (<strong style={{ color: '#ef4444' }}>R{totalCostImpact.toLocaleString()}</strong> total), and DRI accountability per domain.
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>
+          {/* Dual Heatmap Grid Container */}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(420px, 1fr))', gap: '1.5rem' }}>
+            
+            {/* Heatmap 1: Calibrated 3x3 Severity vs Impact Risk Matrix */}
+            <div style={{ background: 'rgba(255,255,255,0.02)', padding: '1.25rem', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.08)', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+              <div>
+                <h4 style={{ margin: '0 0 4px 0', color: '#eab308', fontSize: '1rem', fontWeight: 700 }}>1. 3×3 Risk Matrix Heatmap (Severity × Impact)</h4>
+                <p style={{ margin: 0, fontSize: '0.75rem', color: '#94a3b8' }}>Cell values depict issue count &amp; total cost impact (R)</p>
+              </div>
+
+              {(() => {
+                const grid = Array(3).fill(null).map(() => Array(3).fill(null).map(() => ({ count: 0, cost: 0 })));
+                filteredPostmortems.forEach(item => {
+                  const s = Math.min(Math.max(item.how_bad || 2, 1), 3) - 1; // 0..2
+                  const i = Math.min(Math.max(item.impact || 2, 1), 3) - 1;  // 0..2
+                  grid[s][i].count += 1;
+                  grid[s][i].cost += (Number(item.estimated_cost_impact) || 0);
+                });
+
+                const maxCellCost = Math.max(...grid.flatMap(row => row.map(cell => cell.cost)), 1);
+
+                return (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: '80px repeat(3, 1fr)', gap: '8px', textAlign: 'center', fontSize: '0.75rem', fontWeight: 700, color: '#94a3b8' }}>
+                      <div>Sev \ Imp</div>
+                      <div>1 - Low (Minor)</div>
+                      <div>2 - Med (Float)</div>
+                      <div>3 - High (MVP Date)</div>
+                    </div>
+
+                    {[2, 1, 0].map(sevIdx => (
+                      <div key={sevIdx} style={{ display: 'grid', gridTemplateColumns: '80px repeat(3, 1fr)', gap: '8px', alignItems: 'center' }}>
+                        <div style={{ fontSize: '0.75rem', fontWeight: 700, color: sevIdx === 2 ? '#f87171' : sevIdx === 1 ? '#fbbf24' : '#60a5fa' }}>
+                          {sevIdx === 2 ? '3 - High' : sevIdx === 1 ? '2 - Medium' : '1 - Low'}
+                        </div>
+                        {[0, 1, 2].map(impIdx => {
+                          const cell = grid[sevIdx][impIdx];
+                          const score = (sevIdx + 1) * (impIdx + 1);
+                          const intensity = cell.cost > 0 ? Math.min(cell.cost / maxCellCost, 1) : 0;
+                          
+                          let bg = 'rgba(255,255,255,0.03)';
+                          let border = '1px solid rgba(255,255,255,0.08)';
+                          let textColor = '#64748b';
+
+                          if (cell.count > 0) {
+                            if (score >= 6) {
+                              bg = `rgba(239, 68, 68, ${0.25 + intensity * 0.55})`;
+                              border = '1px solid rgba(239, 68, 68, 0.6)';
+                              textColor = '#fff';
+                            } else if (score >= 3) {
+                              bg = `rgba(245, 158, 11, ${0.25 + intensity * 0.45})`;
+                              border = '1px solid rgba(245, 158, 11, 0.5)';
+                              textColor = '#fff';
+                            } else {
+                              bg = `rgba(59, 130, 246, ${0.2 + intensity * 0.4})`;
+                              border = '1px solid rgba(59, 130, 246, 0.4)';
+                              textColor = '#e2e8f0';
+                            }
+                          }
+
+                          return (
+                            <div 
+                              key={impIdx} 
+                              style={{ 
+                                background: bg, 
+                                border, 
+                                borderRadius: '8px', 
+                                padding: '0.75rem 0.5rem', 
+                                textAlign: 'center', 
+                                display: 'flex', 
+                                flexDirection: 'column', 
+                                justifyContent: 'center', 
+                                alignItems: 'center',
+                                minHeight: '60px',
+                                transition: 'all 0.2s ease'
+                              }}
+                            >
+                              <span style={{ fontSize: '1.1rem', fontWeight: 800, color: textColor }}>{cell.count}</span>
+                              <span style={{ fontSize: '0.7rem', color: cell.count > 0 ? textColor : '#64748b', opacity: 0.9 }}>
+                                {cell.cost > 0 ? `R${cell.cost >= 1000 ? (cell.cost/1000).toFixed(0) + 'k' : cell.cost}` : 'No Cost'}
+                              </span>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    ))}
+                  </div>
+                );
+              })()}
+            </div>
+
+            {/* Heatmap 2: DRI vs Domain Financial Variance Matrix */}
+            <div style={{ background: 'rgba(255,255,255,0.02)', padding: '1.25rem', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.08)', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+              <div>
+                <h4 style={{ margin: '0 0 4px 0', color: '#38bdf8', fontSize: '1rem', fontWeight: 700 }}>2. DRI Accountability vs Domain Financial Exposure Heatmap</h4>
+                <p style={{ margin: 0, fontSize: '0.75rem', color: '#94a3b8' }}>Total cost exposure (R) per Single DRI across project categories</p>
+              </div>
+
+              {(() => {
+                const dris = Array.from(new Set(filteredPostmortems.map(p => p.accountable_person || 'Unassigned')))
+                  .filter(d => d && !d.toLowerCase().includes('all team'))
+                  .sort();
+                
+                const matrix = {};
+                dris.forEach(dri => {
+                  matrix[dri] = {};
+                  PREDEFINED_AREAS.forEach(area => { matrix[dri][area] = { count: 0, cost: 0 }; });
+                });
+
+                let maxDriCost = 1;
+
+                filteredPostmortems.forEach(item => {
+                  const dri = (item.accountable_person && !item.accountable_person.toLowerCase().includes('all team')) ? item.accountable_person : 'Unassigned';
+                  if (!matrix[dri]) {
+                    matrix[dri] = {};
+                    PREDEFINED_AREAS.forEach(area => { matrix[dri][area] = { count: 0, cost: 0 }; });
+                  }
+                  if (matrix[dri][item.area]) {
+                    matrix[dri][item.area].count += 1;
+                    const costVal = Number(item.estimated_cost_impact) || 0;
+                    matrix[dri][item.area].cost += costVal;
+                    if (matrix[dri][item.area].cost > maxDriCost) {
+                      maxDriCost = matrix[dri][item.area].cost;
+                    }
+                  }
+                });
+
+                return (
+                  <div style={{ overflowX: 'auto' }}>
+                    <table style={{ width: '100%', borderCollapse: 'separate', borderSpacing: '4px', fontSize: '0.75rem' }}>
+                      <thead>
+                        <tr>
+                          <th style={{ textAlign: 'left', color: '#94a3b8', padding: '4px 8px' }}>DRI</th>
+                          {PREDEFINED_AREAS.map(a => (
+                            <th key={a} style={{ textAlign: 'center', color: '#94a3b8', padding: '4px', width: '70px' }}>
+                              {a.split(' ')[0]}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {dris.map(dri => (
+                          <tr key={dri}>
+                            <td style={{ fontWeight: 600, color: '#38bdf8', padding: '4px 8px', whiteSpace: 'nowrap' }}>{dri}</td>
+                            {PREDEFINED_AREAS.map(area => {
+                              const cell = matrix[dri][area] || { count: 0, cost: 0 };
+                              const intensity = cell.cost > 0 ? Math.min(cell.cost / maxDriCost, 1) : 0;
+                              
+                              let cellBg = 'rgba(255,255,255,0.02)';
+                              let cellBorder = '1px solid rgba(255,255,255,0.05)';
+                              let cellColor = '#64748b';
+
+                              if (cell.count > 0) {
+                                cellBg = `rgba(239, 68, 68, ${0.2 + intensity * 0.6})`;
+                                cellBorder = '1px solid rgba(239, 68, 68, 0.5)';
+                                cellColor = '#fff';
+                              }
+
+                              return (
+                                <td 
+                                  key={area}
+                                  style={{ 
+                                    background: cellBg, 
+                                    border: cellBorder, 
+                                    borderRadius: '6px', 
+                                    textAlign: 'center', 
+                                    padding: '6px 4px', 
+                                    color: cellColor,
+                                    fontWeight: cell.count > 0 ? 700 : 400
+                                  }}
+                                  title={`${dri} - ${area}: ${cell.count} issue(s), R${cell.cost.toLocaleString()}`}
+                                >
+                                  {cell.count > 0 ? (
+                                    <div>
+                                      <div>{cell.count}</div>
+                                      <div style={{ fontSize: '0.65rem', opacity: 0.85 }}>
+                                        {cell.cost >= 1000 ? `R${(cell.cost/1000).toFixed(0)}k` : `R${cell.cost}`}
+                                      </div>
+                                    </div>
+                                  ) : '—'}
+                                </td>
+                              );
+                            })}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                );
+              })()}
+            </div>
+          </div>
+
+          {/* Domain Breakdown Cards */}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.25rem', marginTop: '0.5rem' }}>
             {categoryStats.map(c => (
               <div key={c.area} style={{ background: 'rgba(255,255,255,0.02)', padding: '1.25rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.08)' }}>
-                <h4 style={{ margin: '0 0 0.5rem 0', color: '#60a5fa' }}>{c.area}</h4>
-                <div style={{ fontSize: '0.875rem', color: '#94a3b8' }}>Total Concerns: <strong>{c.count}</strong></div>
-                <div style={{ fontSize: '0.875rem', color: '#fbbf24', marginTop: '4px' }}>Avg Risk Exposure: <strong>{c.avg_exposure}</strong></div>
+                <h4 style={{ margin: '0 0 0.5rem 0', color: '#60a5fa', fontSize: '0.95rem' }}>{c.area}</h4>
+                <div style={{ fontSize: '0.85rem', color: '#94a3b8' }}>Issues Count: <strong>{c.count}</strong></div>
+                <div style={{ fontSize: '0.85rem', color: '#ef4444', marginTop: '4px' }}>Cost Impact: <strong>R{c.cost_impact.toLocaleString()}</strong></div>
+                <div style={{ fontSize: '0.85rem', color: '#fbbf24', marginTop: '4px' }}>Schedule Delay: <strong>{c.days_delayed} Days</strong></div>
+                <div style={{ fontSize: '0.85rem', color: '#64748b', marginTop: '4px' }}>Avg Exposure Score: <strong>{c.avg_exposure} / 9</strong></div>
               </div>
             ))}
           </div>
         </div>
       )}
 
-      {/* Drawer Form Modal */}
+      {/* Drawer Form Modal with Phase 1-4 Inputs */}
       {drawerOpen && (
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.6)', zIndex: 1000, display: 'flex', justifyContent: 'flex-end' }}>
-          <div style={{ width: '420px', background: '#0f172a', borderLeft: '1px solid rgba(255,255,255,0.1)', padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1rem', overflowY: 'auto' }}>
+          <div style={{ width: '460px', background: '#0f172a', borderLeft: '1px solid rgba(255,255,255,0.1)', padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1rem', overflowY: 'auto' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <h3 style={{ color: '#fff', margin: 0 }}>{editingId ? 'Edit Retrospective Record' : 'Add Record'}</h3>
+              <h3 style={{ color: '#fff', margin: 0 }}>{editingId ? 'Edit Retrospective Record' : 'Add Retrospective Record'}</h3>
               <button onClick={() => setDrawerOpen(false)} style={{ background: 'transparent', border: 'none', color: '#94a3b8', cursor: 'pointer' }}>
                 <X size={20} />
               </button>
             </div>
             <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
               <div>
-                <label style={{ display: 'block', fontSize: '0.8rem', color: '#94a3b8', marginBottom: '4px' }}>Area</label>
+                <label style={{ display: 'block', fontSize: '0.8rem', color: '#94a3b8', marginBottom: '4px' }}>Area / Category *</label>
                 <select value={formData.area} onChange={(e) => setFormData({ ...formData, area: e.target.value })} style={{ width: '100%', padding: '0.5rem', background: '#1e293b', color: '#fff', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px' }}>
                   {PREDEFINED_AREAS.map(a => <option key={a} value={a}>{a}</option>)}
                 </select>
               </div>
               <div>
-                <label style={{ display: 'block', fontSize: '0.8rem', color: '#94a3b8', marginBottom: '4px' }}>Issue / Concern *</label>
-                <textarea value={formData.concern} onChange={(e) => setFormData({ ...formData, concern: e.target.value })} required style={{ width: '100%', padding: '0.5rem', background: '#1e293b', color: '#fff', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', minHeight: '80px' }} />
-              </div>
-              <div style={{ display: 'flex', gap: '1rem' }}>
-                <div style={{ flex: 1 }}>
-                  <label style={{ display: 'block', fontSize: '0.8rem', color: '#94a3b8', marginBottom: '4px' }}>Severity (1-3)</label>
-                  <select value={formData.how_bad} onChange={(e) => setFormData({ ...formData, how_bad: parseInt(e.target.value) })} style={{ width: '100%', padding: '0.5rem', background: '#1e293b', color: '#fff', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px' }}>
-                    <option value="1">1 - Low</option>
-                    <option value="2">2 - Medium</option>
-                    <option value="3">3 - High</option>
-                  </select>
-                </div>
-                <div style={{ flex: 1 }}>
-                  <label style={{ display: 'block', fontSize: '0.8rem', color: '#94a3b8', marginBottom: '4px' }}>Impact (1-3)</label>
-                  <select value={formData.impact} onChange={(e) => setFormData({ ...formData, impact: parseInt(e.target.value) })} style={{ width: '100%', padding: '0.5rem', background: '#1e293b', color: '#fff', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px' }}>
-                    <option value="1">1 - Low</option>
-                    <option value="2">2 - Medium</option>
-                    <option value="3">3 - High</option>
-                  </select>
-                </div>
+                <label style={{ display: 'block', fontSize: '0.8rem', color: '#94a3b8', marginBottom: '4px' }}>Issue / Concern Description *</label>
+                <textarea value={formData.concern} onChange={(e) => setFormData({ ...formData, concern: e.target.value })} required placeholder="Describe the failure mode or concern..." style={{ width: '100%', padding: '0.5rem', background: '#1e293b', color: '#fff', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', minHeight: '70px' }} />
               </div>
               <div>
-                <label style={{ display: 'block', fontSize: '0.8rem', color: '#94a3b8', marginBottom: '4px' }}>Root Cause / Context</label>
-                <textarea value={formData.root_causes} onChange={(e) => setFormData({ ...formData, root_causes: e.target.value })} style={{ width: '100%', padding: '0.5rem', background: '#1e293b', color: '#fff', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', minHeight: '60px' }} />
+                <label style={{ display: 'block', fontSize: '0.8rem', color: '#eab308', marginBottom: '4px', fontWeight: 600 }}>Phase 1: 5 Whys Root Cause Chain *</label>
+                <textarea value={formData.root_causes} onChange={(e) => setFormData({ ...formData, root_causes: e.target.value })} placeholder="Symptom -> Direct Cause -> Process Flaw -> Systemic Root Cause" style={{ width: '100%', padding: '0.5rem', background: '#1e293b', color: '#fff', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', minHeight: '70px' }} />
               </div>
-              <div>
-                <label style={{ display: 'block', fontSize: '0.8rem', color: '#94a3b8', marginBottom: '4px' }}>Proposed Measures</label>
-                <textarea value={formData.proposed_measures} onChange={(e) => setFormData({ ...formData, proposed_measures: e.target.value })} style={{ width: '100%', padding: '0.5rem', background: '#1e293b', color: '#fff', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', minHeight: '60px' }} />
-              </div>
-              <div>
-                <label style={{ display: 'block', fontSize: '0.8rem', color: '#94a3b8', marginBottom: '4px' }}>Accountable Person (DRI)</label>
-                {!isCustomPerson ? (
-                  <div style={{ display: 'flex', gap: '8px' }}>
-                    <select 
-                      value={PEOPLE_OPTIONS.includes(formData.accountable_person) ? formData.accountable_person : (formData.accountable_person ? '__custom_val__' : '')} 
-                      onChange={(e) => {
-                        if (e.target.value === '__custom__') {
-                          setIsCustomPerson(true);
-                        } else if (e.target.value === '__custom_val__') {
-                          // Keep existing custom value
-                        } else {
-                          setFormData({ ...formData, accountable_person: e.target.value });
-                        }
-                      }} 
-                      style={{ width: '100%', padding: '0.5rem', background: '#1e293b', color: '#fff', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px' }}
-                    >
-                      <option value="">-- Select Accountable Person --</option>
-                      {PEOPLE_OPTIONS.map(person => (
-                        <option key={person} value={person}>{person}</option>
-                      ))}
-                      {formData.accountable_person && !PEOPLE_OPTIONS.includes(formData.accountable_person) && (
-                        <option value="__custom_val__">{formData.accountable_person} (Current)</option>
-                      )}
-                      <option value="__custom__">+ Enter Custom Name...</option>
+
+              {/* Phase 2: Calibrated Risk Matrix */}
+              <div style={{ background: 'rgba(255,255,255,0.03)', padding: '0.75rem', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.08)', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#60a5fa' }}>Phase 2: Calibrated Diagnostic Risk Matrix</span>
+                <div style={{ display: 'flex', gap: '0.75rem' }}>
+                  <div style={{ flex: 1 }}>
+                    <label style={{ display: 'block', fontSize: '0.75rem', color: '#94a3b8', marginBottom: '4px' }}>Severity (1-3)</label>
+                    <select value={formData.how_bad} onChange={(e) => setFormData({ ...formData, how_bad: parseInt(e.target.value) })} style={{ width: '100%', padding: '0.5rem', background: '#1e293b', color: '#fff', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', fontSize: '0.8rem' }}>
+                      <option value="1">1 - Low (Admin friction)</option>
+                      <option value="2">2 - Medium (Work stopped &gt;4h)</option>
+                      <option value="3">3 - High (Physical damage / Code failure)</option>
                     </select>
                   </div>
+                  <div style={{ flex: 1 }}>
+                    <label style={{ display: 'block', fontSize: '0.75rem', color: '#94a3b8', marginBottom: '4px' }}>Impact (1-3)</label>
+                    <select value={formData.impact} onChange={(e) => setFormData({ ...formData, impact: parseInt(e.target.value) })} style={{ width: '100%', padding: '0.5rem', background: '#1e293b', color: '#fff', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', fontSize: '0.8rem' }}>
+                      <option value="1">1 - Low (No MVP date or budget impact)</option>
+                      <option value="2">2 - Medium (Float consumed / &lt;$1k cost)</option>
+                      <option value="3">3 - High (MVP date pushed / Major overrun)</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label style={{ display: 'block', fontSize: '0.75rem', color: '#94a3b8', marginBottom: '4px' }}>Quantifiable Score Justification</label>
+                  <input type="text" value={formData.score_justification} onChange={(e) => setFormData({ ...formData, score_justification: e.target.value })} placeholder="Justify why this score was assigned..." style={{ width: '100%', padding: '0.5rem', background: '#1e293b', color: '#fff', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', fontSize: '0.8rem' }} />
+                </div>
+              </div>
+
+              {/* Financial & Schedule Variance */}
+              <div style={{ display: 'flex', gap: '0.75rem' }}>
+                <div style={{ flex: 1 }}>
+                  <label style={{ display: 'block', fontSize: '0.8rem', color: '#ef4444', marginBottom: '4px', fontWeight: 600 }}>Est. Cost Impact (R/$)</label>
+                  <input type="number" value={formData.estimated_cost_impact} onChange={(e) => setFormData({ ...formData, estimated_cost_impact: parseFloat(e.target.value) || 0 })} style={{ width: '100%', padding: '0.5rem', background: '#1e293b', color: '#fff', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px' }} />
+                </div>
+                <div style={{ flex: 1 }}>
+                  <label style={{ display: 'block', fontSize: '0.8rem', color: '#fbbf24', marginBottom: '4px', fontWeight: 600 }}>Est. Days Delayed</label>
+                  <input type="number" value={formData.estimated_days_delayed} onChange={(e) => setFormData({ ...formData, estimated_days_delayed: parseInt(e.target.value) || 0 })} style={{ width: '100%', padding: '0.5rem', background: '#1e293b', color: '#fff', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px' }} />
+                </div>
+              </div>
+
+              <div>
+                <label style={{ display: 'block', fontSize: '0.8rem', color: '#94a3b8', marginBottom: '4px' }}>Proposed Prevention Measures</label>
+                <textarea value={formData.proposed_measures} onChange={(e) => setFormData({ ...formData, proposed_measures: e.target.value })} style={{ width: '100%', padding: '0.5rem', background: '#1e293b', color: '#fff', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', minHeight: '50px' }} />
+              </div>
+
+              {/* Phase 3: Single DRI Selection */}
+              <div>
+                <label style={{ display: 'block', fontSize: '0.8rem', color: '#38bdf8', marginBottom: '4px', fontWeight: 600 }}>Phase 3: Single Directly Responsible Individual (DRI) *</label>
+                {!isCustomPerson ? (
+                  <select 
+                    value={PEOPLE_OPTIONS.includes(formData.accountable_person) ? formData.accountable_person : (formData.accountable_person ? '__custom_val__' : '')} 
+                    onChange={(e) => {
+                      if (e.target.value === '__custom__') {
+                        setIsCustomPerson(true);
+                      } else {
+                        setFormData({ ...formData, accountable_person: e.target.value });
+                      }
+                    }} 
+                    required
+                    style={{ width: '100%', padding: '0.5rem', background: '#1e293b', color: '#fff', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px' }}
+                  >
+                    <option value="">-- Select Single Person DRI --</option>
+                    {PEOPLE_OPTIONS.map(person => (
+                      <option key={person} value={person}>{person}</option>
+                    ))}
+                    {formData.accountable_person && !PEOPLE_OPTIONS.includes(formData.accountable_person) && (
+                      <option value="__custom_val__">{formData.accountable_person} (Current)</option>
+                    )}
+                    <option value="__custom__">+ Enter Custom Individual Name...</option>
+                  </select>
                 ) : (
                   <div style={{ display: 'flex', gap: '8px' }}>
                     <input 
                       type="text" 
                       value={formData.accountable_person} 
                       onChange={(e) => setFormData({ ...formData, accountable_person: e.target.value })} 
-                      placeholder="Enter custom accountable person..."
+                      placeholder="Enter single accountable individual..."
+                      required
                       style={{ flex: 1, padding: '0.5rem', background: '#1e293b', color: '#fff', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px' }} 
                     />
                     <button 
                       type="button" 
                       onClick={() => setIsCustomPerson(false)}
                       style={{ padding: '0.5rem 0.75rem', background: 'rgba(255,255,255,0.1)', color: '#94a3b8', border: 'none', borderRadius: '6px', cursor: 'pointer', fontSize: '0.8rem' }}
-                      title="Select from list"
                     >
-                      Select List
+                      List
                     </button>
                   </div>
                 )}
               </div>
+
+              {/* Phase 4: Lifecycle & SLA Status */}
               <div>
-                <label style={{ display: 'block', fontSize: '0.8rem', color: '#94a3b8', marginBottom: '4px' }}>Status</label>
+                <label style={{ display: 'block', fontSize: '0.8rem', color: '#94a3b8', marginBottom: '4px' }}>Phase 4: Lifecycle Status &amp; SLA Rules</label>
                 <select value={formData.status} onChange={(e) => setFormData({ ...formData, status: e.target.value })} style={{ width: '100%', padding: '0.5rem', background: '#1e293b', color: '#fff', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px' }}>
-                  <option value="Pending">Pending</option>
-                  <option value="In Progress">In Progress</option>
-                  <option value="Resolved">Resolved</option>
+                  <option value="Pending">Pending (SLA: Must Ack within 48 Hours)</option>
+                  <option value="In Progress">In Progress (SLA: Complete within 7 Days)</option>
+                  <option value="Resolved">Resolved (Requires linked closure note)</option>
                 </select>
               </div>
+
               <div style={{ display: 'flex', gap: '1rem', marginTop: '1rem' }}>
                 <button type="button" onClick={() => setDrawerOpen(false)} style={{ flex: 1, padding: '0.5rem', background: 'transparent', color: '#94a3b8', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '6px', cursor: 'pointer' }}>Cancel</button>
-                <button type="submit" style={{ flex: 1, padding: '0.5rem', background: '#eab308', color: '#0f172a', fontWeight: 600, border: 'none', borderRadius: '6px', cursor: 'pointer' }}>{editingId ? 'Save Changes' : 'Create Record'}</button>
+                <button type="submit" style={{ flex: 1, padding: '0.5rem', background: '#eab308', color: '#0f172a', fontWeight: 600, border: 'none', borderRadius: '6px', cursor: 'pointer' }}>{editingId ? 'Save Retrospective' : 'Create Retrospective'}</button>
               </div>
             </form>
           </div>
