@@ -189,8 +189,8 @@ This register compiles key project issues, problems, root causes, and learnings 
 - **Proposed Measures (Prevention)**: Deploy updated software release with database-connected incremental numbering for elements and panels.
 - **Specific Action Item**: Update element codes: Locate all components and reassign the correct element type identification codes using the new software release.
 - **Accountable Person**: Kirsten
-- **Action Item Status**: **Pending**
-- **Severity**: How Bad = 2, Impact = 2 (Overall Score = 4)
+- **Action Item Status**: **Resolved**
+- **Severity**: How Bad = 1, Impact = 2 (Overall Score = 2)
 
 ### [Occurrence of Risk #13] Five panels damaged during transit from factory to site. **
 
@@ -199,7 +199,7 @@ This register compiles key project issues, problems, root causes, and learnings 
 - **Proposed Measures (Prevention)**: Consolidated with Risk #13. Mitigated via crane trucks for mechanical offloading/erection and kayak-style storage racks.
 - **Accountable Person**: Kirsten
 - **Action Item Status**: **Resolved**
-- **Severity**: How Bad = 2, Impact = 2 (Overall Score = 4)
+- **Severity**: How Bad = 2, Impact = 3 (Overall Score = 6)
 
 ## Timeline & Scheduling
 
