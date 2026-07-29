@@ -114,8 +114,8 @@ app.get('/api/postmortem', (req, res) => {
     params.push(searchVal, searchVal, searchVal, searchVal);
   }
 
-  // Sort by overall risk score descending, then by id descending
-  query += ' ORDER BY overall DESC, id DESC';
+  // Sort starting from ID #1 ascending
+  query += ' ORDER BY id ASC';
 
   db.all(query, params, (err, rows) => {
     if (err) {

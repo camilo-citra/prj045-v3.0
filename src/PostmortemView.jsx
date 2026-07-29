@@ -163,21 +163,23 @@ export default function PostmortemView() {
     fetchRecords();
   }, [search, areaFilter, statusFilter, severityFilter]);
 
-  // Client-side filtering over postmortems
-  const filteredPostmortems = postmortems.filter(item => {
-    if (areaFilter && item.area !== areaFilter) return false;
-    if (statusFilter && item.status !== statusFilter) return false;
-    if (severityFilter && item.how_bad !== parseInt(severityFilter)) return false;
-    if (search) {
-      const q = search.toLowerCase();
-      const matchConcern = item.concern?.toLowerCase().includes(q);
-      const matchCauses = item.root_causes?.toLowerCase().includes(q);
-      const matchMeasures = item.proposed_measures?.toLowerCase().includes(q);
-      const matchPerson = item.accountable_person?.toLowerCase().includes(q);
-      return matchConcern || matchCauses || matchMeasures || matchPerson;
-    }
-    return true;
-  });
+  // Client-side filtering over postmortems (sorted starting from ID #1 ascending)
+  const filteredPostmortems = postmortems
+    .filter(item => {
+      if (areaFilter && item.area !== areaFilter) return false;
+      if (statusFilter && item.status !== statusFilter) return false;
+      if (severityFilter && item.how_bad !== parseInt(severityFilter)) return false;
+      if (search) {
+        const q = search.toLowerCase();
+        const matchConcern = item.concern?.toLowerCase().includes(q);
+        const matchCauses = item.root_causes?.toLowerCase().includes(q);
+        const matchMeasures = item.proposed_measures?.toLowerCase().includes(q);
+        const matchPerson = item.accountable_person?.toLowerCase().includes(q);
+        return matchConcern || matchCauses || matchMeasures || matchPerson;
+      }
+      return true;
+    })
+    .sort((a, b) => (Number(a.id) || 0) - (Number(b.id) || 0));
 
   const handleOpenNew = () => {
     setEditingId(null);
@@ -215,8 +217,8 @@ export default function PostmortemView() {
       action_items: item.action_items || '',
       accountable_person: person,
       status: item.status || 'Pending',
-      estimated_cost_impact: item.estimated_cost_impact || 0,
-      estimated_days_delayed: item.estimated_days_delayed || 0,
+      estimated_cost_impact: item.estimated_cost_impact !== undefined ? Number(item.estimated_cost_impact) : 0,
+      estimated_days_delayed: item.estimated_days_delayed !== undefined ? Number(item.estimated_days_delayed) : 0,
       score_justification: item.score_justification || ''
     });
     setDrawerOpen(true);
@@ -224,18 +226,16 @@ export default function PostmortemView() {
 
   const handleDelete = async (id) => {
     if (!window.confirm('Are you sure you want to delete this retrospective record?')) return;
+    setPostmortems(prev => prev.filter(p => p.id !== id));
     try {
       const res = await fetch(`/api/postmortem/${id}`, {
         method: 'DELETE'
       });
       if (res.ok) {
         fetchRecords();
-      } else {
-        setPostmortems(prev => prev.filter(p => p.id !== id));
       }
     } catch (err) {
       console.error('Error deleting record via API:', err);
-      setPostmortems(prev => prev.filter(p => p.id !== id));
     }
   };
 
@@ -266,6 +266,23 @@ export default function PostmortemView() {
       return;
     }
 
+    const payload = {
+      ...formData,
+      how_bad: Number(formData.how_bad) || 2,
+      impact: Number(formData.impact) || 2,
+      overall: (Number(formData.how_bad) || 2) * (Number(formData.impact) || 2),
+      estimated_cost_impact: Number(formData.estimated_cost_impact) || 0,
+      estimated_days_delayed: Number(formData.estimated_days_delayed) || 0
+    };
+
+    // Optimistically update local state so UI reflects changes instantly
+    if (editingId) {
+      setPostmortems(prev => prev.map(p => p.id === editingId ? { ...p, ...payload, id: editingId } : p));
+    } else {
+      const newId = Math.max(...postmortems.map(p => p.id), 0) + 1;
+      setPostmortems(prev => [...prev, { id: newId, ...payload }]);
+    }
+
     try {
       const url = editingId ? `/api/postmortem/${editingId}` : '/api/postmortem';
       const method = editingId ? 'PUT' : 'POST';
@@ -273,27 +290,14 @@ export default function PostmortemView() {
       const res = await fetch(url, {
         method,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData)
+        body: JSON.stringify(payload)
       });
 
       if (res.ok) {
-        fetchRecords();
-      } else {
-        if (editingId) {
-          setPostmortems(prev => prev.map(p => p.id === editingId ? { ...p, ...formData, overall: formData.how_bad * formData.impact } : p));
-        } else {
-          const newId = Math.max(...postmortems.map(p => p.id), 0) + 1;
-          setPostmortems(prev => [...prev, { id: newId, ...formData, overall: formData.how_bad * formData.impact }]);
-        }
+        await fetchRecords();
       }
     } catch (err) {
       console.error('Error saving record via API:', err);
-      if (editingId) {
-        setPostmortems(prev => prev.map(p => p.id === editingId ? { ...p, ...formData, overall: formData.how_bad * formData.impact } : p));
-      } else {
-        const newId = Math.max(...postmortems.map(p => p.id), 0) + 1;
-        setPostmortems(prev => [...prev, { id: newId, ...formData, overall: formData.how_bad * formData.impact }]);
-      }
     }
     setDrawerOpen(false);
   };
