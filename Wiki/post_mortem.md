@@ -197,7 +197,8 @@ This register compiles key project issues, problems, root causes, and learnings 
 - **Description**: [Occurrence of Risk #13] Five panels damaged during transit from factory to site. **
 - **Assumed Root Causes**: Excessive panel weight, web flexing, and reliance on manual offloading methods. **
 - **Proposed Measures (Prevention)**: Consolidated with Risk #13. Mitigated via crane trucks for mechanical offloading/erection and kayak-style storage racks.
-- **Action Item Status**: **Pending**
+- **Accountable Person**: Kirsten
+- **Action Item Status**: **Resolved**
 - **Severity**: How Bad = 2, Impact = 2 (Overall Score = 4)
 
 ## Timeline & Scheduling
