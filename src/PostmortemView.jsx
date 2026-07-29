@@ -456,10 +456,12 @@ export default function PostmortemView() {
                     </td>
                     <td style={{ padding: '0.75rem 1rem', color: '#cbd5e1' }}>{item.area}</td>
                     <td style={{ padding: '0.75rem 1rem', maxWidth: '320px' }}>
-                      <div style={{ fontWeight: 600, color: '#fff', marginBottom: '4px' }}>{item.concern}</div>
+                      <div style={{ fontWeight: 600, color: '#fff', marginBottom: '4px' }}>
+                        {item.concern ? item.concern.replace(/\s*\*\*+\s*$/g, '').replace(/\*\*/g, '').trim() : ''}
+                      </div>
                       {item.root_causes && (
                         <div style={{ fontSize: '0.75rem', color: '#94a3b8', background: 'rgba(0,0,0,0.2)', padding: '4px 8px', borderRadius: '4px', borderLeft: '2px solid #eab308' }}>
-                          <strong style={{ color: '#eab308' }}>5 Whys:</strong> {item.root_causes}
+                          <strong style={{ color: '#eab308' }}>5 Whys:</strong> {item.root_causes.replace(/\s*\*\*+\s*$/g, '').replace(/\*\*/g, '').trim()}
                         </div>
                       )}
                     </td>

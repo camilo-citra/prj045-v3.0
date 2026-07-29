@@ -57,7 +57,7 @@ async function seed() {
 
       const concern = cols[2].replace(/\*\*/g, '').replace(/\*/g, '').trim();
       
-      let rootCauses = cols[3].trim();
+      let rootCauses = cols[3].replace(/\*\*/g, '').replace(/\*/g, '').trim();
       if (rootCauses === '-') rootCauses = '';
 
       let prevMeasure = cols[4].trim();

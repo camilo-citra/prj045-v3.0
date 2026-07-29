@@ -17,9 +17,9 @@ This register compiles key project issues, problems, root causes, and learnings 
 
 ## Costing & Budget
 
-### **Autodesk Permissions Blocker.** The QS and factory teams lack access to the ACC platform, leading to data silos and manual workarounds.
+### Autodesk Permissions Blocker. The QS and factory teams lack access to the ACC platform, leading to data silos and manual workarounds.
 
-- **Description**: **Autodesk Permissions Blocker.** The QS and factory teams lack access to the ACC platform, leading to data silos and manual workarounds.
+- **Description**: Autodesk Permissions Blocker. The QS and factory teams lack access to the ACC platform, leading to data silos and manual workarounds.
 - **Proposed Measures (Prevention)**: Ensure the BIM design support team creates a master permissions table to grant appropriate access to consultants and downstream users.
 - **Specific Action Item**: **Wall Deadline Follow-up:** Check in with the wall modeling team to review progress and ensure deadlines are met.
 - **Accountable Person**: Adrien Gesulfo
@@ -136,18 +136,18 @@ This register compiles key project issues, problems, root causes, and learnings 
 - **Action Item Status**: **Pending**
 - **Severity**: How Bad = 2, Impact = 2 (Overall Score = 4)
 
-### **Knowledge Silos in Production.** The factory team is unaware of the existing CPP3 workflow and is attempting to create redundant processes.
+### Knowledge Silos in Production. The factory team is unaware of the existing CPP3 workflow and is attempting to create redundant processes.
 
-- **Description**: **Knowledge Silos in Production.** The factory team is unaware of the existing CPP3 workflow and is attempting to create redundant processes.
+- **Description**: Knowledge Silos in Production. The factory team is unaware of the existing CPP3 workflow and is attempting to create redundant processes.
 - **Proposed Measures (Prevention)**: Accelerate the completion of the Confluence wiki page to centralize all documentation, bridging the gap between engineering and the factory floor.
 - **Specific Action Item**: **Model Progress Updates:** Keep PM updated on the wall modeling progress with Kirsten and the engineering team.
 - **Accountable Person**: Adrien Gesulfo
 - **Action Item Status**: **Pending**
 - **Severity**: How Bad = 2, Impact = 2 (Overall Score = 4)
 
-### **Draft Program Misalignment.** The current management program is out of sequence, scheduling construction/manufacturing to start before production drawings and coordination are fully finalized, risking severe on-site errors and rushing.
+### Draft Program Misalignment. The current management program is out of sequence, scheduling construction/manufacturing to start before production drawings and coordination are fully finalized, risking severe on-site errors and rushing.
 
-- **Description**: **Draft Program Misalignment.** The current management program is out of sequence, scheduling construction/manufacturing to start before production drawings and coordination are fully finalized, risking severe on-site errors and rushing.
+- **Description**: Draft Program Misalignment. The current management program is out of sequence, scheduling construction/manufacturing to start before production drawings and coordination are fully finalized, risking severe on-site errors and rushing.
 - **Proposed Measures (Prevention)**: Camilo to immediately revise the schedule (specifically adjusting line items 29 and 30) to include the new coordination periods, sign-off gates, and concrete curing times.
 - **Specific Action Item**: **Revise Project Program:** Update the overall schedule to fix misalignments, adjust line items 29/30, and add the two new sign-off gates.
 - **Accountable Person**: Camilo Mogni
@@ -172,30 +172,30 @@ This register compiles key project issues, problems, root causes, and learnings 
 - **Action Item Status**: **Pending**
 - **Severity**: How Bad = 2, Impact = 2 (Overall Score = 4)
 
-### Production team experienced severe workload pressure and rework during assembly drawing creation. **
+### Production team experienced severe workload pressure and rework during assembly drawing creation.
 
-- **Description**: Production team experienced severe workload pressure and rework during assembly drawing creation. **
-- **Assumed Root Causes**: Late onboarding of the production unit after architectural and structural engineering coordination was already finalized. **
+- **Description**: Production team experienced severe workload pressure and rework during assembly drawing creation.
+- **Assumed Root Causes**: Late onboarding of the production unit after architectural and structural engineering coordination was already finalized.
 - **Proposed Measures (Prevention)**: Involve production specialists from project kickoff to model concepts and review constructability concurrently.
 - **Specific Action Item**: Implement Milestone Reviews: Schedule regular interim reviews with the CEO to align on major project decisions and communicate updates to the team.
 - **Accountable Person**: Camilo Mogni
 - **Action Item Status**: **Pending**
 - **Severity**: How Bad = 2, Impact = 2 (Overall Score = 4)
 
-### Panel identification codes output inconsistently by software during production export. **
+### Panel identification codes output inconsistently by software during production export.
 
-- **Description**: Panel identification codes output inconsistently by software during production export. **
-- **Assumed Root Causes**: Volume rounding variances and improper profile ID nesting during nest-and-cut website exports. **
+- **Description**: Panel identification codes output inconsistently by software during production export.
+- **Assumed Root Causes**: Volume rounding variances and improper profile ID nesting during nest-and-cut website exports.
 - **Proposed Measures (Prevention)**: Deploy updated software release with database-connected incremental numbering for elements and panels.
 - **Specific Action Item**: Update element codes: Locate all components and reassign the correct element type identification codes using the new software release.
 - **Accountable Person**: Kirsten
 - **Action Item Status**: **Resolved**
 - **Severity**: How Bad = 1, Impact = 2 (Overall Score = 2)
 
-### [Occurrence of Risk #13] Five panels damaged during transit from factory to site. **
+### [Occurrence of Risk #13] Five panels damaged during transit from factory to site.
 
-- **Description**: [Occurrence of Risk #13] Five panels damaged during transit from factory to site. **
-- **Assumed Root Causes**: Excessive panel weight, web flexing, and reliance on manual offloading methods. **
+- **Description**: [Occurrence of Risk #13] Five panels damaged during transit from factory to site.
+- **Assumed Root Causes**: Excessive panel weight, web flexing, and reliance on manual offloading methods.
 - **Proposed Measures (Prevention)**: Consolidated with Risk #13. Mitigated via crane trucks for mechanical offloading/erection and kayak-style storage racks.
 - **Accountable Person**: Kirsten
 - **Action Item Status**: **Resolved**
@@ -235,18 +235,18 @@ This register compiles key project issues, problems, root causes, and learnings 
 - **Action Item Status**: **Pending**
 - **Severity**: How Bad = 2, Impact = 2 (Overall Score = 4)
 
-### **Winter Concrete Curing Times.** Standard 7-day curing times may be insufficient due to approaching winter weather, potentially delaying the unpropping of the roof and the drilling for chemical anchors.
+### Winter Concrete Curing Times. Standard 7-day curing times may be insufficient due to approaching winter weather, potentially delaying the unpropping of the roof and the drilling for chemical anchors.
 
-- **Description**: **Winter Concrete Curing Times.** Standard 7-day curing times may be insufficient due to approaching winter weather, potentially delaying the unpropping of the roof and the drilling for chemical anchors.
+- **Description**: Winter Concrete Curing Times. Standard 7-day curing times may be insufficient due to approaching winter weather, potentially delaying the unpropping of the roof and the drilling for chemical anchors.
 - **Proposed Measures (Prevention)**: Engineering (Daniel/Lana) to explicitly specify minimum curing times and weather-dependent tolerances in the official Quality Management (QM) documentation. Lana will also be on-site ~3 days a week for physical inspections.
 - **Specific Action Item**: **Develop Project-Specific QC:** Meet with Tea (Engineering) to convert generic checklists into project-specific tolerances.
 - **Accountable Person**: Ryno Van Den Berg
 - **Action Item Status**: **Pending**
 - **Severity**: How Bad = 2, Impact = 2 (Overall Score = 4)
 
-### **Design vs. Construction Timeline Disconnect.** Design teams felt rushed to issue Rev 0 while minor coordination with production is ongoing.
+### Design vs. Construction Timeline Disconnect. Design teams felt rushed to issue Rev 0 while minor coordination with production is ongoing.
 
-- **Description**: **Design vs. Construction Timeline Disconnect.** Design teams felt rushed to issue Rev 0 while minor coordination with production is ongoing.
+- **Description**: Design vs. Construction Timeline Disconnect. Design teams felt rushed to issue Rev 0 while minor coordination with production is ongoing.
 - **Proposed Measures (Prevention)**: Moving forward, the team will lean entirely on the RFI process to bridge the gap between Rev 0 and Rev 1 without stalling site establishment.
 - **Specific Action Item**: **Issue Updated BoQ:** Distribute the updated Bill of Quantities for team review.
 - **Accountable Person**: Yanga Mqhatu
@@ -271,10 +271,10 @@ This register compiles key project issues, problems, root causes, and learnings 
 - **Action Item Status**: **Pending**
 - **Severity**: How Bad = 2, Impact = 2 (Overall Score = 4)
 
-### [Occurrence of Risk #14] Late change in beam construction sequence required rework on production models and cutting schedules. **
+### [Occurrence of Risk #14] Late change in beam construction sequence required rework on production models and cutting schedules.
 
-- **Description**: [Occurrence of Risk #14] Late change in beam construction sequence required rework on production models and cutting schedules. **
-- **Assumed Root Causes**: Disconnected discussions with executive leadership without PM-centralized alignment or early detailed construction programs. **
+- **Description**: [Occurrence of Risk #14] Late change in beam construction sequence required rework on production models and cutting schedules.
+- **Assumed Root Causes**: Disconnected discussions with executive leadership without PM-centralized alignment or early detailed construction programs.
 - **Proposed Measures (Prevention)**: Consolidated with Risk #14. Mitigated via centralizing all scope discussions through the PM and introducing CEO milestone review gates.
 - **Specific Action Item**: Implement Milestone Reviews: Schedule regular interim reviews with the CEO to align on major project decisions and communicate updates to the team.
 - **Accountable Person**: Camilo Mogni
