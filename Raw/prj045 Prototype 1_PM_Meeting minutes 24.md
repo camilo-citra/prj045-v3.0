@@ -86,7 +86,7 @@ To eliminate micro-management of individual supplier invoices, the team agreed t
 | ACT-006 | Schedule an R\&D costing alignment meeting with Camilo Mogni and Kosha two days prior to panel erection. | Etumeleng Maloma | 2026-08-04 | Pending |
 | ACT-007 | Issue meeting invite and attach revised claim and cost report documents for the August 7th cost report meeting. | Etumeleng Maloma | 2026-08-05 | Pending |
 | ACT-008 | Define specific resource tracking columns and budget variance metrics in the monthly cost report format. | Camilo Mogni, Etumeleng Maloma | 2026-08-05 | Pending |
-| ACT-009 | Gather container shipping rates (via Anton) and determine US pricing factors for the US feasibility study. | Dwayne, Camilo Mogni | 2026-08-30 | Pending |
+| ACT-009 | Gather container shipping rates (via Anton) and determine US pricing factors for the US feasibility study. | Dwayne, Camilo Mogni | 2026-08-30 | Closed |
 | ACT-010 | Implement site time-tracking tools (stopwatches for Brandon, spraying inspection cameras) to record labor metrics. | Etumeleng Maloma | 2026-08-10 | Pending |
 
 ## **Dependency Register**

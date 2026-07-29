@@ -283,15 +283,6 @@ app.get('/api/postmortem/metrics', (req, res) => {
     });
   });
 });
-          id,
-          how_bad: finalHowBad,
-          impact: finalImpact,
-          overall: finalOverall
-        });
-      }
-    });
-  });
-});
 
 // 5. DELETE a postmortem record
 app.delete('/api/postmortem/:id', (req, res) => {
