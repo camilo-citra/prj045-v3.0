@@ -13,8 +13,8 @@ This register compiles key project issues, problems, root causes, and learnings 
 - **Proposed Measures (Prevention)**: Remove HVAC EPS openings from Prototype 1; test via a separate, smaller side task. |
 - **Specific Action Item**: **Thermal Bridge Markups:** Adrian Kelly and Joshua Nel to mark up all thermal bridges on the model and share with Engineering.
 - **Accountable Person**: Adrien Gesulfo
-- **Action Item Status**: **Pending**
-- **Variance**: R15,000 / +3 days
+- **Action Item Status**: **Resolved**
+- **Variance**: R0 / +0 days
 - **Severity**: How Bad = 2, Impact = 2 (Overall Score = 4)
 
 ### #7: Autodesk Permissions Blocker. The QS and factory teams lack access to the ACC platform, leading to data silos and manual workarounds.
@@ -55,23 +55,23 @@ This register compiles key project issues, problems, root causes, and learnings 
 ### #2: Architectural technical documentation is delayed. While minor details like roof sheeting and fascias are still being workshopped with suppliers, the primary blocker is the need to overlay the finalized structural model to accurately depict the new steel columns.
 
 - **Description**: Architectural technical documentation is delayed. While minor details like roof sheeting and fascias are still being workshopped with suppliers, the primary blocker is the need to overlay the finalized structural model to accurately depict the new steel columns.
-- **5 Whys Root Causes**: Approval process unmapped -> procurement stalled -> budget holder unassigned
-- **Proposed Measures (Prevention)**: Yanga and Dwayne to hold a dedicated planning session (Thursday) to draft the sequence. |
+- **5 Whys Root Causes**: Downstream team isolated in data silo -> Cross-functional software onboarding process missing
+- **Proposed Measures (Prevention)**: Architecture team to hold a dedicated planning session to draft the sequence.
 - **Specific Action Item**: Structural Model Handover: Stacey Farrant to issue the accurate structural final design model to the team on March 18th.
 - **Accountable Person**: Stacey Farrant
-- **Action Item Status**: **Pending**
-- **Variance**: R8,000 / +2 days
-- **Severity**: How Bad = 2, Impact = 2 (Overall Score = 4)
+- **Action Item Status**: **Resolved**
+- **Variance**: R8,000 / +1 days
+- **Severity**: How Bad = 1, Impact = 1 (Overall Score = 1)
 
 ### #3: The delay in roof production drawings requires a structured approach to coordination before panel production begins.
 
 - **Description**: The delay in roof production drawings requires a structured approach to coordination before panel production begins.
-- **5 Whys Root Causes**: Budget holder unassigned -> Zero/Max workflow locked -> procurement stalled
+- **5 Whys Root Causes**: Schedule milestone delayed -> Dependency inputs delivered late -> Prerequisite coordination session omitted -> PM schedule unaligned with technical leads -> Lack of formal sign-off gates prior to execution
 - **Specific Action Item**: Project Team: Hold a coordination meeting on or shortly after April 2nd, once structural documentation is finalized.
-- **Accountable Person**: All Team Members
-- **Action Item Status**: **Pending**
-- **Variance**: R25,000 / +5 days
-- **Severity**: How Bad = 2, Impact = 2 (Overall Score = 4)
+- **Accountable Person**: Kirsten Wall
+- **Action Item Status**: **Resolved**
+- **Variance**: R25,000 / +1 days
+- **Severity**: How Bad = 3, Impact = 3 (Overall Score = 9)
 
 ### #4: Adrian's modeling tool, CPP, only supports frame elements and does not follow the roof slope.
 
@@ -193,9 +193,9 @@ This register compiles key project issues, problems, root causes, and learnings 
 
 - **Description**: The project will miss the June 26th MVP completion date if finalized construction drawings are not issued by the engineering team immediately. Working off assumptions risks structural failure and liability.
 - **5 Whys Root Causes**: Schedule updates uncommunicated -> stakeholder uncertainty
-- **Proposed Measures (Prevention)**: Kirsten and Ryno will formally demand "For Construction" documentation from the engineering/architectural teams today.
+- **Proposed Measures (Prevention)**: Kirsten Wall and Ryno will formally demand "For Construction" documentation from the engineering/architectural teams today.
 - **Specific Action Item**: Clarify exact start and completion dates for MVP boards/roof program with Adam.
-- **Accountable Person**: Kirsten
+- **Accountable Person**: Kirsten Wall
 - **Action Item Status**: **Pending**
 - **Variance**: R5,000 / +0 days
 - **Severity**: How Bad = 2, Impact = 2 (Overall Score = 4)
@@ -240,7 +240,7 @@ This register compiles key project issues, problems, root causes, and learnings 
 - **Description**: Knowledge Silos in Production. The factory team is unaware of the existing CPP3 workflow and is attempting to create redundant processes.
 - **5 Whys Root Causes**: Structural model unfinalized -> steel column overlay missing -> architectural documentation stalled
 - **Proposed Measures (Prevention)**: Accelerate the completion of the Confluence wiki page to centralize all documentation, bridging the gap between engineering and the factory floor.
-- **Specific Action Item**: **Model Progress Updates:** Keep PM updated on the wall modeling progress with Kirsten and the engineering team.
+- **Specific Action Item**: **Model Progress Updates:** Keep PM updated on the wall modeling progress with Kirsten Wall and the engineering team.
 - **Accountable Person**: Adrien Gesulfo
 - **Action Item Status**: **Pending**
 - **Variance**: R15,000 / +5 days
@@ -296,7 +296,7 @@ This register compiles key project issues, problems, root causes, and learnings 
 - **5 Whys Root Causes**: Volume rounding variances and improper profile ID nesting during nest-and-cut website exports.
 - **Proposed Measures (Prevention)**: Deploy updated software release with database-connected incremental numbering for elements and panels.
 - **Specific Action Item**: Update element codes: Locate all components and reassign the correct element type identification codes using the new software release.
-- **Accountable Person**: Kirsten
+- **Accountable Person**: Kirsten Wall
 - **Action Item Status**: **Resolved**
 - **Variance**: R15,000 / +3 days
 - **Severity**: How Bad = 1, Impact = 2 (Overall Score = 2)
@@ -306,7 +306,7 @@ This register compiles key project issues, problems, root causes, and learnings 
 - **Description**: [Occurrence of Risk #13] Five panels damaged during transit from factory to site.
 - **5 Whys Root Causes**: Excessive panel weight, web flexing, and reliance on manual offloading methods.
 - **Proposed Measures (Prevention)**: Consolidated with Risk #13. Mitigated via crane trucks for mechanical offloading/erection and kayak-style storage racks.
-- **Accountable Person**: Kirsten
+- **Accountable Person**: Kirsten Wall
 - **Action Item Status**: **Resolved**
 - **Variance**: R45,000 / +5 days
 - **Severity**: How Bad = 2, Impact = 3 (Overall Score = 6)
@@ -317,7 +317,7 @@ This register compiles key project issues, problems, root causes, and learnings 
 
 - **Description**: Potential misalignment between the drawings provided by the design teams and the specific details required by the production factory.
 - **5 Whys Root Causes**: 4m wall height -> unbraced top edge -> wind/foundation flexing -> cracking risk
-- **Proposed Measures (Prevention)**: Joshua and Adrian will utilize tomorrow's prototype session to conduct a thorough coordination review with the production and site teams (including Reo and Kirsten).
+- **Proposed Measures (Prevention)**: Joshua and Adrian will utilize tomorrow's prototype session to conduct a thorough coordination review with the production and site teams (including Reo and Kirsten Wall).
 - **Specific Action Item**: Export, issue, and publish drawings including indicative electrical points; email Stacey.
 - **Accountable Person**: Joshua Nel & Adrian Kelly
 - **Action Item Status**: **Pending**

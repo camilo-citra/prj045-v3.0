@@ -349,7 +349,7 @@ This analysis matrix traces how strategic and tactical decisions made during pro
 
 | Action Item / Task | Assignee | Initiation Lag | Execution Time | Current Status |
 | :--- | :--- | :--- | :--- | :--- |
-| Send formal email demanding "For Construction" drawings and rejecting "For Information" drawings. | Kirsten | 0 days (same meeting) | 7 days | Done |
+| Send formal email demanding "For Construction" drawings and rejecting "For Information" drawings. | Kirsten Wall | 0 days (same meeting) | 7 days | Done |
 
 ### Architecture & Concept: Kirsten will continue to advance the current prototype drawings in the background to prevent a complete standstill while awaiting the official MVP documentation. *(2026-05-11)*
 
@@ -431,7 +431,7 @@ This analysis matrix traces how strategic and tactical decisions made during pro
 
 | Action Item / Task | Assignee | Initiation Lag | Execution Time | Current Status |
 | :--- | :--- | :--- | :--- | :--- |
-| Update element codes: Locate all components and reassign the correct element type identification codes using the new software release. | Kirsten | 0 days (same meeting) | In Progress | Pending |
+| Update element codes: Locate all components and reassign the correct element type identification codes using the new software release. | Kirsten Wall | 0 days (same meeting) | In Progress | Pending |
 | Consult ventilation specialists: Engage HVAC experts to evaluate panel integration possibilities and ducting pathways. | Group | 0 days (same meeting) | In Progress | Pending |
 
 ---

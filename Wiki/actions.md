@@ -35,7 +35,7 @@ This page represents the compiled and aggregated tracking of all action items an
 | Nicole Vivier | 2 | 4 | 66.7% |
 | Yanga Mqhatu | 1 | 21 | 95.5% |
 | Adrien Gesulfo | 1 | 4 | 80.0% |
-| Kirsten | 1 | 4 | 80.0% |
+| Kirsten Wall | 1 | 4 | 80.0% |
 | All Team Members | 0 | 11 | 100.0% |
 | Jacques Kruger | 0 | 1 | 100.0% |
 | Unassigned | 0 | 12 | 100.0% |
@@ -63,7 +63,7 @@ This page represents the compiled and aggregated tracking of all action items an
 | :--- | :--- | :--- | :--- | :--- |
 | Align quantities: Meet to reconcile model takeoff quantities with quantity surveyor measurements. | Yanga Mqhatu & Adrien Gesulfo | 2026-07-24 | 2026-07-22 | Pending |
 | Review approvals: Process project bills and vendor invoices to ensure payment continuity. | Camilo Mogni | 2026-07-25 | 2026-07-22 | Pending |
-| Update element codes: Locate all components and reassign the correct element type identification codes using the new software release. | Kirsten | 2026-07-27 | 2026-07-22 | Pending |
+| Update element codes: Locate all components and reassign the correct element type identification codes using the new software release. | Kirsten Wall | 2026-07-27 | 2026-07-22 | Pending |
 | Arrange reconstructability meeting: Schedule a discussion session regarding fiber reconstructability and design feasibility. | Nicole Vivier | 2026-07-27 | 2026-07-22 | Pending |
 | Setup Meeting Cadence: Define a recurring meeting cadence during the initial project kickoff phase as standing calendar appointments. | Group | 2026-07-29 | 2026-07-22 | Pending |
 | Review Minutes Template: Examine newly proposed meeting minutes template containing checkbox sign-off features. | Group | 2026-07-31 | 2026-07-22 | Pending |
@@ -87,9 +87,9 @@ This page represents the compiled and aggregated tracking of all action items an
 | **Track Factory Labor:** Monitor factory labor usage daily (from EPS procurement to final quality check) to establish accurate US costing rates. | Etumeleng Maloma & Kofi | 2026-07-22 | 65 days |
 | **Test Castellated EPS Concept:** Conduct physical tests on the castellated EPS cutting/gluing approach to evaluate structural impact, void space management, and material savings. | Dwayne Jacobs & Camilo Mogni | 2026-07-22 | 65 days |
 | **Split Citra Costs:** Separate the system costs into distinct wall and roof components for granular tracking. | Yanga Mqhatu | 2026-07-22 | 65 days |
-| Request Celoxis plan based | Kirsten | 2026-05-18 | 7 days |
-| Clarify exact start and completion dates for MVP boards/roof program with Adam. | Kirsten | 2026-05-18 | 7 days |
-| Send formal email demanding "For Construction" drawings and rejecting "For Information" drawings. | Kirsten | 2026-05-18 | 7 days |
+| Request Celoxis plan based | Kirsten Wall | 2026-05-18 | 7 days |
+| Clarify exact start and completion dates for MVP boards/roof program with Adam. | Kirsten Wall | 2026-05-18 | 7 days |
+| Send formal email demanding "For Construction" drawings and rejecting "For Information" drawings. | Kirsten Wall | 2026-05-18 | 7 days |
 | Amend existing EPS material order to ensure sufficient coverage for the MVP. | Ryno Van Den Berg | 2026-05-18 | 7 days |
 | Deliver amended BOQ and long-lead item details (via Yang) to the PM. | Ryno Van Den Berg | 2026-05-18 | 7 days |
 | **Share Generic QC Checklists:** Email the Google Drive link for existing QC checklists to the team. | Stacey Farrant | 2026-05-11 | 6 days |
@@ -208,7 +208,7 @@ This page represents the compiled and aggregated tracking of all action items an
 | 2026-07-22 | Address roof challenges: Consult with en... | Pending | Nicole Vivier | Task created |
 | 2026-07-22 | Align quantities: Meet to reconcile mode... | Pending | Yanga Mqhatu & Adrien Gesulfo | Task created |
 | 2026-07-22 | Arrange reconstructability meeting: Sche... | Pending | Nicole Vivier | Task created |
-| 2026-07-22 | Update element codes: Locate all compone... | Pending | Kirsten | Task created |
+| 2026-07-22 | Update element codes: Locate all compone... | Pending | Kirsten Wall | Task created |
 | 2026-07-22 | Formalize Sign Off Protocol: Develop for... | Pending | Camilo Mogni | Task created |
 | 2026-07-22 | Define Design Workshops: Establish consi... | Pending | Camilo Mogni | Task created |
 | 2026-07-22 | Implement Meeting Register: Research sof... | Pending | Camilo Mogni | Task created |

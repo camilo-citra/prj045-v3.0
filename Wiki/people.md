@@ -31,8 +31,8 @@ This directory contains the canonical list of team members, their roles, and the
 | **Joshua Nel & Engineering** | Unknown Role | `` | 0 | 1 |
 | **Junior** | External Coordinator | `junior@citra.build` | 0 | 0 |
 | **Keegan Murray** | Team Member | `keegan.murray@citra.build` | 0 | 0 |
-| **Kirsten** | Production Department | `kirsten.wall@citra.build` | 1 | 3 |
-| **Kirsten & Dwayne Jacobs** | Unknown Role | `` | 0 | 1 |
+| **Kirsten Wall** | Production Department | `kirsten.wall@citra.build` | 1 | 3 |
+| **Kirsten Wall & Dwayne Jacobs** | Unknown Role | `` | 0 | 1 |
 | **Kofi** | Production Team | `kofi.donkor@citra.build` | 0 | 0 |
 | **Lana De Jongh** | Unknown Role | `` | 0 | 2 |
 | **Lana De Jongh & Daniel Mnthambala** | Unknown Role | `` | 0 | 1 |
