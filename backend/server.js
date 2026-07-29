@@ -1,6 +1,12 @@
 import express from 'express';
 import cors from 'cors';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import db, { initDb } from './database.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = process.env.PORT || 5001;
@@ -17,6 +23,61 @@ initDb()
   .catch((err) => {
     console.error('Failed to initialize database tables:', err);
   });
+
+// Helper function to sync database records to Wiki/post_mortem.md
+function syncWikiPostMortem() {
+  db.all('SELECT * FROM post_mortem ORDER BY area ASC, id ASC', [], (err, rows) => {
+    if (err) {
+      console.error('Error fetching records for Wiki sync:', err);
+      return;
+    }
+    
+    let content = `# Post Mortem & Learnings Register\n\n`;
+    content += `This register compiles key project issues, problems, root causes, and learnings identified during meetings. These items are parsed automatically from meeting minutes and synced to their corresponding action items to distribute as persistent project knowledge.\n\n`;
+    content += `---\n\n`;
+    
+    const grouped = {};
+    for (const row of rows) {
+      const area = row.area || 'Other / General';
+      if (!grouped[area]) grouped[area] = [];
+      grouped[area].push(row);
+    }
+    
+    for (const [area, items] of Object.entries(grouped)) {
+      content += `## ${area}\n\n`;
+      for (const item of items) {
+        const dateStr = item.date_raised ? ` *(${item.date_raised})*` : '';
+        content += `### ${item.concern}${dateStr}\n\n`;
+        content += `- **Description**: ${item.concern}\n`;
+        if (item.root_causes) {
+          content += `- **Assumed Root Causes**: ${item.root_causes}\n`;
+        }
+        if (item.proposed_measures) {
+          content += `- **Proposed Measures (Prevention)**: ${item.proposed_measures}\n`;
+        }
+        if (item.action_items) {
+          content += `- **Specific Action Item**: ${item.action_items}\n`;
+        }
+        if (item.accountable_person) {
+          content += `- **Accountable Person**: ${item.accountable_person}\n`;
+        }
+        content += `- **Action Item Status**: **${item.status || 'Pending'}**\n`;
+        content += `- **Severity**: How Bad = ${item.how_bad || 2}, Impact = ${item.impact || 2} (Overall Score = ${item.overall || 4})\n\n`;
+      }
+    }
+    
+    content += `---\n`;
+    content += `*Note: This page is compiled automatically by the PM Agent Environment. Do not modify this page directly.*\n`;
+    
+    const wikiPath = path.resolve(__dirname, '../Wiki/post_mortem.md');
+    try {
+      fs.writeFileSync(wikiPath, content, 'utf-8');
+      console.log(`[Wiki Sync] Successfully synced postmortem data to ${wikiPath}`);
+    } catch (fsErr) {
+      console.error('[Wiki Sync] Error writing to Wiki/post_mortem.md:', fsErr);
+    }
+  });
+}
 
 // Helper function to escape CSV cell contents
 function escapeCsv(val) {
@@ -143,6 +204,7 @@ app.post('/api/postmortem', (req, res) => {
       console.error('Error inserting postmortem:', err);
       res.status(500).json({ error: err.message });
     } else {
+      syncWikiPostMortem();
       res.status(201).json({
         message: 'Postmortem record created successfully',
         id: this.lastID,
@@ -237,6 +299,7 @@ app.put('/api/postmortem/:id', (req, res) => {
         console.error('Error updating postmortem:', updateErr);
         res.status(500).json({ error: updateErr.message });
       } else {
+        syncWikiPostMortem();
         res.json({
           message: 'Postmortem record updated successfully',
           id
@@ -292,6 +355,7 @@ app.delete('/api/postmortem/:id', (req, res) => {
       console.error('Error deleting postmortem:', err);
       res.status(500).json({ error: err.message });
     } else {
+      syncWikiPostMortem();
       res.json({ message: 'Postmortem record deleted successfully', id });
     }
   });
@@ -350,3 +414,4 @@ app.get('/api/export', (req, res) => {
 app.listen(PORT, () => {
   console.log(`Backend server is running on http://localhost:${PORT}`);
 });
+
