@@ -70,6 +70,41 @@ function parsePeopleFromMarkdown(mdContent) {
 
 const PEOPLE_OPTIONS = parsePeopleFromMarkdown(peopleRaw);
 
+const generate5WhysSuggestion = (area, concern) => {
+  const c = (concern || '').toLowerCase();
+  
+  if (c.includes('permission') || c.includes('access') || c.includes('blocker') || c.includes('auth') || c.includes('lock')) {
+    return 'User access credentials locked -> Access request unrouted -> Lack of centralized permissions matrix -> Downstream team isolated in data silo -> Cross-functional software onboarding process missing';
+  }
+  if (c.includes('delay') || c.includes('schedule') || c.includes('late') || c.includes('program') || c.includes('time')) {
+    return 'Schedule milestone delayed -> Dependency inputs delivered late -> Prerequisite coordination session omitted -> PM schedule unaligned with technical leads -> Lack of formal sign-off gates prior to execution';
+  }
+  if (c.includes('cost') || c.includes('budget') || c.includes('expense') || c.includes('approval') || c.includes('rate')) {
+    return 'Expense approval stalled -> Budget holder unassigned in financial software -> Cost code workflow unmapped -> Finance & Operations approval policies disconnected -> Missing automated procurement authorization matrix';
+  }
+  if (c.includes('thermal') || c.includes('crack') || c.includes('code') || c.includes('drawing') || c.includes('detail') || c.includes('mesh')) {
+    return 'Technical spec non-compliance -> Design detail unreviewed against building code -> Late structural overlay handover -> Disconnected design freeze between architecture & engineering -> Lack of early constructability review gate';
+  }
+  if (c.includes('panel') || c.includes('factory') || c.includes('transit') || c.includes('damage') || c.includes('mix') || c.includes('yield')) {
+    return 'Physical damage / quality defect during transport -> Manual handling methods used for heavy elements -> Transport & offloading procedure undefined -> Factory & site liability boundary uncoordinated -> Quality management checklist missing for logistics';
+  }
+
+  switch (area) {
+    case 'Costing & Budget':
+      return 'Budget tracking variance -> Cost estimation workflow unmapped -> Procurement executed off assumptions -> Lack of real-time expense tracking -> Absence of centralized financial governance';
+    case 'Engineering & Structure':
+      return 'Engineering detail mismatch -> Handover documentation incomplete -> Structural & architectural model overlay delayed -> Rushed Rev 0 issuance -> Pre-fabrication technical review gate missing';
+    case 'Production':
+      return 'Factory floor bottleneck -> Assembly workflow uncoordinated -> Machine floor space clash -> Factory team unonboarded to CPP workflow -> Lack of concurrent production engineering review';
+    case 'Timeline & Scheduling':
+      return 'Critical path delay -> Baseline schedule sequence out of order -> Prerequisite sign-offs skipped -> Disconnected leadership discussions -> Absence of centralized PM milestone gates';
+    case 'Architecture & Concept':
+      return 'Design drawing misalignment -> Factory detail requirements omitted from architectural model -> Downstream constructability review omitted -> Design freeze uncoordinated -> Lack of integrated design-to-production workflow';
+    default:
+      return 'Symptom identified on site/factory -> Immediate cause unaddressed -> Operational process flaw -> Inter-departmental coordination gap -> Systemic root cause requiring procedural prevention';
+  }
+};
+
 // Extracted directly from backend/project_pm.db with Phase 1-5 enhancements
 const INITIAL_POSTMORTEM_DATA = [
   {"id":1,"how_bad":2,"impact":2,"overall":4,"area":"Costing & Budget","concern":"Autodesk Permissions Blocker","raised_by":"Team","root_causes":"ACC platform access locked -> QS & factory teams isolated -> manual workarounds required -> data silos created","proposed_measures":"Ensure the BIM design support team creates a master permissions table to grant appropriate access to consultants and downstream users.","action_items":"","accountable_person":"Adrien Gesulfo","status":"Pending","meeting_id":null,"estimated_cost_impact":15000,"estimated_days_delayed":3,"score_justification":"Workarounds consumed QS time and delayed cost estimates."},
@@ -463,9 +498,13 @@ export default function PostmortemView() {
                       <div style={{ fontWeight: 600, color: '#fff', marginBottom: '4px' }}>
                         {item.concern ? item.concern.replace(/\s*\*\*+\s*$/g, '').replace(/\*\*/g, '').trim() : ''}
                       </div>
-                      {item.root_causes && (
+                      {item.root_causes && item.root_causes.trim() ? (
                         <div style={{ fontSize: '0.75rem', color: '#94a3b8', background: 'rgba(0,0,0,0.2)', padding: '4px 8px', borderRadius: '4px', borderLeft: '2px solid #eab308' }}>
                           <strong style={{ color: '#eab308' }}>5 Whys:</strong> {item.root_causes.replace(/\s*\*\*+\s*$/g, '').replace(/\*\*/g, '').trim()}
+                        </div>
+                      ) : (
+                        <div style={{ fontSize: '0.75rem', color: '#64748b', fontStyle: 'italic' }}>
+                          <strong style={{ color: '#eab308' }}>5 Whys:</strong> Pending Root Cause Analysis
                         </div>
                       )}
                     </td>
@@ -744,8 +783,65 @@ export default function PostmortemView() {
                 <textarea value={formData.concern} onChange={(e) => setFormData({ ...formData, concern: e.target.value })} required placeholder="Describe the failure mode or concern..." style={{ width: '100%', padding: '0.5rem', background: '#1e293b', color: '#fff', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', minHeight: '70px' }} />
               </div>
               <div>
-                <label style={{ display: 'block', fontSize: '0.8rem', color: '#eab308', marginBottom: '4px', fontWeight: 600 }}>Phase 1: 5 Whys Root Cause Chain *</label>
-                <textarea value={formData.root_causes} onChange={(e) => setFormData({ ...formData, root_causes: e.target.value })} placeholder="Symptom -> Direct Cause -> Process Flaw -> Systemic Root Cause" style={{ width: '100%', padding: '0.5rem', background: '#1e293b', color: '#fff', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', minHeight: '70px' }} />
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
+                  <label style={{ fontSize: '0.8rem', color: '#eab308', fontWeight: 600 }}>Phase 1: 5 Whys Root Cause Chain *</label>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const suggestion = generate5WhysSuggestion(formData.area, formData.concern);
+                      setFormData(prev => ({ ...prev, root_causes: suggestion }));
+                    }}
+                    style={{
+                      background: 'rgba(234, 179, 8, 0.15)',
+                      border: '1px solid rgba(234, 179, 8, 0.4)',
+                      color: '#eab308',
+                      fontSize: '0.75rem',
+                      padding: '3px 8px',
+                      borderRadius: '6px',
+                      cursor: 'pointer',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '4px',
+                      fontWeight: 600
+                    }}
+                    title="Auto-generate 5 Whys Root Cause analysis chain based on concern & category"
+                  >
+                    <Sparkles size={13} /> Suggest 5 Whys Analysis
+                  </button>
+                </div>
+                <textarea 
+                  value={formData.root_causes} 
+                  onChange={(e) => setFormData({ ...formData, root_causes: e.target.value })} 
+                  placeholder="Symptom -> Direct Cause -> Process Flaw -> Systemic Root Cause" 
+                  style={{ width: '100%', padding: '0.5rem', background: '#1e293b', color: '#fff', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', minHeight: '75px' }} 
+                />
+                {/* 5 Whys Quick Templates */}
+                <div style={{ display: 'flex', gap: '6px', marginTop: '6px', flexWrap: 'wrap' }}>
+                  <span style={{ fontSize: '0.7rem', color: '#94a3b8', alignSelf: 'center' }}>Quick Templates:</span>
+                  {[
+                    { label: 'Access / Auth', text: 'User credentials locked -> Access request unrouted -> Permissions matrix missing -> Downstream team isolated in data silo' },
+                    { label: 'Schedule Delay', text: 'Milestone delayed -> Dependency inputs delivered late -> Coordination session omitted -> PM schedule unaligned' },
+                    { label: 'Technical Spec', text: 'Technical non-compliance -> Design detail unreviewed -> Late model handover -> Constructability review gate missing' },
+                    { label: 'Factory / Logistics', text: 'Quality defect during transport -> Manual handling methods -> Transport procedure undefined -> Liability boundary uncoordinated' }
+                  ].map(tpl => (
+                    <button
+                      key={tpl.label}
+                      type="button"
+                      onClick={() => setFormData(prev => ({ ...prev, root_causes: tpl.text }))}
+                      style={{
+                        background: 'rgba(255,255,255,0.05)',
+                        border: '1px solid rgba(255,255,255,0.1)',
+                        color: '#cbd5e1',
+                        fontSize: '0.68rem',
+                        padding: '2px 6px',
+                        borderRadius: '4px',
+                        cursor: 'pointer'
+                      }}
+                    >
+                      + {tpl.label}
+                    </button>
+                  ))}
+                </div>
               </div>
 
               {/* Phase 2: Calibrated Risk Matrix */}
