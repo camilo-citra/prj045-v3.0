@@ -222,16 +222,40 @@ export default function PostmortemView() {
     setDrawerOpen(true);
   };
 
-  const handleDelete = (id) => {
+  const handleDelete = async (id) => {
     if (!window.confirm('Are you sure you want to delete this retrospective record?')) return;
-    setPostmortems(prev => prev.filter(p => p.id !== id));
+    try {
+      const res = await fetch(`/api/postmortem/${id}`, {
+        method: 'DELETE'
+      });
+      if (res.ok) {
+        fetchRecords();
+      } else {
+        setPostmortems(prev => prev.filter(p => p.id !== id));
+      }
+    } catch (err) {
+      console.error('Error deleting record via API:', err);
+      setPostmortems(prev => prev.filter(p => p.id !== id));
+    }
   };
 
-  const handleQuickStatusChange = (item, newStatus) => {
+  const handleQuickStatusChange = async (item, newStatus) => {
     setPostmortems(prev => prev.map(p => p.id === item.id ? { ...p, status: newStatus } : p));
+    try {
+      const res = await fetch(`/api/postmortem/${item.id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: newStatus })
+      });
+      if (res.ok) {
+        fetchRecords();
+      }
+    } catch (err) {
+      console.error('Error updating status via API:', err);
+    }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.concern.trim()) {
       alert('Please fill out the Concern field.');
@@ -242,11 +266,34 @@ export default function PostmortemView() {
       return;
     }
 
-    if (editingId) {
-      setPostmortems(prev => prev.map(p => p.id === editingId ? { ...p, ...formData, overall: formData.how_bad * formData.impact } : p));
-    } else {
-      const newId = Math.max(...postmortems.map(p => p.id), 0) + 1;
-      setPostmortems(prev => [...prev, { id: newId, ...formData, overall: formData.how_bad * formData.impact }]);
+    try {
+      const url = editingId ? `/api/postmortem/${editingId}` : '/api/postmortem';
+      const method = editingId ? 'PUT' : 'POST';
+
+      const res = await fetch(url, {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData)
+      });
+
+      if (res.ok) {
+        fetchRecords();
+      } else {
+        if (editingId) {
+          setPostmortems(prev => prev.map(p => p.id === editingId ? { ...p, ...formData, overall: formData.how_bad * formData.impact } : p));
+        } else {
+          const newId = Math.max(...postmortems.map(p => p.id), 0) + 1;
+          setPostmortems(prev => [...prev, { id: newId, ...formData, overall: formData.how_bad * formData.impact }]);
+        }
+      }
+    } catch (err) {
+      console.error('Error saving record via API:', err);
+      if (editingId) {
+        setPostmortems(prev => prev.map(p => p.id === editingId ? { ...p, ...formData, overall: formData.how_bad * formData.impact } : p));
+      } else {
+        const newId = Math.max(...postmortems.map(p => p.id), 0) + 1;
+        setPostmortems(prev => [...prev, { id: newId, ...formData, overall: formData.how_bad * formData.impact }]);
+      }
     }
     setDrawerOpen(false);
   };
