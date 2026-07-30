@@ -2154,74 +2154,29 @@ export const PRE_COMPILED_MEETINGS = [
 ];
 
 export const PROJECT_TEAM = [
-  {
-    "id": "MEM-001",
-    "name": "Adrian Kelly",
-    "role": "Architect"
-  },
-  {
-    "id": "MEM-002",
-    "name": "Adrien Gesulfo",
-    "role": "BIM Support / Swiss Engineering Lead"
-  },
-  {
-    "id": "MEM-003",
-    "name": "Busisiwe Mgwenya",
-    "role": "BIM Manager"
-  },
-  {
-    "id": "MEM-004",
-    "name": "Camilo Mogni",
-    "role": "Project Manager / Lead"
-  },
-  {
-    "id": "MEM-005",
-    "name": "Cheryl Hillman",
-    "role": "Development Lead"
-  },
-  {
-    "id": "MEM-006",
-    "name": "Daniel Mnthambala",
-    "role": "Engineer"
-  },
-  {
-    "id": "MEM-007",
-    "name": "Dwayne Jacobs",
-    "role": "Construction / Contractor"
-  },
-  {
-    "id": "MEM-008",
-    "name": "Jacques Kruger",
-    "role": "Lead Engineering"
-  },
-  {
-    "id": "MEM-009",
-    "name": "Joel Baur",
-    "role": "Stakeholder / Director"
-  },
-  {
-    "id": "MEM-010",
-    "name": "Joshua Nel",
-    "role": "Architect"
-  },
-  {
-    "id": "MEM-011",
-    "name": "Ryno Van Den Berg",
-    "role": "Construction Manager"
-  },
-  {
-    "id": "MEM-012",
-    "name": "Stacey Farrant",
-    "role": "Structural Engineer"
-  },
-  {
-    "id": "MEM-013",
-    "name": "Stefan Pienaar",
-    "role": "Quantity Surveyor"
-  },
-  {
-    "id": "MEM-014",
-    "name": "Yanga Mqhatu",
-    "role": "Production CSA / Operations"
-  }
+  { "id": "MEM-001", "name": "Adrian Kelly", "role": "Architect" },
+  { "id": "MEM-002", "name": "Adrien Gesulfo", "role": "BIM Support / Swiss Engineering Lead" },
+  { "id": "MEM-003", "name": "All Team Members", "role": "Project Stakeholders" },
+  { "id": "MEM-004", "name": "Busisiwe Mgwenya", "role": "BIM Manager" },
+  { "id": "MEM-005", "name": "Camilo Mogni", "role": "Project Manager / Lead" },
+  { "id": "MEM-006", "name": "Cheryl Hillman", "role": "Operations / Technology" },
+  { "id": "MEM-007", "name": "Daniel Mnthambala", "role": "Engineer" },
+  { "id": "MEM-008", "name": "Dwayne Jacobs", "role": "Construction / Contractor" },
+  { "id": "MEM-009", "name": "Etumeleng Maloma", "role": "Engineering Team" },
+  { "id": "MEM-010", "name": "Jacques Kruger", "role": "Construction / Engineering" },
+  { "id": "MEM-011", "name": "Joel Baur", "role": "Stakeholder / Director" },
+  { "id": "MEM-012", "name": "Joshua Nel", "role": "Architect" },
+  { "id": "MEM-013", "name": "Junior", "role": "External Coordinator" },
+  { "id": "MEM-014", "name": "Keegan Murray", "role": "Team Member" },
+  { "id": "MEM-015", "name": "Kirsten Wall", "role": "Production Department" },
+  { "id": "MEM-016", "name": "Kofi", "role": "Production Team" },
+  { "id": "MEM-017", "name": "Lana De Jongh", "role": "Team Member / Operations" },
+  { "id": "MEM-018", "name": "Lindani", "role": "Team Member" },
+  { "id": "MEM-019", "name": "Lisha Klopper", "role": "Team Member" },
+  { "id": "MEM-020", "name": "Nicole Vivier", "role": "Architect / Engineer" },
+  { "id": "MEM-021", "name": "Reo", "role": "Contracts Manager" },
+  { "id": "MEM-022", "name": "Ryno Van Den Berg", "role": "Production Team" },
+  { "id": "MEM-023", "name": "Stacey Farrant", "role": "Structural Engineer" },
+  { "id": "MEM-024", "name": "Stefan Pienaar", "role": "Engineering / Design" },
+  { "id": "MEM-025", "name": "Yanga Mqhatu", "role": "Production CSA / Operations" }
 ];

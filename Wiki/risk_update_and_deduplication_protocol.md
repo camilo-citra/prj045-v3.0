@@ -49,12 +49,27 @@ Users can trigger the **"Consolidate Similar Risks"** workflow from the Risk Reg
 
 ---
 
-## 3. Implementation Checklists & Verification
+## 3. Team Normalization & Quality Control Protocol
+
+### 3.1 Compound Name Disaggregation Rules
+To enforce high data quality when reading meeting summaries and listing project team members:
+1. **Mandatory Separation of Joint Assignees**:
+   - Compound strings representing multiple individuals (e.g. `Lana De Jongh & Daniel Mnthambala`, `Joshua Nel & Adrian Kelly`, `Yanga Mqhatu / Adrien Gesulfo`) **MUST NOT** be recorded as single compound entries in the team directory or action registers.
+   - When reading summary meeting minutes, the parser **MUST** automatically disaggregate joint strings using delimiters (`&`, `and`, `,`, `/`, `+`) into individual unique person names.
+2. **Individual Workload Attribution**:
+   - Tasks, action items, and risks assigned to a joint string are split and attributed to each individual person named (e.g. an item assigned to `Lana De Jongh & Daniel Mnthambala` is split to attribute 1 completed/active task to `Lana De Jongh` and 1 to `Daniel Mnthambala`).
+3. **Directory Uniqueness**:
+   - The compiled team member directory ([`Wiki/people.md`](file:///Users/camilomogni/Library/CloudStorage/GoogleDrive-camilo.mogni@citra.build/My%20Drive/MyAntigravity/prj045%20v3.0/Wiki/people.md)) MUST list ONLY unique individual person names, eliminating duplicate compound entries.
+
+---
+
+## 4. Implementation Checklists & Verification
 
 - [x] **Localhost Live Edit Modal**: Integrated into [`src/App.jsx`](file:///Users/camilomogni/Library/CloudStorage/GoogleDrive-camilo.mogni@citra.build/My%20Drive/MyAntigravity/prj045%20v3.0/src/App.jsx#L1975).
 - [x] **Semantic Similarity Engine**: Implemented in [`src/riskProtocol.js`](file:///Users/camilomogni/Library/CloudStorage/GoogleDrive-camilo.mogni@citra.build/My%20Drive/MyAntigravity/prj045%20v3.0/src/riskProtocol.js#L1).
 - [x] **Risk-to-Postmortem Linkage**: Integrated into [`src/PostmortemView.jsx`](file:///Users/camilomogni/Library/CloudStorage/GoogleDrive-camilo.mogni@citra.build/My%20Drive/MyAntigravity/prj045%20v3.0/src/PostmortemView.jsx#L1).
 - [x] **Deduplication Toolbar Trigger**: Available in the Consolidated Registers Ledger Risk tab.
+- [x] **Team Normalization Engine**: Implemented in [`src/parser.js`](file:///Users/camilomogni/Library/CloudStorage/GoogleDrive-camilo.mogni@citra.build/My%20Drive/MyAntigravity/prj045%20v3.0/src/parser.js) (`normalizeAndSplitAssignees`) and [`Wiki/people.md`](file:///Users/camilomogni/Library/CloudStorage/GoogleDrive-camilo.mogni@citra.build/My%20Drive/MyAntigravity/prj045%20v3.0/Wiki/people.md).
 
 ---
 *Maintained by the System Administrator / LocalOps Bot.*

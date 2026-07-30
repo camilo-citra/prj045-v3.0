@@ -17,9 +17,18 @@ function parseDateString(str) {
     }
   }
   // ISO check
-  const isoMatch = cleanStr.match(/(\d{4})-(\d{2})-(\d{2})/);
   if (isoMatch) return isoMatch[0];
   return null;
+}
+
+export function normalizeAndSplitAssignees(rawName) {
+  if (!rawName) return ['Unassigned'];
+  const clean = rawName.replace(/[\*_`]/g, '').trim();
+  // Split on &, AND, commas, slashes, pluses
+  const parts = clean.split(/\s*(?:&|(?:\bAND\b)|,|\/|\+)\s*/i)
+    .map(p => p.trim())
+    .filter(p => p.length > 0);
+  return parts.length > 0 ? parts : ['Unassigned'];
 }
 
 export function parseMeetingSummary(text) {
