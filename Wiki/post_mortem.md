@@ -126,17 +126,18 @@ This register compiles key project issues, problems, root causes, and learnings 
 - **Assumed Root Causes**: Construction drawings delayed -> working off assumptions -> structural failure liability risk -> June 26 MVP date threatened
 - **Proposed Measures (Prevention)**: Production and Architectural teams to formally request clarification from the structural engineers (Stacey).
 - **Specific Action Item**: **Finalize BOQ:** Incorporate the latest notes from structural engineers (Stacey) to finalize the Bill of Quantities.
-- **Accountable Person**: Yanga Mqhatu & Etumeleng Maloma
-- **Action Item Status**: **Pending**
-- **Severity**: How Bad = 2, Impact = 2 (Overall Score = 4)
+- **Accountable Person**: Etumeleng Maloma
+- **Action Item Status**: **Resolved**
+- **Severity**: How Bad = 1, Impact = 1 (Overall Score = 1)
 
 ### Thermal bridging failure. The current 250mm rib spacing fails to meet US ICC thermal codes without adding expensive, supplemental insulation layers.
 
 - **Description**: Thermal bridging failure. The current 250mm rib spacing fails to meet US ICC thermal codes without adding expensive, supplemental insulation layers.
 - **Assumed Root Causes**: Cutting schedule wait -> EPS order delayed -> factory panel production halt
 - **Proposed Measures (Prevention)**: Proceed as-is for Prototype 1, but prioritize the design and testing of thinner ribs or alternative spacing for Prototype 2 / MVP.
-- **Action Item Status**: **Pending**
-- **Severity**: How Bad = 2, Impact = 2 (Overall Score = 4)
+- **Accountable Person**: Nicole Vivier
+- **Action Item Status**: **Resolved**
+- **Severity**: How Bad = 2, Impact = 3 (Overall Score = 6)
 
 ## Production
 
@@ -196,9 +197,9 @@ This register compiles key project issues, problems, root causes, and learnings 
 - **Assumed Root Causes**: Late onboarding of the production unit after architectural and structural engineering coordination was already finalized.
 - **Proposed Measures (Prevention)**: Involve production specialists from project kickoff to model concepts and review constructability concurrently.
 - **Specific Action Item**: Implement Milestone Reviews: Schedule regular interim reviews with the CEO to align on major project decisions and communicate updates to the team.
-- **Accountable Person**: Camilo Mogni
-- **Action Item Status**: **Pending**
-- **Severity**: How Bad = 2, Impact = 2 (Overall Score = 4)
+- **Accountable Person**: Dwayne Jacobs
+- **Action Item Status**: **Resolved**
+- **Severity**: How Bad = 3, Impact = 3 (Overall Score = 9)
 
 ### Panel identification codes output inconsistently by software during production export.
 
@@ -304,8 +305,8 @@ This register compiles key project issues, problems, root causes, and learnings 
 - **Proposed Measures (Prevention)**: Consolidated with Risk #14. Mitigated via centralizing all scope discussions through the PM and introducing CEO milestone review gates.
 - **Specific Action Item**: Implement Milestone Reviews: Schedule regular interim reviews with the CEO to align on major project decisions and communicate updates to the team.
 - **Accountable Person**: Camilo Mogni
-- **Action Item Status**: **Pending**
-- **Severity**: How Bad = 2, Impact = 2 (Overall Score = 4)
+- **Action Item Status**: **Resolved**
+- **Severity**: How Bad = 3, Impact = 3 (Overall Score = 9)
 
 ---
 *Note: This page is compiled automatically by the PM Agent Environment. Do not modify this page directly.*
