@@ -562,7 +562,14 @@ export default function App() {
   });
   const [riskFilter, setRiskFilter] = useState(null);
   const [actionStatusFilter, setActionStatusFilter] = useState("All");
-  const [customRiskOverrides, setCustomRiskOverrides] = useState({});
+  const [customRiskOverrides, setCustomRiskOverrides] = useState(() => {
+    const saved = localStorage.getItem('prj045_custom_risk_overrides');
+    return saved ? JSON.parse(saved) : {};
+  });
+
+  useEffect(() => {
+    localStorage.setItem('prj045_custom_risk_overrides', JSON.stringify(customRiskOverrides));
+  }, [customRiskOverrides]);
   const [editingRisk, setEditingRisk] = useState(null);
 
   // ECharts refs
@@ -2035,7 +2042,7 @@ export default function App() {
           {/* TAB 7: POSTMORTEM REPORT */}
           {activeTab === 'postmortem' && (
             <div className="tab-pane active">
-              <PostmortemView />
+              <PostmortemView riskList={riskList} />
             </div>
           )}
 

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { syncRiskToRelatedSections } from './riskProtocol';
 import { 
   Plus, 
   Download, 
@@ -136,8 +137,21 @@ const INITIAL_POSTMORTEM_DATA = [
   {"id":28,"how_bad":2,"impact":3,"overall":6,"area":"Production","concern":"3 120kg mixes only made 15 of these elements, less than half the desired elements in 1 day.","raised_by":"Team","root_causes":"Material setting up rapidly -> production line bottleneck -> low element yield per batch","proposed_measures":"Procure 2 additional mixers and assign 2 teams to mix 3x120L concurrently.","action_items":"","accountable_person":"Kirsten Wall","status":"Pending","meeting_id":null,"estimated_cost_impact":24000,"estimated_days_delayed":5,"score_justification":"Consumes float and increases material setup waste."}
 ];
 
-export default function PostmortemView() {
+export default function PostmortemView({ riskList = [] }) {
   const [postmortems, setPostmortems] = useState(INITIAL_POSTMORTEM_DATA);
+
+  useEffect(() => {
+    if (riskList && riskList.length > 0) {
+      setPostmortems(prev => {
+        let current = [...prev];
+        riskList.forEach(r => {
+          const { updatedPostmortems } = syncRiskToRelatedSections(r, current, []);
+          current = updatedPostmortems;
+        });
+        return current;
+      });
+    }
+  }, [riskList]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
