@@ -187,9 +187,9 @@ This register compiles key project issues, problems, root causes, and learnings 
 - **Assumed Root Causes**: Rushed Rev 0 issue -> coordination ongoing -> disconnect between design freeze and production
 - **Proposed Measures (Prevention)**: Implement stacking methodologies to save space and mandate daily factory labor tracking (Etumeleng/Kofi) to refine our baseline rates for US costing.
 - **Specific Action Item**: **Track Factory Labor:** Monitor factory labor usage daily (from EPS procurement to final quality check) to establish accurate US costing rates.
-- **Accountable Person**: Etumeleng Maloma & Kofi
-- **Action Item Status**: **Pending**
-- **Severity**: How Bad = 2, Impact = 2 (Overall Score = 4)
+- **Accountable Person**: Kirsten Wall
+- **Action Item Status**: **Resolved**
+- **Severity**: How Bad = 3, Impact = 3 (Overall Score = 9)
 
 ### Production team experienced severe workload pressure and rework during assembly drawing creation.
 
@@ -247,16 +247,18 @@ This register compiles key project issues, problems, root causes, and learnings 
 - **Description**: Site Manager capacity constraint. Mr. Coffee is currently tied up with other critical engineering work, which risks delaying focused planning for this project.
 - **Assumed Root Causes**: Manual assembly workflow -> space constraints -> production rate (4 panels/day) vs budget (13 panels/day)
 - **Proposed Measures (Prevention)**: His current tasks are strictly scheduled to end next week. Yanga is managing the collation of information in the interim so Mr. Coffee can hit the ground running.
-- **Action Item Status**: **Pending**
-- **Severity**: How Bad = 2, Impact = 2 (Overall Score = 4)
+- **Accountable Person**: Ryno Van Den Berg
+- **Action Item Status**: **Resolved**
+- **Severity**: How Bad = 1, Impact = 3 (Overall Score = 3)
 
 ### Stakeholder uncertainty regarding the site start date and project timeline.
 
 - **Description**: Stakeholder uncertainty regarding the site start date and project timeline.
 - **Assumed Root Causes**: Structural delivery date -> cross-referencing pending -> interference check needed
 - **Proposed Measures (Prevention)**: Yanga and Ryno have committed to delivering a comprehensive construction project plan bundle to Camilo early next week to provide full visibility.
-- **Action Item Status**: **Pending**
-- **Severity**: How Bad = 2, Impact = 2 (Overall Score = 4)
+- **Accountable Person**: Camilo Mogni
+- **Action Item Status**: **Resolved**
+- **Severity**: How Bad = 1, Impact = 1 (Overall Score = 1)
 
 ### Winter Concrete Curing Times. Standard 7-day curing times may be insufficient due to approaching winter weather, potentially delaying the unpropping of the roof and the drilling for chemical anchors.
 
