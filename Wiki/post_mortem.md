@@ -146,9 +146,9 @@ This register compiles key project issues, problems, root causes, and learnings 
 - **Assumed Root Causes**: Architectural models issued -> production factory details omitted -> constructability disconnect
 - **Proposed Measures (Prevention)**: The team must develop a clear, formal procedure for on-site and factory quality control to mitigate liabilities across the teams.
 - **Specific Action Item**: **Team:** Develop a formal Quality Control procedure defining liabilities between the factory and the site.
-- **Accountable Person**: All Team Members
-- **Action Item Status**: **Pending**
-- **Severity**: How Bad = 2, Impact = 2 (Overall Score = 4)
+- **Accountable Person**: Kirsten Wall
+- **Action Item Status**: **Resolved**
+- **Severity**: How Bad = 1, Impact = 2 (Overall Score = 2)
 
 ### Knowledge Silos in Production. The factory team is unaware of the existing CPP3 workflow and is attempting to create redundant processes.
 
@@ -227,9 +227,9 @@ This register compiles key project issues, problems, root causes, and learnings 
 - **Assumed Root Causes**: 250mm rib spacing -> column matching full wall thickness -> uninsulated thermal bridge -> energy code failure risk
 - **Proposed Measures (Prevention)**: Early discussions are required with the Engineering team to define the exact timing and format of the information handover. Camilo emphasized that the architects and engineers *must* hold a technical coordination meeting before April 7th.
 - **Specific Action Item**: **Dwayne & Yanga:** Push the Architects and Engineers to hold their technical coordination meeting between April 2nd and April 7th.
-- **Accountable Person**: Dwayne Jacobs & Yanga Mqhatu
-- **Action Item Status**: **Pending**
-- **Severity**: How Bad = 2, Impact = 2 (Overall Score = 4)
+- **Accountable Person**: Daniel Mnthambala
+- **Action Item Status**: **Resolved**
+- **Severity**: How Bad = 3, Impact = 2 (Overall Score = 6)
 
 ### *Sealant Material Limitations.* The proposed 20mm soft joint gap may cause the sealant to fail if it exceeds the manufacturer's maximum gap specifications.
 
