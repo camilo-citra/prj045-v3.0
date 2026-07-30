@@ -28,6 +28,7 @@ import { parseMeetingSummary } from './parser';
 import { PRE_COMPILED_MEETINGS, PROJECT_TEAM } from './meetingsData';
 import citraLogoWhite from './assets/citra_logo_white.png';
 import PostmortemView from './PostmortemView.jsx';
+import { findSimilarRisk, consolidateDuplicateRisks, syncRiskToRelatedSections } from './riskProtocol';
 
 // Normalize risk metrics to number
 const parseRiskMetric = (val) => {
@@ -909,6 +910,50 @@ export default function App() {
     setActiveTab(tabId);
   };
 
+  const handleConsolidateRisks = () => {
+    const result = consolidateDuplicateRisks(riskList);
+    if (result.mergedCount > 0) {
+      const updatedMap = { ...customRiskOverrides };
+      result.consolidatedList.forEach(r => {
+        updatedMap[r.id] = r;
+      });
+      setCustomRiskOverrides(updatedMap);
+      alert(`[Risk Protocol] Deduplication Executed:\nMerged ${result.mergedCount} duplicate/similar risk entry(ies).\n\nAudit Trail:\n` + result.auditTrail.map(a => `- ${a.reason} (${a.similarityScore})`).join('\n'));
+    } else {
+      alert("[Risk Protocol] Scan Complete:\nNo duplicate or semantically redundant risk entries detected in the active register.");
+    }
+  };
+
+  const handleSaveRisk = (updatedRisk) => {
+    // Run similarity pre-check against other risks
+    const similarMatch = findSimilarRisk(updatedRisk, riskList, 0.45);
+    if (similarMatch && similarMatch.risk.id !== updatedRisk.id) {
+      const confirmMerge = window.confirm(`[Risk Protocol Alert]\nThis risk is ${(similarMatch.score * 100).toFixed(0)}% semantically similar to existing entry "${similarMatch.risk.id}: ${similarMatch.risk.description.substring(0, 50)}...".\n\nWould you like to consolidate these entries under ${similarMatch.risk.id}?`);
+      if (confirmMerge) {
+        const mergedRisk = {
+          ...similarMatch.risk,
+          probability: Math.max(Number(similarMatch.risk.probability), Number(updatedRisk.probability)),
+          impact: Math.max(Number(similarMatch.risk.impact), Number(updatedRisk.impact)),
+          owner: updatedRisk.owner && updatedRisk.owner !== 'Unassigned' ? updatedRisk.owner : similarMatch.risk.owner,
+          mitigation: `${similarMatch.risk.mitigation || ''} | Merged ${updatedRisk.id}: ${updatedRisk.mitigation || ''}`.trim(),
+          status: updatedRisk.status
+        };
+        setCustomRiskOverrides(prev => ({
+          ...prev,
+          [similarMatch.risk.id]: mergedRisk
+        }));
+        setEditingRisk(null);
+        return;
+      }
+    }
+
+    setCustomRiskOverrides(prev => ({
+      ...prev,
+      [updatedRisk.id]: updatedRisk
+    }));
+    setEditingRisk(null);
+  };
+
   // --- Calculations for Review Comparison Tab using accumulated state snapshots ---
   const prevTimeline = curIdx > 0 ? meetings.slice(0, curIdx) : [];
   
@@ -1689,6 +1734,29 @@ export default function App() {
                           <option value="Closed">Closed</option>
                         </select>
                       )}
+                      {activeRegTab === 'risks' && (
+                        <button
+                          className="btn btn-sm"
+                          onClick={handleConsolidateRisks}
+                          style={{
+                            backgroundColor: 'var(--badge-bg)',
+                            color: 'var(--text-main)',
+                            border: '1px solid var(--border-light)',
+                            borderRadius: '6px',
+                            padding: '6px 12px',
+                            fontSize: '12px',
+                            fontWeight: 600,
+                            cursor: 'pointer',
+                            height: '34px',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '6px'
+                          }}
+                          title="Scan risk register for semantic duplicates and merge similar items"
+                        >
+                          <Sparkles size={14} className="text-lemon" /> Consolidate Duplicates
+                        </button>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -2103,10 +2171,7 @@ export default function App() {
               </button>
               <button 
                 className="btn btn-primary" 
-                onClick={() => {
-                  setCustomRiskOverrides(prev => ({ ...prev, [editingRisk.id]: editingRisk }));
-                  setEditingRisk(null);
-                }}
+                onClick={() => handleSaveRisk(editingRisk)}
                 style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '8px 18px', borderRadius: '6px', cursor: 'pointer', backgroundColor: '#0284c7', color: '#ffffff', fontWeight: 600, border: 'none' }}
               >
                 <Save size={15} /> Save Risk Changes

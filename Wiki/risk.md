@@ -2,6 +2,9 @@
     
 This register tracks active regulatory, technical, resource, costing, and timeline risks identified during coordination meetings. Risk exposures are calculated as `Probability (1-5) * Impact (1-5)`. Mitigation ownership and status are linked directly to active action items in the database.
 
+> [!NOTE]
+> All risk edits, parser ingestion checks, and deduplication workflows must adhere to the **[Risk Update & Deduplication Protocol](file:///Users/camilomogni/Library/CloudStorage/GoogleDrive-camilo.mogni@citra.build/My%20Drive/MyAntigravity/prj045%20v3.0/Wiki/risk_update_and_deduplication_protocol.md)**.
+
 ---
 
 ## 🔴 High Exposure Risks (Score 12-25)

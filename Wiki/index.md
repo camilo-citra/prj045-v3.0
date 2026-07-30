@@ -12,8 +12,9 @@ Welcome to the **prj045 (Wimberley Model Home)** Project Knowledge Environment. 
 - **[Decisions Register](file:///Users/camilomogni/Library/CloudStorage/GoogleDrive-camilo.mogni@citra.build/My%20Drive/prj045_First_Home_US/prj045/Wiki/decisions.md)**: Official register of design freezes, scope choices, and timeline modifications.
 - **[Post Mortem & Learnings](file:///Users/camilomogni/Library/CloudStorage/GoogleDrive-camilo.mogni@citra.build/My%20Drive/prj045_First_Home_US/prj045/Wiki/post_mortem.md)**: Persistent database of project issues, root causes, prevention measures, and learning summaries.
 - **[Project Brief](file:///Users/camilomogni/Library/CloudStorage/GoogleDrive-camilo.mogni@citra.build/My%20Drive/prj045_First_Home_US/prj045/Wiki/brief.md)**: Product specs, cost targets, and architectural layouts *(Pending Integration)*.
-- **[Risk Register](file:///Users/camilomogni/Library/CloudStorage/GoogleDrive-camilo.mogni@citra.build/My%20Drive/prj045_First_Home_US/prj045/Wiki/risk.md)**: Active regulatory, resource, and technical risks *(Pending Integration)*.
-- **[Work Breakdown Structure](file:///Users/camilomogni/Library/CloudStorage/GoogleDrive-camilo.mogni@citra.build/My%20Drive/prj045_First_Home_US/prj045/Wiki/wbs.md)**: Core work streams and milestones *(Pending Integration)*.
+- **[Risk Register](file:///Users/camilomogni/Library/CloudStorage/GoogleDrive-camilo.mogni@citra.build/My%20Drive/MyAntigravity/prj045%20v3.0/Wiki/risk.md)**: Active regulatory, resource, and technical risks.
+- **[Risk Update & Deduplication Protocol](file:///Users/camilomogni/Library/CloudStorage/GoogleDrive-camilo.mogni@citra.build/My%20Drive/MyAntigravity/prj045%20v3.0/Wiki/risk_update_and_deduplication_protocol.md)**: Official protocol for risk register live updates, semantic deduplication, and cross-section linking.
+- **[Work Breakdown Structure](file:///Users/camilomogni/Library/CloudStorage/GoogleDrive-camilo.mogni@citra.build/My%20Drive/MyAntigravity/prj045%20v3.0/Wiki/wbs.md)**: Core work streams and milestones.
 
 ---
 
