@@ -157,8 +157,8 @@ function DecisionGraph({ decisions }) {
     <div style={{ padding: '16px' }}>
       <div style={{ marginBottom: '16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div>
-          <h3 style={{ fontSize: '15px', fontWeight: 600, color: '#ffffff' }}>Decision Dependency & Scope Evolution Graph</h3>
-          <p style={{ fontSize: '12px', color: '#c3c0b9' }}>
+          <h3 style={{ fontSize: '15px', fontWeight: 600, color: 'var(--text-main)' }}>Decision Dependency & Scope Evolution Graph</h3>
+          <p style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
             Visualizes decisions chronologically (left to right) and their scope dependencies. Click a node to trace its impact path.
           </p>
         </div>
@@ -166,7 +166,7 @@ function DecisionGraph({ decisions }) {
           <button 
             className="btn btn-sm" 
             onClick={() => setSelectedId(null)}
-            style={{ backgroundColor: 'rgba(255,255,255,0.05)', color: '#ffffff', border: '1px solid rgba(255,255,255,0.1)' }}
+            style={{ backgroundColor: 'var(--input-bg)', color: 'var(--text-main)', border: '1px solid var(--border-light)' }}
           >
             Clear Highlight
           </button>
@@ -176,9 +176,9 @@ function DecisionGraph({ decisions }) {
       <div style={{ 
         width: '100%', 
         overflowX: 'auto', 
-        backgroundColor: '#110c08', 
+        backgroundColor: 'var(--code-bg)', 
         borderRadius: '8px', 
-        border: '1px solid rgba(238, 236, 230, 0.1)',
+        border: '1px solid var(--border-light)',
         minHeight: '320px'
       }}>
         <div style={{ 
@@ -382,12 +382,12 @@ function RiskHeatmap({ risks, onFilterChange }) {
       flexWrap: 'wrap', 
       marginBottom: '20px', 
       padding: '16px', 
-      backgroundColor: '#17120c', 
+      backgroundColor: 'var(--code-bg)', 
       borderRadius: '8px', 
-      border: '1px solid rgba(238,236,230,0.08)' 
+      border: '1px solid var(--border-light)' 
     }}>
       <div style={{ display: 'flex', flexDirection: 'column' }}>
-        <h4 style={{ fontSize: '13px', fontWeight: 600, color: '#ffffff', marginBottom: '12px' }}>Risk Matrix Mapping (P × I)</h4>
+        <h4 style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-main)', marginBottom: '12px' }}>Risk Matrix Mapping (P × I)</h4>
         <div style={{ display: 'flex' }}>
           <div style={{ 
             display: 'flex', 
@@ -397,7 +397,7 @@ function RiskHeatmap({ risks, onFilterChange }) {
             writingMode: 'vertical-rl', 
             transform: 'rotate(180deg)', 
             fontSize: '11px', 
-            color: 'rgba(255,255,255,0.4)', 
+            color: 'var(--text-muted)', 
             fontWeight: 500 
           }}>
             Probability (Likelihood) →
@@ -408,7 +408,7 @@ function RiskHeatmap({ risks, onFilterChange }) {
               const pVal = 5 - rIdx;
               return (
                 <div key={pVal} style={{ display: 'flex', gap: '4px', alignItems: 'center' }}>
-                  <span style={{ width: '12px', textAlign: 'right', fontSize: '10px', color: 'rgba(255,255,255,0.4)', marginRight: '4px' }}>{pVal}</span>
+                  <span style={{ width: '12px', textAlign: 'right', fontSize: '10px', color: 'var(--text-muted)', marginRight: '4px' }}>{pVal}</span>
                   {Array(5).fill(0).map((_, cIdx) => {
                     const iVal = cIdx + 1;
                     const cellRisks = grid[rIdx][cIdx];
@@ -451,10 +451,10 @@ function RiskHeatmap({ risks, onFilterChange }) {
             })}
             <div style={{ display: 'flex', gap: '4px', paddingLeft: '16px', marginTop: '4px' }}>
               {Array(5).fill(0).map((_, cIdx) => (
-                <span key={cIdx} style={{ width: '42px', textAlign: 'center', fontSize: '10px', color: 'rgba(255,255,255,0.4)' }}>{cIdx + 1}</span>
+                <span key={cIdx} style={{ width: '42px', textAlign: 'center', fontSize: '10px', color: 'var(--text-muted)' }}>{cIdx + 1}</span>
               ))}
             </div>
-            <div style={{ textAlign: 'center', paddingLeft: '16px', fontSize: '11px', color: 'rgba(255,255,255,0.4)', fontWeight: 500, marginTop: '2px' }}>
+            <div style={{ textAlign: 'center', paddingLeft: '16px', fontSize: '11px', color: 'var(--text-muted)', fontWeight: 500, marginTop: '2px' }}>
               Impact (Severity) →
             </div>
           </div>
@@ -463,29 +463,29 @@ function RiskHeatmap({ risks, onFilterChange }) {
       
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', minWidth: '200px' }}>
         <div>
-          <h4 style={{ fontSize: '12px', fontWeight: 600, color: '#ffffff', marginBottom: '8px' }}>Risk Legend</h4>
+          <h4 style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-main)', marginBottom: '8px' }}>Risk Legend</h4>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '11px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <div style={{ width: '12px', height: '12px', backgroundColor: 'rgba(255, 90, 60, 0.15)', border: '1px dashed #FF5A3C', borderRadius: '2px' }} />
-              <span style={{ color: '#FF5A3C', fontWeight: 600 }}>High Exposure (12 - 25)</span>
+              <span style={{ color: 'var(--text-passion-color, #FF5A3C)', fontWeight: 600 }}>High Exposure (12 - 25)</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <div style={{ width: '12px', height: '12px', backgroundColor: 'rgba(255, 240, 130, 0.15)', border: '1px dashed #FFF082', borderRadius: '2px' }} />
-              <span style={{ color: '#FFF082', fontWeight: 600 }}>Medium Exposure (6 - 11)</span>
+              <div style={{ width: '12px', height: '12px', backgroundColor: 'rgba(255, 240, 130, 0.15)', border: '1px dashed #f59e0b', borderRadius: '2px' }} />
+              <span style={{ color: 'var(--text-lemon-color, #FFF082)', fontWeight: 600 }}>Medium Exposure (6 - 11)</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <div style={{ width: '12px', height: '12px', backgroundColor: 'rgba(130, 203, 250, 0.15)', border: '1px dashed #82CBFA', borderRadius: '2px' }} />
-              <span style={{ color: '#82CBFA', fontWeight: 600 }}>Low Exposure (1 - 5)</span>
+              <div style={{ width: '12px', height: '12px', backgroundColor: 'rgba(130, 203, 250, 0.15)', border: '1px dashed #0284c7', borderRadius: '2px' }} />
+              <span style={{ color: 'var(--text-blue-color, #82CBFA)', fontWeight: 600 }}>Low Exposure (1 - 5)</span>
             </div>
           </div>
         </div>
         
         {selectedCell ? (
-          <div style={{ marginTop: '12px', padding: '8px 12px', backgroundColor: 'rgba(255,255,255,0.03)', borderRadius: '4px', border: '1px solid rgba(255,255,255,0.08)' }}>
-            <span style={{ fontSize: '11px', color: '#ffffff', fontWeight: 500 }}>
+          <div style={{ marginTop: '12px', padding: '8px 12px', backgroundColor: 'var(--input-bg)', borderRadius: '4px', border: '1px solid var(--border-light)' }}>
+            <span style={{ fontSize: '11px', color: 'var(--text-main)', fontWeight: 500 }}>
               Filtered: P = {selectedCell.p}, I = {selectedCell.i}
             </span>
-            <p style={{ fontSize: '10px', color: 'rgba(255,255,255,0.4)', margin: '4px 0 0' }}>
+            <p style={{ fontSize: '10px', color: 'var(--text-muted)', margin: '4px 0 0' }}>
               Showing cell risks. Click the cell again to clear.
             </p>
           </div>
@@ -731,6 +731,14 @@ export default function App() {
       }
     };
 
+    const isLight = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+    const chartTextColor = isLight ? '#475569' : 'rgba(255, 255, 255, 0.6)';
+    const chartLineColor = isLight ? '#cbd5e1' : 'rgba(255, 255, 255, 0.1)';
+    const chartSplitColor = isLight ? '#e2e8f0' : 'rgba(255, 255, 255, 0.05)';
+    const chartTooltipBg = isLight ? '#ffffff' : '#140F0A';
+    const chartTooltipBorder = isLight ? '#cbd5e1' : 'rgba(238, 236, 230, 0.15)';
+    const chartTooltipText = isLight ? '#0f172a' : '#ffffff';
+
     if (activeTab === 'dashboard') {
       // 1. Performance Trend Chart
       if (perfTrendRef.current) {
@@ -741,14 +749,14 @@ export default function App() {
 
         const chart = echarts.init(perfTrendRef.current);
         chart.setOption({
-          tooltip: { trigger: 'axis', backgroundColor: '#140F0A', borderColor: 'rgba(238, 236, 230, 0.15)', textStyle: { color: '#ffffff' } },
-          legend: { textStyle: { color: 'rgba(255, 255, 255, 0.6)', fontFamily: 'Inter' }, bottom: 0 },
+          tooltip: { trigger: 'axis', backgroundColor: chartTooltipBg, borderColor: chartTooltipBorder, textStyle: { color: chartTooltipText } },
+          legend: { textStyle: { color: chartTextColor, fontFamily: 'Inter' }, bottom: 0 },
           grid: { left: '3%', right: '4%', bottom: '12%', containLabel: true },
-          xAxis: { type: 'category', data: categories, axisLabel: { color: 'rgba(255,255,255,0.6)' }, axisLine: { lineStyle: { color: 'rgba(255,255,255,0.1)' } } },
-          yAxis: { type: 'value', min: 0.8, max: 1.2, axisLabel: { color: 'rgba(255,255,255,0.6)' }, splitLine: { lineStyle: { color: 'rgba(255,255,255,0.05)' } } },
+          xAxis: { type: 'category', data: categories, axisLabel: { color: chartTextColor }, axisLine: { lineStyle: { color: chartLineColor } } },
+          yAxis: { type: 'value', min: 0.8, max: 1.2, axisLabel: { color: chartTextColor }, splitLine: { lineStyle: { color: chartSplitColor } } },
           series: [
-            { name: 'SPI (Schedule Index)', type: 'line', data: spiData, color: '#C8E12D', symbolSize: 8, lineStyle: { width: 3 } },
-            { name: 'BPI (Budget Index)', type: 'line', data: bpiData, color: '#82CBFA', symbolSize: 8, lineStyle: { width: 3 } }
+            { name: 'SPI (Schedule Index)', type: 'line', data: spiData, color: '#d97706', symbolSize: 8, lineStyle: { width: 3 } },
+            { name: 'BPI (Budget Index)', type: 'line', data: bpiData, color: '#0284c7', symbolSize: 8, lineStyle: { width: 3 } }
           ]
         });
         chartInstances.current.perfTrend = chart;
@@ -770,8 +778,8 @@ export default function App() {
 
         const chart = echarts.init(riskPieRef.current);
         chart.setOption({
-          tooltip: { trigger: 'item', backgroundColor: '#140F0A', textStyle: { color: '#ffffff' } },
-          legend: { textStyle: { color: 'rgba(255, 255, 255, 0.6)' }, top: '0%' },
+          tooltip: { trigger: 'item', backgroundColor: chartTooltipBg, borderColor: chartTooltipBorder, textStyle: { color: chartTooltipText } },
+          legend: { textStyle: { color: chartTextColor }, top: '0%' },
           series: [
             {
               name: 'Risk Level',
@@ -781,9 +789,9 @@ export default function App() {
               avoidLabelOverlap: false,
               label: { show: false },
               data: [
-                { value: riskCounts.high, name: 'High Exposure', itemStyle: { color: '#FF5A3C' } },
-                { value: riskCounts.medium, name: 'Medium Exposure', itemStyle: { color: '#FFF082' } },
-                { value: riskCounts.low, name: 'Low Exposure', itemStyle: { color: '#82CBFA' } }
+                { value: riskCounts.high, name: 'High Exposure', itemStyle: { color: '#ef4444' } },
+                { value: riskCounts.medium, name: 'Medium Exposure', itemStyle: { color: '#f59e0b' } },
+                { value: riskCounts.low, name: 'Low Exposure', itemStyle: { color: '#0284c7' } }
               ]
             }
           ]
@@ -806,13 +814,13 @@ export default function App() {
 
         const chart = echarts.init(progressCurveRef.current);
         chart.setOption({
-          tooltip: { trigger: 'axis', backgroundColor: '#140F0A', textStyle: { color: '#ffffff' } },
-          legend: { textStyle: { color: 'rgba(255, 255, 255, 0.6)' }, bottom: 0 },
-          xAxis: { type: 'category', data: categoriesX, axisLabel: { color: 'rgba(255,255,255,0.6)' } },
-          yAxis: { type: 'value', min: 0, max: 100, axisLabel: { formatter: '{value}%', color: 'rgba(255,255,255,0.6)' }, splitLine: { lineStyle: { color: 'rgba(255,255,255,0.05)' } } },
+          tooltip: { trigger: 'axis', backgroundColor: chartTooltipBg, borderColor: chartTooltipBorder, textStyle: { color: chartTooltipText } },
+          legend: { textStyle: { color: chartTextColor }, bottom: 0 },
+          xAxis: { type: 'category', data: categoriesX, axisLabel: { color: chartTextColor } },
+          yAxis: { type: 'value', min: 0, max: 100, axisLabel: { formatter: '{value}%', color: chartTextColor }, splitLine: { lineStyle: { color: chartSplitColor } } },
           series: [
-            { name: 'Planned Progress', type: 'line', data: sPlanned, color: 'rgba(255,255,255,0.2)', lineStyle: { type: 'dashed' }, symbol: 'none' },
-            { name: 'Actual Progress', type: 'line', data: sActual, color: '#C8E12D', symbolSize: 6, lineStyle: { width: 4 } }
+            { name: 'Planned Progress', type: 'line', data: sPlanned, color: chartLineColor, lineStyle: { type: 'dashed' }, symbol: 'none' },
+            { name: 'Actual Progress', type: 'line', data: sActual, color: '#d97706', symbolSize: 6, lineStyle: { width: 4 } }
           ]
         });
         chartInstances.current.progressCurve = chart;
@@ -832,13 +840,13 @@ export default function App() {
 
         const chart = echarts.init(budgetBarRef.current);
         chart.setOption({
-          tooltip: { trigger: 'axis', backgroundColor: '#140F0A', textStyle: { color: '#ffffff' } },
-          legend: { textStyle: { color: 'rgba(255, 255, 255, 0.6)' }, bottom: 0 },
-          xAxis: { type: 'category', data: categoriesCost, axisLabel: { color: 'rgba(255,255,255,0.6)' } },
-          yAxis: { type: 'value', axisLabel: { color: 'rgba(255,255,255,0.6)' }, splitLine: { lineStyle: { color: 'rgba(255,255,255,0.05)' } } },
+          tooltip: { trigger: 'axis', backgroundColor: chartTooltipBg, borderColor: chartTooltipBorder, textStyle: { color: chartTooltipText } },
+          legend: { textStyle: { color: chartTextColor }, bottom: 0 },
+          xAxis: { type: 'category', data: categoriesCost, axisLabel: { color: chartTextColor } },
+          yAxis: { type: 'value', axisLabel: { color: chartTextColor }, splitLine: { lineStyle: { color: chartSplitColor } } },
           series: [
-            { name: 'Approved Baseline', type: 'bar', data: baseBudget, color: '#82CBFA', barMaxWidth: 30 },
-            { name: 'Current Estimate (EAC)', type: 'bar', data: eacBudget, color: '#FFF082', barMaxWidth: 30 }
+            { name: 'Approved Baseline', type: 'bar', data: baseBudget, color: '#0284c7', barMaxWidth: 30 },
+            { name: 'Current Estimate (EAC)', type: 'bar', data: eacBudget, color: '#f59e0b', barMaxWidth: 30 }
           ]
         });
         chartInstances.current.budgetBar = chart;
@@ -855,13 +863,13 @@ export default function App() {
 
         const chart = echarts.init(forecastRef.current);
         chart.setOption({
-          tooltip: { trigger: 'axis', backgroundColor: '#140F0A', textStyle: { color: '#ffffff' } },
-          legend: { textStyle: { color: 'rgba(255, 255, 255, 0.6)' }, bottom: 0 },
-          xAxis: { type: 'category', data: ['Q1 2026', 'Q2 2026', 'Q3 2026', 'Q4 2026', 'Q5 2026'], axisLabel: { color: 'rgba(255,255,255,0.6)' } },
-          yAxis: { type: 'value', min: 0, max: 100, axisLabel: { formatter: '{value}%', color: 'rgba(255,255,255,0.6)' }, splitLine: { lineStyle: { color: 'rgba(255,255,255,0.05)' } } },
+          tooltip: { trigger: 'axis', backgroundColor: chartTooltipBg, borderColor: chartTooltipBorder, textStyle: { color: chartTooltipText } },
+          legend: { textStyle: { color: chartTextColor }, bottom: 0 },
+          xAxis: { type: 'category', data: ['Q1 2026', 'Q2 2026', 'Q3 2026', 'Q4 2026', 'Q5 2026'], axisLabel: { color: chartTextColor } },
+          yAxis: { type: 'value', min: 0, max: 100, axisLabel: { formatter: '{value}%', color: chartTextColor }, splitLine: { lineStyle: { color: chartSplitColor } } },
           series: [
-            { name: 'Planned Schedule Baseline', type: 'line', data: plannedCompletionLine, color: 'rgba(255,255,255,0.2)', lineStyle: { type: 'dashed' }, symbol: 'none' },
-            { name: 'SPI Trend Projection', type: 'line', data: projectedCompletionLine, color: '#FF5A3C', symbolSize: 6, lineStyle: { width: 3 } }
+            { name: 'Planned Schedule Baseline', type: 'line', data: plannedCompletionLine, color: chartLineColor, lineStyle: { type: 'dashed' }, symbol: 'none' },
+            { name: 'SPI Trend Projection', type: 'line', data: projectedCompletionLine, color: '#ef4444', symbolSize: 6, lineStyle: { width: 3 } }
           ]
         });
         chartInstances.current.forecast = chart;
@@ -1677,7 +1685,7 @@ export default function App() {
                       
                       {/* Chronological Table */}
                       <div style={{ padding: '16px 20px 24px' }}>
-                        <h4 style={{ fontSize: '13px', fontWeight: 600, color: '#ffffff', marginBottom: '12px' }}>Chronological Decision Register Log</h4>
+                        <h4 style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-main)', marginBottom: '12px' }}>Chronological Decision Register Log</h4>
                         <table className="data-table">
                           <thead>
                             <tr>
@@ -1694,7 +1702,7 @@ export default function App() {
                               <tr key={d.id}>
                                 <td style={{ fontFamily: 'var(--font-mono)', fontWeight: 700 }}>{d.id}</td>
                                 <td>{d.decision}</td>
-                                <td style={{ color: d.category && d.category.includes('Timeline') ? '#82CBFA' : d.category && d.category.includes('Costing') ? '#FFF082' : '#EEECE6' }}>{d.category || 'Other / General'}</td>
+                                <td style={{ color: d.category && d.category.includes('Timeline') ? 'var(--text-blue-color, #82CBFA)' : d.category && d.category.includes('Costing') ? 'var(--text-lemon-color, #FFF082)' : 'var(--text-main)' }}>{d.category || 'Other / General'}</td>
                                 <td>{d.approver}</td>
                                 <td>{d.date}</td>
                                 <td><span className="badge badge-success">{d.status}</span></td>
@@ -1712,7 +1720,7 @@ export default function App() {
                   {/* Actions Pane */}
                   {activeRegTab === 'actions' && (
                     <div style={{ padding: '16px 20px 24px' }}>
-                      <h4 style={{ fontSize: '13px', fontWeight: 600, color: '#ffffff', marginBottom: '12px' }}>Action Items Status Ledger</h4>
+                      <h4 style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-main)', marginBottom: '12px' }}>Action Items Status Ledger</h4>
                       <table className="data-table">
                         <thead>
                           <tr>
@@ -1737,9 +1745,9 @@ export default function App() {
                                   value={a.status} 
                                   onChange={(e) => handleStatusChange(a.id, e.target.value, a.description)}
                                   style={{
-                                    backgroundColor: '#1c1610',
-                                    color: '#ffffff',
-                                    border: '1px solid rgba(238,236,230,0.2)',
+                                    backgroundColor: 'var(--select-bg)',
+                                    color: 'var(--input-text)',
+                                    border: '1px solid var(--input-border)',
                                     borderRadius: '4px',
                                     padding: '4px 8px',
                                     fontSize: '12px',
@@ -1768,7 +1776,7 @@ export default function App() {
                       
                       {/* Risks table */}
                       <div style={{ padding: '16px 20px 24px' }}>
-                        <h4 style={{ fontSize: '13px', fontWeight: 600, color: '#ffffff', marginBottom: '12px' }}>Project Risk Register Log</h4>
+                        <h4 style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-main)', marginBottom: '12px' }}>Project Risk Register Log</h4>
                         <table className="data-table">
                           <thead>
                             <tr>
@@ -1796,7 +1804,7 @@ export default function App() {
                                   <td>{r.description}</td>
                                   <td>{r.probability} ({p})</td>
                                   <td>{r.impact} ({i})</td>
-                                  <td style={{ fontWeight: 'bold', color: isRed ? '#FF5A3C' : isYellow ? '#FFF082' : '#82CBFA' }}>
+                                  <td style={{ fontWeight: 'bold', color: isRed ? 'var(--text-passion-color, #FF5A3C)' : isYellow ? 'var(--text-lemon-color, #FFF082)' : 'var(--text-blue-color, #82CBFA)' }}>
                                     {score}
                                   </td>
                                   <td>{r.owner || 'Unassigned'}</td>
@@ -1821,7 +1829,7 @@ export default function App() {
                   {/* Project Team Pane */}
                   {activeRegTab === 'team' && (
                     <div style={{ padding: '16px 20px 24px' }}>
-                      <h4 style={{ fontSize: '13px', fontWeight: 600, color: '#ffffff', marginBottom: '12px' }}>Project Team Members</h4>
+                      <h4 style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-main)', marginBottom: '12px' }}>Project Team Members</h4>
                       <table className="data-table">
                         <thead>
                           <tr>
@@ -1834,7 +1842,7 @@ export default function App() {
                           {filteredTeam.map(m => (
                             <tr key={m.id}>
                               <td style={{ fontFamily: 'var(--font-mono)', fontWeight: 700 }}>{m.id}</td>
-                              <td style={{ fontWeight: 600, color: '#ffffff' }}>{m.name}</td>
+                              <td style={{ fontWeight: 600, color: 'var(--text-main)' }}>{m.name}</td>
                               <td>{m.role}</td>
                             </tr>
                           ))}

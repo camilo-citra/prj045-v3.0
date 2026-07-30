@@ -376,10 +376,10 @@ export default function PostmortemView() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
       {/* Sub Header */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'rgba(255,255,255,0.03)', padding: '1rem 1.5rem', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.08)' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'var(--bg-card)', padding: '1rem 1.5rem', borderRadius: '12px', border: '1px solid var(--border-light)' }}>
         <div>
-          <h2 style={{ fontSize: '1.25rem', fontWeight: 700, margin: 0, color: '#fff' }}>Postmortem &amp; Risk Register (Phases 1–5 SLA Engine)</h2>
-          <p style={{ fontSize: '0.85rem', color: '#94a3b8', margin: '4px 0 0 0' }}>5 Whys Root Cause Analysis · Calibrated Risk Matrix · Single DRI · Variance Tracking</p>
+          <h2 style={{ fontSize: '1.25rem', fontWeight: 700, margin: 0, color: 'var(--text-main)' }}>Postmortem &amp; Risk Register (Phases 1–5 SLA Engine)</h2>
+          <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', margin: '4px 0 0 0' }}>5 Whys Root Cause Analysis · Calibrated Risk Matrix · Single DRI · Variance Tracking</p>
         </div>
         <div style={{ display: 'flex', gap: '0.75rem' }}>
           <button onClick={handleOpenNew} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '0.5rem 1rem', borderRadius: '8px', background: '#eab308', color: '#0f172a', fontWeight: 600, border: 'none', cursor: 'pointer' }}>
@@ -389,15 +389,15 @@ export default function PostmortemView() {
       </div>
 
       {/* Sub Tabs */}
-      <div style={{ display: 'flex', gap: '1rem', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '0.5rem' }}>
+      <div style={{ display: 'flex', gap: '1rem', borderBottom: '1px solid var(--border-light)', paddingBottom: '0.5rem' }}>
         <button 
-          style={{ background: activeSubTab === 'register' ? 'rgba(234, 179, 8, 0.15)' : 'transparent', color: activeSubTab === 'register' ? '#eab308' : '#94a3b8', border: activeSubTab === 'register' ? '1px solid rgba(234, 179, 8, 0.3)' : '1px solid transparent', padding: '0.5rem 1rem', borderRadius: '8px', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px' }}
+          style={{ background: activeSubTab === 'register' ? 'rgba(234, 179, 8, 0.15)' : 'transparent', color: activeSubTab === 'register' ? '#eab308' : 'var(--text-muted)', border: activeSubTab === 'register' ? '1px solid rgba(234, 179, 8, 0.3)' : '1px solid transparent', padding: '0.5rem 1rem', borderRadius: '8px', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px' }}
           onClick={() => setActiveSubTab('register')}
         >
           <Layers size={16} /> Retrospective Register ({totalRecords})
         </button>
         <button 
-          style={{ background: activeSubTab === 'eda' ? 'rgba(234, 179, 8, 0.15)' : 'transparent', color: activeSubTab === 'eda' ? '#eab308' : '#94a3b8', border: activeSubTab === 'eda' ? '1px solid rgba(234, 179, 8, 0.3)' : '1px solid transparent', padding: '0.5rem 1rem', borderRadius: '8px', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px' }}
+          style={{ background: activeSubTab === 'eda' ? 'rgba(234, 179, 8, 0.15)' : 'transparent', color: activeSubTab === 'eda' ? '#eab308' : 'var(--text-muted)', border: activeSubTab === 'eda' ? '1px solid rgba(234, 179, 8, 0.3)' : '1px solid transparent', padding: '0.5rem 1rem', borderRadius: '8px', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px' }}
           onClick={() => setActiveSubTab('eda')}
         >
           <BarChart2 size={16} /> Executive Variance &amp; DRI Analysis
@@ -408,10 +408,10 @@ export default function PostmortemView() {
         <>
           {/* Stats Grid with Phase 5 Metrics */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
-            <div style={{ background: 'rgba(255,255,255,0.03)', padding: '1.25rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.08)' }}>
-              <span style={{ fontSize: '0.8rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Total Logged</span>
-              <div style={{ fontSize: '1.75rem', fontWeight: 700, color: '#fff', margin: '0.5rem 0' }}>{totalRecords}</div>
-              <span style={{ fontSize: '0.75rem', color: '#64748b' }}>Postmortem Issues</span>
+            <div style={{ background: 'var(--bg-card)', padding: '1.25rem', borderRadius: '10px', border: '1px solid var(--border-light)' }}>
+              <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Total Logged</span>
+              <div style={{ fontSize: '1.75rem', fontWeight: 700, color: 'var(--text-main)', margin: '0.5rem 0' }}>{totalRecords}</div>
+              <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Postmortem Issues</span>
             </div>
             <div style={{ background: 'rgba(239,68,68,0.05)', padding: '1.25rem', borderRadius: '10px', border: '1px solid rgba(239,68,68,0.2)' }}>
               <span style={{ fontSize: '0.8rem', color: '#f87171', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Est. Cost Exposure</span>
@@ -426,7 +426,7 @@ export default function PostmortemView() {
             <div style={{ background: 'rgba(16,185,129,0.05)', padding: '1.25rem', borderRadius: '10px', border: '1px solid rgba(16,185,129,0.2)' }}>
               <span style={{ fontSize: '0.8rem', color: '#34d399', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Lifecycle SLA Status</span>
               <div style={{ fontSize: '1.05rem', fontWeight: 700, margin: '0.5rem 0' }}>
-                <span style={{ color: '#34d399' }}>{resolvedCount} Resolved</span> · <span style={{ color: '#60a5fa' }}>{inProgressCount} Active</span> · <span style={{ color: '#fbbf24' }}>{pendingCount} Pending</span>
+                <span style={{ color: '#34d399' }}>{resolvedCount} Resolved</span> · <span style={{ color: '#0284c7' }}>{inProgressCount} Active</span> · <span style={{ color: '#d97706' }}>{pendingCount} Pending</span>
               </div>
               <span style={{ fontSize: '0.75rem', color: '#34d399' }}>48h Ack / 7d Escalation Engine</span>
             </div>
@@ -435,26 +435,26 @@ export default function PostmortemView() {
           {/* Filters */}
           <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'center' }}>
             <div style={{ flex: 1, minWidth: '240px', position: 'relative' }}>
-              <Search size={16} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#64748b' }} />
+              <Search size={16} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
               <input 
                 type="text" 
                 placeholder="Search concern, 5 Whys root causes, or DRI..." 
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                style={{ width: '100%', padding: '0.6rem 0.6rem 0.6rem 2.2rem', borderRadius: '8px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.15)', color: '#fff' }}
+                style={{ width: '100%', padding: '0.6rem 0.6rem 0.6rem 2.2rem', borderRadius: '8px', background: 'var(--input-bg)', border: '1px solid var(--input-border)', color: 'var(--input-text)' }}
               />
             </div>
-            <select value={areaFilter} onChange={(e) => setAreaFilter(e.target.value)} style={{ padding: '0.6rem 1rem', borderRadius: '8px', background: '#1e293b', border: '1px solid rgba(255,255,255,0.15)', color: '#fff' }}>
+            <select value={areaFilter} onChange={(e) => setAreaFilter(e.target.value)} style={{ padding: '0.6rem 1rem', borderRadius: '8px', background: 'var(--select-bg)', border: '1px solid var(--input-border)', color: 'var(--input-text)' }}>
               <option value="">All Categories</option>
               {PREDEFINED_AREAS.map(a => <option key={a} value={a}>{a}</option>)}
             </select>
-            <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} style={{ padding: '0.6rem 1rem', borderRadius: '8px', background: '#1e293b', border: '1px solid rgba(255,255,255,0.15)', color: '#fff' }}>
+            <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} style={{ padding: '0.6rem 1rem', borderRadius: '8px', background: 'var(--select-bg)', border: '1px solid var(--input-border)', color: 'var(--input-text)' }}>
               <option value="">All Statuses</option>
               <option value="Pending">Pending (48h SLA)</option>
               <option value="In Progress">In Progress (7d SLA)</option>
               <option value="Resolved">Resolved</option>
             </select>
-            <select value={severityFilter} onChange={(e) => setSeverityFilter(e.target.value)} style={{ padding: '0.6rem 1rem', borderRadius: '8px', background: '#1e293b', border: '1px solid rgba(255,255,255,0.15)', color: '#fff' }}>
+            <select value={severityFilter} onChange={(e) => setSeverityFilter(e.target.value)} style={{ padding: '0.6rem 1rem', borderRadius: '8px', background: 'var(--select-bg)', border: '1px solid var(--input-border)', color: 'var(--input-text)' }}>
               <option value="">All Severities</option>
               <option value="1">1 - Low (Admin friction)</option>
               <option value="2">2 - Medium (Work stopped &gt;4h)</option>
@@ -463,24 +463,24 @@ export default function PostmortemView() {
           </div>
 
           {/* Enhanced Table */}
-          <div style={{ overflowX: 'auto', background: 'rgba(255,255,255,0.02)', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.08)' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', color: '#e2e8f0', fontSize: '0.875rem' }}>
+          <div style={{ overflowX: 'auto', background: 'var(--bg-card)', borderRadius: '12px', border: '1px solid var(--border-light)' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', color: 'var(--text-main)', fontSize: '0.875rem' }}>
               <thead>
-                <tr style={{ background: 'rgba(255,255,255,0.05)', textAlign: 'left', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
-                  <th style={{ padding: '0.75rem 1rem' }}>ID</th>
-                  <th style={{ padding: '0.75rem 1rem' }}>Matrix</th>
-                  <th style={{ padding: '0.75rem 1rem' }}>Area</th>
-                  <th style={{ padding: '0.75rem 1rem' }}>Concern &amp; 5 Whys Root Cause Chain</th>
-                  <th style={{ padding: '0.75rem 1rem' }}>Variance ($ / Days)</th>
-                  <th style={{ padding: '0.75rem 1rem' }}>Single DRI</th>
-                  <th style={{ padding: '0.75rem 1rem' }}>Status / SLA</th>
-                  <th style={{ padding: '0.75rem 1rem', textAlign: 'right' }}>Actions</th>
+                <tr style={{ background: 'var(--table-header-bg)', textAlign: 'left', borderBottom: '1px solid var(--border-light)' }}>
+                  <th style={{ padding: '0.75rem 1rem', color: 'var(--text-muted)' }}>ID</th>
+                  <th style={{ padding: '0.75rem 1rem', color: 'var(--text-muted)' }}>Matrix</th>
+                  <th style={{ padding: '0.75rem 1rem', color: 'var(--text-muted)' }}>Area</th>
+                  <th style={{ padding: '0.75rem 1rem', color: 'var(--text-muted)' }}>Concern &amp; 5 Whys Root Cause Chain</th>
+                  <th style={{ padding: '0.75rem 1rem', color: 'var(--text-muted)' }}>Variance ($ / Days)</th>
+                  <th style={{ padding: '0.75rem 1rem', color: 'var(--text-muted)' }}>Single DRI</th>
+                  <th style={{ padding: '0.75rem 1rem', color: 'var(--text-muted)' }}>Status / SLA</th>
+                  <th style={{ padding: '0.75rem 1rem', color: 'var(--text-muted)', textAlign: 'right' }}>Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {filteredPostmortems.map(item => (
-                  <tr key={item.id} style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-                    <td style={{ padding: '0.75rem 1rem', color: '#94a3b8', fontWeight: 600 }}>#{item.id}</td>
+                  <tr key={item.id} style={{ borderBottom: '1px solid var(--border-light)' }}>
+                    <td style={{ padding: '0.75rem 1rem', color: 'var(--text-muted)', fontWeight: 600 }}>#{item.id}</td>
                     <td style={{ padding: '0.75rem 1rem' }}>
                       <span style={{ 
                         padding: '0.2rem 0.5rem', 
@@ -488,38 +488,38 @@ export default function PostmortemView() {
                         fontSize: '0.75rem', 
                         fontWeight: 700,
                         background: item.overall >= 6 ? 'rgba(239,68,68,0.2)' : item.overall >= 3 ? 'rgba(245,158,11,0.2)' : 'rgba(59,130,246,0.2)',
-                        color: item.overall >= 6 ? '#f87171' : item.overall >= 3 ? '#fbbf24' : '#60a5fa'
+                        color: item.overall >= 6 ? '#ef4444' : item.overall >= 3 ? '#d97706' : '#0284c7'
                       }} title={item.score_justification || `Severity: ${item.how_bad}, Impact: ${item.impact}`}>
                         {item.how_bad}×{item.impact} ({item.overall})
                       </span>
                     </td>
-                    <td style={{ padding: '0.75rem 1rem', color: '#cbd5e1' }}>{item.area}</td>
+                    <td style={{ padding: '0.75rem 1rem', color: 'var(--text-main)' }}>{item.area}</td>
                     <td style={{ padding: '0.75rem 1rem', maxWidth: '320px' }}>
-                      <div style={{ fontWeight: 600, color: '#fff', marginBottom: '4px' }}>
+                      <div style={{ fontWeight: 600, color: 'var(--text-main)', marginBottom: '4px' }}>
                         {item.concern ? item.concern.replace(/\s*\*\*+\s*$/g, '').replace(/\*\*/g, '').trim() : ''}
                       </div>
                       {item.root_causes && item.root_causes.trim() ? (
-                        <div style={{ fontSize: '0.75rem', color: '#94a3b8', background: 'rgba(0,0,0,0.2)', padding: '4px 8px', borderRadius: '4px', borderLeft: '2px solid #eab308' }}>
-                          <strong style={{ color: '#eab308' }}>5 Whys:</strong> {item.root_causes.replace(/\s*\*\*+\s*$/g, '').replace(/\*\*/g, '').trim()}
+                        <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', background: 'var(--code-bg)', padding: '4px 8px', borderRadius: '4px', borderLeft: '2px solid #eab308' }}>
+                          <strong style={{ color: '#d97706' }}>5 Whys:</strong> {item.root_causes.replace(/\s*\*\*+\s*$/g, '').replace(/\*\*/g, '').trim()}
                         </div>
                       ) : (
-                        <div style={{ fontSize: '0.75rem', color: '#64748b', fontStyle: 'italic' }}>
-                          <strong style={{ color: '#eab308' }}>5 Whys:</strong> Pending Root Cause Analysis
+                        <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontStyle: 'italic' }}>
+                          <strong style={{ color: '#d97706' }}>5 Whys:</strong> Pending Root Cause Analysis
                         </div>
                       )}
                     </td>
                     <td style={{ padding: '0.75rem 1rem', whiteSpace: 'nowrap' }}>
                       <div style={{ color: '#ef4444', fontWeight: 600 }}>R{(Number(item.estimated_cost_impact) || 0).toLocaleString()}</div>
-                      <div style={{ fontSize: '0.75rem', color: '#fbbf24' }}>+{item.estimated_days_delayed || 0} days</div>
+                      <div style={{ fontSize: '0.75rem', color: '#d97706' }}>+{item.estimated_days_delayed || 0} days</div>
                     </td>
-                    <td style={{ padding: '0.75rem 1rem', color: '#38bdf8', fontWeight: 600 }}>
-                      {item.accountable_person && !item.accountable_person.toLowerCase().includes('all team') ? item.accountable_person : <span style={{ color: '#f87171' }}>Assign DRI</span>}
+                    <td style={{ padding: '0.75rem 1rem', color: '#0284c7', fontWeight: 600 }}>
+                      {item.accountable_person && !item.accountable_person.toLowerCase().includes('all team') ? item.accountable_person : <span style={{ color: '#ef4444' }}>Assign DRI</span>}
                     </td>
                     <td style={{ padding: '0.75rem 1rem' }}>
                       <select 
                         value={item.status} 
                         onChange={(e) => handleQuickStatusChange(item, e.target.value)}
-                        style={{ padding: '0.25rem 0.5rem', borderRadius: '6px', background: '#1e293b', color: item.status === 'Resolved' ? '#34d399' : item.status === 'In Progress' ? '#60a5fa' : '#fbbf24', border: '1px solid rgba(255,255,255,0.1)', fontSize: '0.75rem', fontWeight: 600 }}
+                        style={{ padding: '0.25rem 0.5rem', borderRadius: '6px', background: 'var(--select-bg)', color: item.status === 'Resolved' ? '#059669' : item.status === 'In Progress' ? '#0284c7' : '#d97706', border: '1px solid var(--border-light)', fontSize: '0.75rem', fontWeight: 600 }}
                       >
                         <option value="Pending">Pending (48h Ack)</option>
                         <option value="In Progress">In Progress (7d SLA)</option>
@@ -527,10 +527,10 @@ export default function PostmortemView() {
                       </select>
                     </td>
                     <td style={{ padding: '0.75rem 1rem', textAlign: 'right' }}>
-                      <button onClick={() => handleOpenEdit(item)} style={{ background: 'transparent', border: 'none', color: '#94a3b8', cursor: 'pointer', marginRight: '8px' }} title="Edit">
+                      <button onClick={() => handleOpenEdit(item)} style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', marginRight: '8px' }} title="Edit">
                         <Edit2 size={15} />
                       </button>
-                      <button onClick={() => handleDelete(item.id)} style={{ background: 'transparent', border: 'none', color: '#f87171', cursor: 'pointer' }} title="Delete">
+                      <button onClick={() => handleDelete(item.id)} style={{ background: 'transparent', border: 'none', color: '#ef4444', cursor: 'pointer' }} title="Delete">
                         <Trash2 size={15} />
                       </button>
                     </td>
@@ -543,12 +543,12 @@ export default function PostmortemView() {
       ) : (
         /* EDA & DRI Analysis View with Heatmaps */
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-          <div style={{ background: 'rgba(255,255,255,0.03)', padding: '1.5rem', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.08)' }}>
+          <div style={{ background: 'var(--bg-card)', padding: '1.5rem', borderRadius: '12px', border: '1px solid var(--border-light)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
               <Sparkles size={20} color="#eab308" />
-              <h3 style={{ margin: 0, color: '#fff', fontSize: '1.2rem' }}>Executive Variance &amp; Heatmap Analysis</h3>
+              <h3 style={{ margin: 0, color: 'var(--text-main)', fontSize: '1.2rem' }}>Executive Variance &amp; Heatmap Analysis</h3>
             </div>
-            <p style={{ color: '#cbd5e1', lineHeight: 1.6, margin: 0, fontSize: '0.9rem' }}>
+            <p style={{ color: 'var(--text-muted)', lineHeight: 1.6, margin: 0, fontSize: '0.9rem' }}>
               Combined heat map visualizations evaluating <strong>{totalRecords} postmortem issues</strong> across risk exposure levels, financial impact (<strong style={{ color: '#ef4444' }}>R{totalCostImpact.toLocaleString()}</strong> total), and DRI accountability per domain.
             </p>
           </div>
@@ -557,10 +557,10 @@ export default function PostmortemView() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(420px, 1fr))', gap: '1.5rem' }}>
             
             {/* Heatmap 1: Calibrated 3x3 Severity vs Impact Risk Matrix */}
-            <div style={{ background: 'rgba(255,255,255,0.02)', padding: '1.25rem', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.08)', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+            <div style={{ background: 'var(--bg-card)', padding: '1.25rem', borderRadius: '12px', border: '1px solid var(--border-light)', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
               <div>
-                <h4 style={{ margin: '0 0 4px 0', color: '#eab308', fontSize: '1rem', fontWeight: 700 }}>1. 3×3 Risk Matrix Heatmap (Severity × Impact)</h4>
-                <p style={{ margin: 0, fontSize: '0.75rem', color: '#94a3b8' }}>Cell values depict issue count &amp; total cost impact (R)</p>
+                <h4 style={{ margin: '0 0 4px 0', color: '#d97706', fontSize: '1rem', fontWeight: 700 }}>1. 3×3 Risk Matrix Heatmap (Severity × Impact)</h4>
+                <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-muted)' }}>Cell values depict issue count &amp; total cost impact (R)</p>
               </div>
 
               {(() => {
@@ -576,7 +576,7 @@ export default function PostmortemView() {
 
                 return (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    <div style={{ display: 'grid', gridTemplateColumns: '80px repeat(3, 1fr)', gap: '8px', textAlign: 'center', fontSize: '0.75rem', fontWeight: 700, color: '#94a3b8' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: '80px repeat(3, 1fr)', gap: '8px', textAlign: 'center', fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)' }}>
                       <div>Sev \ Imp</div>
                       <div>1 - Low (Minor)</div>
                       <div>2 - Med (Float)</div>
@@ -585,7 +585,7 @@ export default function PostmortemView() {
 
                     {[2, 1, 0].map(sevIdx => (
                       <div key={sevIdx} style={{ display: 'grid', gridTemplateColumns: '80px repeat(3, 1fr)', gap: '8px', alignItems: 'center' }}>
-                        <div style={{ fontSize: '0.75rem', fontWeight: 700, color: sevIdx === 2 ? '#f87171' : sevIdx === 1 ? '#fbbf24' : '#60a5fa' }}>
+                        <div style={{ fontSize: '0.75rem', fontWeight: 700, color: sevIdx === 2 ? '#ef4444' : sevIdx === 1 ? '#d97706' : '#0284c7' }}>
                           {sevIdx === 2 ? '3 - High' : sevIdx === 1 ? '2 - Medium' : '1 - Low'}
                         </div>
                         {[0, 1, 2].map(impIdx => {
@@ -593,23 +593,23 @@ export default function PostmortemView() {
                           const score = (sevIdx + 1) * (impIdx + 1);
                           const intensity = cell.cost > 0 ? Math.min(cell.cost / maxCellCost, 1) : 0;
                           
-                          let bg = 'rgba(255,255,255,0.03)';
-                          let border = '1px solid rgba(255,255,255,0.08)';
-                          let textColor = '#64748b';
+                          let bg = 'var(--code-bg)';
+                          let border = '1px solid var(--border-light)';
+                          let textColor = 'var(--text-muted)';
 
                           if (cell.count > 0) {
                             if (score >= 6) {
                               bg = `rgba(239, 68, 68, ${0.25 + intensity * 0.55})`;
                               border = '1px solid rgba(239, 68, 68, 0.6)';
-                              textColor = '#fff';
+                              textColor = '#ef4444';
                             } else if (score >= 3) {
                               bg = `rgba(245, 158, 11, ${0.25 + intensity * 0.45})`;
                               border = '1px solid rgba(245, 158, 11, 0.5)';
-                              textColor = '#fff';
+                              textColor = '#d97706';
                             } else {
                               bg = `rgba(59, 130, 246, ${0.2 + intensity * 0.4})`;
                               border = '1px solid rgba(59, 130, 246, 0.4)';
-                              textColor = '#e2e8f0';
+                              textColor = '#0284c7';
                             }
                           }
 
@@ -631,7 +631,7 @@ export default function PostmortemView() {
                               }}
                             >
                               <span style={{ fontSize: '1.1rem', fontWeight: 800, color: textColor }}>{cell.count}</span>
-                              <span style={{ fontSize: '0.7rem', color: cell.count > 0 ? textColor : '#64748b', opacity: 0.9 }}>
+                              <span style={{ fontSize: '0.7rem', color: cell.count > 0 ? textColor : 'var(--text-muted)', opacity: 0.9 }}>
                                 {cell.cost > 0 ? `R${cell.cost >= 1000 ? (cell.cost/1000).toFixed(0) + 'k' : cell.cost}` : 'No Cost'}
                               </span>
                             </div>
@@ -645,10 +645,10 @@ export default function PostmortemView() {
             </div>
 
             {/* Heatmap 2: DRI vs Domain Financial Variance Matrix */}
-            <div style={{ background: 'rgba(255,255,255,0.02)', padding: '1.25rem', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.08)', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+            <div style={{ background: 'var(--bg-card)', padding: '1.25rem', borderRadius: '12px', border: '1px solid var(--border-light)', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
               <div>
-                <h4 style={{ margin: '0 0 4px 0', color: '#38bdf8', fontSize: '1rem', fontWeight: 700 }}>2. DRI Accountability vs Domain Financial Exposure Heatmap</h4>
-                <p style={{ margin: 0, fontSize: '0.75rem', color: '#94a3b8' }}>Total cost exposure (R) per Single DRI across project categories</p>
+                <h4 style={{ margin: '0 0 4px 0', color: '#0284c7', fontSize: '1rem', fontWeight: 700 }}>2. DRI Accountability vs Domain Financial Exposure Heatmap</h4>
+                <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-muted)' }}>Total cost exposure (R) per Single DRI across project categories</p>
               </div>
 
               {(() => {
@@ -685,9 +685,9 @@ export default function PostmortemView() {
                     <table style={{ width: '100%', borderCollapse: 'separate', borderSpacing: '4px', fontSize: '0.75rem' }}>
                       <thead>
                         <tr>
-                          <th style={{ textAlign: 'left', color: '#94a3b8', padding: '4px 8px' }}>DRI</th>
+                          <th style={{ textAlign: 'left', color: 'var(--text-muted)', padding: '4px 8px' }}>DRI</th>
                           {PREDEFINED_AREAS.map(a => (
-                            <th key={a} style={{ textAlign: 'center', color: '#94a3b8', padding: '4px', width: '70px' }}>
+                            <th key={a} style={{ textAlign: 'center', color: 'var(--text-muted)', padding: '4px', width: '70px' }}>
                               {a.split(' ')[0]}
                             </th>
                           ))}
@@ -696,19 +696,19 @@ export default function PostmortemView() {
                       <tbody>
                         {dris.map(dri => (
                           <tr key={dri}>
-                            <td style={{ fontWeight: 600, color: '#38bdf8', padding: '4px 8px', whiteSpace: 'nowrap' }}>{dri}</td>
+                            <td style={{ fontWeight: 600, color: '#0284c7', padding: '4px 8px', whiteSpace: 'nowrap' }}>{dri}</td>
                             {PREDEFINED_AREAS.map(area => {
                               const cell = matrix[dri][area] || { count: 0, cost: 0 };
                               const intensity = cell.cost > 0 ? Math.min(cell.cost / maxDriCost, 1) : 0;
                               
-                              let cellBg = 'rgba(255,255,255,0.02)';
-                              let cellBorder = '1px solid rgba(255,255,255,0.05)';
-                              let cellColor = '#64748b';
+                              let cellBg = 'var(--code-bg)';
+                              let cellBorder = '1px solid var(--border-light)';
+                              let cellColor = 'var(--text-muted)';
 
                               if (cell.count > 0) {
                                 cellBg = `rgba(239, 68, 68, ${0.2 + intensity * 0.6})`;
                                 cellBorder = '1px solid rgba(239, 68, 68, 0.5)';
-                                cellColor = '#fff';
+                                cellColor = '#ef4444';
                               }
 
                               return (
@@ -749,12 +749,12 @@ export default function PostmortemView() {
           {/* Domain Breakdown Cards */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.25rem', marginTop: '0.5rem' }}>
             {categoryStats.map(c => (
-              <div key={c.area} style={{ background: 'rgba(255,255,255,0.02)', padding: '1.25rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.08)' }}>
-                <h4 style={{ margin: '0 0 0.5rem 0', color: '#60a5fa', fontSize: '0.95rem' }}>{c.area}</h4>
-                <div style={{ fontSize: '0.85rem', color: '#94a3b8' }}>Issues Count: <strong>{c.count}</strong></div>
+              <div key={c.area} style={{ background: 'var(--bg-card)', padding: '1.25rem', borderRadius: '10px', border: '1px solid var(--border-light)' }}>
+                <h4 style={{ margin: '0 0 0.5rem 0', color: '#0284c7', fontSize: '0.95rem' }}>{c.area}</h4>
+                <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>Issues Count: <strong>{c.count}</strong></div>
                 <div style={{ fontSize: '0.85rem', color: '#ef4444', marginTop: '4px' }}>Cost Impact: <strong>R{c.cost_impact.toLocaleString()}</strong></div>
-                <div style={{ fontSize: '0.85rem', color: '#fbbf24', marginTop: '4px' }}>Schedule Delay: <strong>{c.days_delayed} Days</strong></div>
-                <div style={{ fontSize: '0.85rem', color: '#64748b', marginTop: '4px' }}>Avg Exposure Score: <strong>{c.avg_exposure} / 9</strong></div>
+                <div style={{ fontSize: '0.85rem', color: '#d97706', marginTop: '4px' }}>Schedule Delay: <strong>{c.days_delayed} Days</strong></div>
+                <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '4px' }}>Avg Exposure Score: <strong>{c.avg_exposure} / 9</strong></div>
               </div>
             ))}
           </div>
@@ -764,27 +764,27 @@ export default function PostmortemView() {
       {/* Drawer Form Modal with Phase 1-4 Inputs */}
       {drawerOpen && (
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.6)', zIndex: 1000, display: 'flex', justifyContent: 'flex-end' }}>
-          <div style={{ width: '460px', background: '#0f172a', borderLeft: '1px solid rgba(255,255,255,0.1)', padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1rem', overflowY: 'auto' }}>
+          <div style={{ width: '460px', background: 'var(--modal-bg)', borderLeft: '1px solid var(--border-light)', padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1rem', overflowY: 'auto' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <h3 style={{ color: '#fff', margin: 0 }}>{editingId ? 'Edit Retrospective Record' : 'Add Retrospective Record'}</h3>
-              <button onClick={() => setDrawerOpen(false)} style={{ background: 'transparent', border: 'none', color: '#94a3b8', cursor: 'pointer' }}>
+              <h3 style={{ color: 'var(--text-main)', margin: 0 }}>{editingId ? 'Edit Retrospective Record' : 'Add Retrospective Record'}</h3>
+              <button onClick={() => setDrawerOpen(false)} style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}>
                 <X size={20} />
               </button>
             </div>
             <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
               <div>
-                <label style={{ display: 'block', fontSize: '0.8rem', color: '#94a3b8', marginBottom: '4px' }}>Area / Category *</label>
-                <select value={formData.area} onChange={(e) => setFormData({ ...formData, area: e.target.value })} style={{ width: '100%', padding: '0.5rem', background: '#1e293b', color: '#fff', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px' }}>
+                <label style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: '4px' }}>Area / Category *</label>
+                <select value={formData.area} onChange={(e) => setFormData({ ...formData, area: e.target.value })} style={{ width: '100%', padding: '0.5rem', background: 'var(--select-bg)', color: 'var(--input-text)', border: '1px solid var(--input-border)', borderRadius: '6px' }}>
                   {PREDEFINED_AREAS.map(a => <option key={a} value={a}>{a}</option>)}
                 </select>
               </div>
               <div>
-                <label style={{ display: 'block', fontSize: '0.8rem', color: '#94a3b8', marginBottom: '4px' }}>Issue / Concern Description *</label>
-                <textarea value={formData.concern} onChange={(e) => setFormData({ ...formData, concern: e.target.value })} required placeholder="Describe the failure mode or concern..." style={{ width: '100%', padding: '0.5rem', background: '#1e293b', color: '#fff', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', minHeight: '70px' }} />
+                <label style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: '4px' }}>Issue / Concern Description *</label>
+                <textarea value={formData.concern} onChange={(e) => setFormData({ ...formData, concern: e.target.value })} required placeholder="Describe the failure mode or concern..." style={{ width: '100%', padding: '0.5rem', background: 'var(--input-bg)', color: 'var(--input-text)', border: '1px solid var(--input-border)', borderRadius: '6px', minHeight: '70px' }} />
               </div>
               <div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                  <label style={{ fontSize: '0.8rem', color: '#eab308', fontWeight: 600 }}>Phase 1: 5 Whys Root Cause Chain *</label>
+                  <label style={{ fontSize: '0.8rem', color: '#d97706', fontWeight: 600 }}>Phase 1: 5 Whys Root Cause Chain *</label>
                   <button
                     type="button"
                     onClick={() => {
@@ -794,7 +794,7 @@ export default function PostmortemView() {
                     style={{
                       background: 'rgba(234, 179, 8, 0.15)',
                       border: '1px solid rgba(234, 179, 8, 0.4)',
-                      color: '#eab308',
+                      color: '#d97706',
                       fontSize: '0.75rem',
                       padding: '3px 8px',
                       borderRadius: '6px',
@@ -813,11 +813,11 @@ export default function PostmortemView() {
                   value={formData.root_causes} 
                   onChange={(e) => setFormData({ ...formData, root_causes: e.target.value })} 
                   placeholder="Symptom -> Direct Cause -> Process Flaw -> Systemic Root Cause" 
-                  style={{ width: '100%', padding: '0.5rem', background: '#1e293b', color: '#fff', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', minHeight: '75px' }} 
+                  style={{ width: '100%', padding: '0.5rem', background: 'var(--input-bg)', color: 'var(--input-text)', border: '1px solid var(--input-border)', borderRadius: '6px', minHeight: '75px' }} 
                 />
                 {/* 5 Whys Quick Templates */}
                 <div style={{ display: 'flex', gap: '6px', marginTop: '6px', flexWrap: 'wrap' }}>
-                  <span style={{ fontSize: '0.7rem', color: '#94a3b8', alignSelf: 'center' }}>Quick Templates:</span>
+                  <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', alignSelf: 'center' }}>Quick Templates:</span>
                   {[
                     { label: 'Access / Auth', text: 'User credentials locked -> Access request unrouted -> Permissions matrix missing -> Downstream team isolated in data silo' },
                     { label: 'Schedule Delay', text: 'Milestone delayed -> Dependency inputs delivered late -> Coordination session omitted -> PM schedule unaligned' },
@@ -829,9 +829,9 @@ export default function PostmortemView() {
                       type="button"
                       onClick={() => setFormData(prev => ({ ...prev, root_causes: tpl.text }))}
                       style={{
-                        background: 'rgba(255,255,255,0.05)',
-                        border: '1px solid rgba(255,255,255,0.1)',
-                        color: '#cbd5e1',
+                        background: 'var(--badge-bg)',
+                        border: '1px solid var(--border-light)',
+                        color: 'var(--text-main)',
                         fontSize: '0.68rem',
                         padding: '2px 6px',
                         borderRadius: '4px',
@@ -845,20 +845,20 @@ export default function PostmortemView() {
               </div>
 
               {/* Phase 2: Calibrated Risk Matrix */}
-              <div style={{ background: 'rgba(255,255,255,0.03)', padding: '0.75rem', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.08)', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#60a5fa' }}>Phase 2: Calibrated Diagnostic Risk Matrix</span>
+              <div style={{ background: 'var(--bg-card)', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--border-light)', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0284c7' }}>Phase 2: Calibrated Diagnostic Risk Matrix</span>
                 <div style={{ display: 'flex', gap: '0.75rem' }}>
                   <div style={{ flex: 1 }}>
-                    <label style={{ display: 'block', fontSize: '0.75rem', color: '#94a3b8', marginBottom: '4px' }}>Severity (1-3)</label>
-                    <select value={formData.how_bad} onChange={(e) => setFormData({ ...formData, how_bad: parseInt(e.target.value) })} style={{ width: '100%', padding: '0.5rem', background: '#1e293b', color: '#fff', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', fontSize: '0.8rem' }}>
+                    <label style={{ display: 'block', fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: '4px' }}>Severity (1-3)</label>
+                    <select value={formData.how_bad} onChange={(e) => setFormData({ ...formData, how_bad: parseInt(e.target.value) })} style={{ width: '100%', padding: '0.5rem', background: 'var(--select-bg)', color: 'var(--input-text)', border: '1px solid var(--input-border)', borderRadius: '6px', fontSize: '0.8rem' }}>
                       <option value="1">1 - Low (Admin friction)</option>
                       <option value="2">2 - Medium (Work stopped &gt;4h)</option>
                       <option value="3">3 - High (Physical damage / Code failure)</option>
                     </select>
                   </div>
                   <div style={{ flex: 1 }}>
-                    <label style={{ display: 'block', fontSize: '0.75rem', color: '#94a3b8', marginBottom: '4px' }}>Impact (1-3)</label>
-                    <select value={formData.impact} onChange={(e) => setFormData({ ...formData, impact: parseInt(e.target.value) })} style={{ width: '100%', padding: '0.5rem', background: '#1e293b', color: '#fff', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', fontSize: '0.8rem' }}>
+                    <label style={{ display: 'block', fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: '4px' }}>Impact (1-3)</label>
+                    <select value={formData.impact} onChange={(e) => setFormData({ ...formData, impact: parseInt(e.target.value) })} style={{ width: '100%', padding: '0.5rem', background: 'var(--select-bg)', color: 'var(--input-text)', border: '1px solid var(--input-border)', borderRadius: '6px', fontSize: '0.8rem' }}>
                       <option value="1">1 - Low (No MVP date or budget impact)</option>
                       <option value="2">2 - Medium (Float consumed / &lt;$1k cost)</option>
                       <option value="3">3 - High (MVP date pushed / Major overrun)</option>
@@ -866,8 +866,8 @@ export default function PostmortemView() {
                   </div>
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.75rem', color: '#94a3b8', marginBottom: '4px' }}>Quantifiable Score Justification</label>
-                  <input type="text" value={formData.score_justification} onChange={(e) => setFormData({ ...formData, score_justification: e.target.value })} placeholder="Justify why this score was assigned..." style={{ width: '100%', padding: '0.5rem', background: '#1e293b', color: '#fff', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', fontSize: '0.8rem' }} />
+                  <label style={{ display: 'block', fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: '4px' }}>Quantifiable Score Justification</label>
+                  <input type="text" value={formData.score_justification} onChange={(e) => setFormData({ ...formData, score_justification: e.target.value })} placeholder="Justify why this score was assigned..." style={{ width: '100%', padding: '0.5rem', background: 'var(--input-bg)', color: 'var(--input-text)', border: '1px solid var(--input-border)', borderRadius: '6px', fontSize: '0.8rem' }} />
                 </div>
               </div>
 
@@ -875,22 +875,22 @@ export default function PostmortemView() {
               <div style={{ display: 'flex', gap: '0.75rem' }}>
                 <div style={{ flex: 1 }}>
                   <label style={{ display: 'block', fontSize: '0.8rem', color: '#ef4444', marginBottom: '4px', fontWeight: 600 }}>Est. Cost Impact (R/$)</label>
-                  <input type="number" value={formData.estimated_cost_impact} onChange={(e) => setFormData({ ...formData, estimated_cost_impact: parseFloat(e.target.value) || 0 })} style={{ width: '100%', padding: '0.5rem', background: '#1e293b', color: '#fff', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px' }} />
+                  <input type="number" value={formData.estimated_cost_impact} onChange={(e) => setFormData({ ...formData, estimated_cost_impact: parseFloat(e.target.value) || 0 })} style={{ width: '100%', padding: '0.5rem', background: 'var(--input-bg)', color: 'var(--input-text)', border: '1px solid var(--input-border)', borderRadius: '6px' }} />
                 </div>
                 <div style={{ flex: 1 }}>
-                  <label style={{ display: 'block', fontSize: '0.8rem', color: '#fbbf24', marginBottom: '4px', fontWeight: 600 }}>Est. Days Delayed</label>
-                  <input type="number" value={formData.estimated_days_delayed} onChange={(e) => setFormData({ ...formData, estimated_days_delayed: parseInt(e.target.value) || 0 })} style={{ width: '100%', padding: '0.5rem', background: '#1e293b', color: '#fff', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px' }} />
+                  <label style={{ display: 'block', fontSize: '0.8rem', color: '#d97706', marginBottom: '4px', fontWeight: 600 }}>Est. Days Delayed</label>
+                  <input type="number" value={formData.estimated_days_delayed} onChange={(e) => setFormData({ ...formData, estimated_days_delayed: parseInt(e.target.value) || 0 })} style={{ width: '100%', padding: '0.5rem', background: 'var(--input-bg)', color: 'var(--input-text)', border: '1px solid var(--input-border)', borderRadius: '6px' }} />
                 </div>
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.8rem', color: '#94a3b8', marginBottom: '4px' }}>Proposed Prevention Measures</label>
-                <textarea value={formData.proposed_measures} onChange={(e) => setFormData({ ...formData, proposed_measures: e.target.value })} style={{ width: '100%', padding: '0.5rem', background: '#1e293b', color: '#fff', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', minHeight: '50px' }} />
+                <label style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: '4px' }}>Proposed Prevention Measures</label>
+                <textarea value={formData.proposed_measures} onChange={(e) => setFormData({ ...formData, proposed_measures: e.target.value })} style={{ width: '100%', padding: '0.5rem', background: 'var(--input-bg)', color: 'var(--input-text)', border: '1px solid var(--input-border)', borderRadius: '6px', minHeight: '50px' }} />
               </div>
 
               {/* Phase 3: Single DRI Selection */}
               <div>
-                <label style={{ display: 'block', fontSize: '0.8rem', color: '#38bdf8', marginBottom: '4px', fontWeight: 600 }}>Phase 3: Single Directly Responsible Individual (DRI) *</label>
+                <label style={{ display: 'block', fontSize: '0.8rem', color: '#0284c7', marginBottom: '4px', fontWeight: 600 }}>Phase 3: Single Directly Responsible Individual (DRI) *</label>
                 {!isCustomPerson ? (
                   <select 
                     value={PEOPLE_OPTIONS.includes(formData.accountable_person) ? formData.accountable_person : (formData.accountable_person ? '__custom_val__' : '')} 
@@ -902,7 +902,7 @@ export default function PostmortemView() {
                       }
                     }} 
                     required
-                    style={{ width: '100%', padding: '0.5rem', background: '#1e293b', color: '#fff', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px' }}
+                    style={{ width: '100%', padding: '0.5rem', background: 'var(--select-bg)', color: 'var(--input-text)', border: '1px solid var(--input-border)', borderRadius: '6px' }}
                   >
                     <option value="">-- Select Single Person DRI --</option>
                     {PEOPLE_OPTIONS.map(person => (
@@ -921,12 +921,12 @@ export default function PostmortemView() {
                       onChange={(e) => setFormData({ ...formData, accountable_person: e.target.value })} 
                       placeholder="Enter single accountable individual..."
                       required
-                      style={{ flex: 1, padding: '0.5rem', background: '#1e293b', color: '#fff', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px' }} 
+                      style={{ flex: 1, padding: '0.5rem', background: 'var(--input-bg)', color: 'var(--input-text)', border: '1px solid var(--input-border)', borderRadius: '6px' }} 
                     />
                     <button 
                       type="button" 
                       onClick={() => setIsCustomPerson(false)}
-                      style={{ padding: '0.5rem 0.75rem', background: 'rgba(255,255,255,0.1)', color: '#94a3b8', border: 'none', borderRadius: '6px', cursor: 'pointer', fontSize: '0.8rem' }}
+                      style={{ padding: '0.5rem 0.75rem', background: 'var(--badge-bg)', color: 'var(--text-muted)', border: '1px solid var(--border-light)', borderRadius: '6px', cursor: 'pointer', fontSize: '0.8rem' }}
                     >
                       List
                     </button>
@@ -936,8 +936,8 @@ export default function PostmortemView() {
 
               {/* Phase 4: Lifecycle & SLA Status */}
               <div>
-                <label style={{ display: 'block', fontSize: '0.8rem', color: '#94a3b8', marginBottom: '4px' }}>Phase 4: Lifecycle Status &amp; SLA Rules</label>
-                <select value={formData.status} onChange={(e) => setFormData({ ...formData, status: e.target.value })} style={{ width: '100%', padding: '0.5rem', background: '#1e293b', color: '#fff', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px' }}>
+                <label style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: '4px' }}>Phase 4: Lifecycle Status &amp; SLA Rules</label>
+                <select value={formData.status} onChange={(e) => setFormData({ ...formData, status: e.target.value })} style={{ width: '100%', padding: '0.5rem', background: 'var(--select-bg)', color: 'var(--input-text)', border: '1px solid var(--input-border)', borderRadius: '6px' }}>
                   <option value="Pending">Pending (SLA: Must Ack within 48 Hours)</option>
                   <option value="In Progress">In Progress (SLA: Complete within 7 Days)</option>
                   <option value="Resolved">Resolved (Requires linked closure note)</option>
@@ -945,7 +945,7 @@ export default function PostmortemView() {
               </div>
 
               <div style={{ display: 'flex', gap: '1rem', marginTop: '1rem' }}>
-                <button type="button" onClick={() => setDrawerOpen(false)} style={{ flex: 1, padding: '0.5rem', background: 'transparent', color: '#94a3b8', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '6px', cursor: 'pointer' }}>Cancel</button>
+                <button type="button" onClick={() => setDrawerOpen(false)} style={{ flex: 1, padding: '0.5rem', background: 'transparent', color: 'var(--text-muted)', border: '1px solid var(--border-light)', borderRadius: '6px', cursor: 'pointer' }}>Cancel</button>
                 <button type="submit" style={{ flex: 1, padding: '0.5rem', background: '#eab308', color: '#0f172a', fontWeight: 600, border: 'none', borderRadius: '6px', cursor: 'pointer' }}>{editingId ? 'Save Retrospective' : 'Create Retrospective'}</button>
               </div>
             </form>

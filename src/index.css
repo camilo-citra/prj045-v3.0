@@ -2,6 +2,8 @@
 
 /* Citra Brand Colors & Styles System */
 :root {
+  color-scheme: light dark;
+
   /* Core Palette */
   --color-graphite: #140F0A;
   --color-plaster: #FFFFFF;
@@ -17,7 +19,7 @@
   --color-family: #F08CD2;
   --color-trust: #0096A0;
   
-  /* Derived UI Shades */
+  /* Derived UI Shades (Dark Mode Default) */
   --bg-dark: var(--color-graphite);
   --bg-card: rgba(255, 255, 255, 0.04);
   --bg-card-hover: rgba(255, 255, 255, 0.08);
@@ -25,12 +27,57 @@
   --border-active: rgba(255, 240, 130, 0.4);
   --text-main: rgba(255, 255, 255, 0.95);
   --text-muted: rgba(255, 255, 255, 0.6);
+  --text-subtle: rgba(255, 255, 255, 0.4);
   --text-inverse: var(--color-graphite);
-  
+  --sidebar-bg: rgba(20, 15, 10, 0.95);
+  --input-bg: rgba(255, 255, 255, 0.05);
+  --input-border: rgba(255, 255, 255, 0.15);
+  --input-text: #ffffff;
+  --select-bg: #1e293b;
+  --table-header-bg: rgba(255, 255, 255, 0.05);
+  --table-row-hover: rgba(255, 255, 255, 0.03);
+  --code-bg: rgba(0, 0, 0, 0.25);
+  --modal-bg: #0f172a;
+  --badge-bg: rgba(255, 255, 255, 0.06);
+
   /* Derived font rules */
   --font-display: 'Outfit', sans-serif;
   --font-sans: 'Inter', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg-dark: #f8fafc;
+    --bg-card: #ffffff;
+    --bg-card-hover: #f1f5f9;
+    --border-light: #e2e8f0;
+    --border-active: #0284c7;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --text-subtle: #64748b;
+    --text-inverse: #ffffff;
+    --sidebar-bg: #ffffff;
+    --input-bg: #ffffff;
+    --input-border: #cbd5e1;
+    --input-text: #0f172a;
+    --select-bg: #ffffff;
+    --table-header-bg: #f1f5f9;
+    --table-row-hover: #f8fafc;
+    --code-bg: #f1f5f9;
+    --modal-bg: #ffffff;
+    --badge-bg: #f1f5f9;
+    --logo-filter: invert(1);
+    --nav-active-bg: #f59e0b;
+    --nav-active-text: #ffffff;
+    --brand-sub-color: #d97706;
+    --text-blue-color: #0284c7;
+    --text-green-color: #16a34a;
+    --text-trust-color: #0d9488;
+    --text-passion-color: #dc2626;
+    --text-lemon-color: #d97706;
+    --reg-tab-active-color: #d97706;
+  }
 }
 
 * {
@@ -57,7 +104,7 @@ body {
 
 /* Sidebar Styling */
 .sidebar {
-  background-color: rgba(20, 15, 10, 0.95);
+  background-color: var(--sidebar-bg);
   border-right: 1px solid var(--border-light);
   display: flex;
   flex-direction: column;
@@ -80,6 +127,7 @@ body {
   width: auto;
   flex-shrink: 0;
   animation: logo-glow 3s infinite ease-in-out;
+  filter: var(--logo-filter, none);
 }
 
 .logo-divider {
@@ -103,14 +151,14 @@ body {
   font-size: 20px;
   font-weight: 800;
   letter-spacing: 1.5px;
-  color: var(--color-plaster);
+  color: var(--text-main);
 }
 
 .brand-subtitle {
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 1px;
-  color: var(--color-lemon);
+  color: var(--brand-sub-color, var(--color-lemon));
 }
 
 /* Nav Menu */
@@ -147,14 +195,14 @@ body {
 
 .nav-item:hover {
   background-color: var(--bg-card-hover);
-  color: var(--color-plaster);
+  color: var(--text-main);
 }
 
 .nav-item.active {
-  background-color: var(--color-lemon);
-  color: var(--text-inverse);
+  background-color: var(--nav-active-bg, var(--color-lemon));
+  color: var(--nav-active-text, var(--text-inverse));
   font-weight: 600;
-  box-shadow: 0 4px 15px rgba(255, 240, 130, 0.15);
+  box-shadow: 0 4px 15px rgba(245, 158, 11, 0.15);
 }
 
 /* Project/Meeting Selection Panel */
@@ -176,9 +224,9 @@ body {
 
 .custom-select {
   width: 100%;
-  background-color: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--border-light);
-  color: var(--text-main);
+  background-color: var(--select-bg);
+  border: 1px solid var(--input-border);
+  color: var(--input-text);
   padding: 8px 12px;
   border-radius: 6px;
   font-family: var(--font-sans);
@@ -257,7 +305,7 @@ body {
   font-family: var(--font-display);
   font-size: 24px;
   font-weight: 700;
-  color: var(--color-plaster);
+  color: var(--text-main);
 }
 
 #page-subtitle {
@@ -394,7 +442,7 @@ body {
   font-family: var(--font-display);
   font-size: 28px;
   font-weight: 700;
-  color: var(--color-plaster);
+  color: var(--text-main);
 }
 
 .kpi-subtext {
@@ -404,12 +452,12 @@ body {
 }
 
 /* Text Colors */
-.text-blue { color: var(--color-transparency); }
-.text-green-accent { color: var(--color-difference); }
-.text-trust { color: var(--color-trust); }
-.text-passion { color: var(--color-passion); }
-.text-lemon { color: var(--color-lemon); }
-.text-yellow { color: #FFCD3C; }
+.text-blue { color: var(--text-blue-color, var(--color-transparency)); }
+.text-green-accent { color: var(--text-green-color, var(--color-difference)); }
+.text-trust { color: var(--text-trust-color, var(--color-trust)); }
+.text-passion { color: var(--text-passion-color, var(--color-passion)); }
+.text-lemon { color: var(--text-lemon-color, var(--color-lemon)); }
+.text-yellow { color: #d97706; }
 
 /* Visual layout rows */
 .visual-row {
@@ -615,12 +663,13 @@ body {
 }
 
 .reg-tab:hover {
-  color: var(--color-plaster);
+  color: var(--text-main);
 }
 
 .reg-tab.active {
-  background-color: rgba(255, 255, 255, 0.08);
-  color: var(--color-lemon);
+  background-color: var(--badge-bg);
+  color: var(--reg-tab-active-color, var(--color-lemon));
+  font-weight: 600;
 }
 
 .search-filter-box {
