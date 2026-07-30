@@ -19,7 +19,10 @@ import {
   HelpCircle,
   Percent,
   Gauge,
-  ShieldAlert
+  ShieldAlert,
+  Edit2,
+  Save,
+  X
 } from 'lucide-react';
 import { parseMeetingSummary } from './parser';
 import { PRE_COMPILED_MEETINGS, PROJECT_TEAM } from './meetingsData';
@@ -370,9 +373,9 @@ function RiskHeatmap({ risks, onFilterChange }) {
   
   const getCellColor = (p, i) => {
     const score = p * i;
-    if (score >= 12) return { bg: 'rgba(255, 90, 60, 0.12)', border: '#FF5A3C', hoverBg: 'rgba(255, 90, 60, 0.28)' };
-    if (score >= 6) return { bg: 'rgba(255, 240, 130, 0.12)', border: '#FFF082', hoverBg: 'rgba(255, 240, 130, 0.28)' };
-    return { bg: 'rgba(130, 203, 250, 0.12)', border: '#82CBFA', hoverBg: 'rgba(130, 203, 250, 0.28)' };
+    if (score >= 12) return { bg: 'rgba(239, 68, 68, 0.22)', border: '#ef4444', hoverBg: 'rgba(239, 68, 68, 0.40)' };
+    if (score >= 6) return { bg: 'rgba(245, 158, 11, 0.22)', border: '#f59e0b', hoverBg: 'rgba(245, 158, 11, 0.40)' };
+    return { bg: 'rgba(2, 132, 199, 0.18)', border: '#0284c7', hoverBg: 'rgba(2, 132, 199, 0.35)' };
   };
   
   return (
@@ -387,7 +390,7 @@ function RiskHeatmap({ risks, onFilterChange }) {
       border: '1px solid var(--border-light)' 
     }}>
       <div style={{ display: 'flex', flexDirection: 'column' }}>
-        <h4 style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-main)', marginBottom: '12px' }}>Risk Matrix Mapping (P × I)</h4>
+        <h4 style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-main)', marginBottom: '12px' }}>Risk Matrix Mapping (P {'\u00d7'} I)</h4>
         <div style={{ display: 'flex' }}>
           <div style={{ 
             display: 'flex', 
@@ -423,8 +426,8 @@ function RiskHeatmap({ risks, onFilterChange }) {
                           width: '42px',
                           height: '42px',
                           backgroundColor: isCellSelected ? cellColor.hoverBg : cellColor.bg,
-                          border: isCellSelected ? `2px solid ${cellColor.border}` : `1px dashed ${cellColor.border}`,
-                          borderRadius: '4px',
+                          border: isCellSelected ? `2.5px solid ${cellColor.border}` : `1.5px solid ${cellColor.border}`,
+                          borderRadius: '6px',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -436,9 +439,15 @@ function RiskHeatmap({ risks, onFilterChange }) {
                       >
                         {cellRisks.length > 0 && (
                           <span style={{ 
-                            fontSize: '13px', 
-                            fontWeight: 'bold', 
-                            color: cellColor.border
+                            fontSize: '12px', 
+                            fontWeight: '900', 
+                            color: '#000000',
+                            backgroundColor: '#ffffff',
+                            padding: '2px 7px',
+                            borderRadius: '10px',
+                            boxShadow: '0 2px 5px rgba(0, 0, 0, 0.25)',
+                            border: `1px solid ${cellColor.border}`,
+                            lineHeight: 1
                           }}>
                             {cellRisks.length}
                           </span>
@@ -552,6 +561,8 @@ export default function App() {
   });
   const [riskFilter, setRiskFilter] = useState(null);
   const [actionStatusFilter, setActionStatusFilter] = useState("All");
+  const [customRiskOverrides, setCustomRiskOverrides] = useState({});
+  const [editingRisk, setEditingRisk] = useState(null);
 
   // ECharts refs
   const perfTrendRef = useRef(null);
@@ -716,7 +727,13 @@ export default function App() {
       });
     }
   });
-  const riskList = Object.values(accumulatedRisks);
+
+  const riskList = Object.values(accumulatedRisks).map(r => {
+    if (customRiskOverrides[r.id]) {
+      return { ...r, ...customRiskOverrides[r.id] };
+    }
+    return r;
+  });
 
 
 
@@ -1784,10 +1801,11 @@ export default function App() {
                               <th>Threat Description</th>
                               <th>Probability</th>
                               <th>Impact</th>
-                              <th>Score (P×I)</th>
+                              <th>Score (P{'\u00d7'}I)</th>
                               <th>Owner</th>
                               <th>Mitigation Plan</th>
                               <th>Status</th>
+                              <th>Actions</th>
                             </tr>
                           </thead>
                           <tbody>
@@ -1814,11 +1832,32 @@ export default function App() {
                                       {r.status}
                                     </span>
                                   </td>
+                                  <td>
+                                    <button 
+                                      className="btn btn-sm" 
+                                      onClick={() => setEditingRisk({ ...r })}
+                                      style={{ 
+                                        display: 'inline-flex', 
+                                        alignItems: 'center', 
+                                        gap: '4px', 
+                                        padding: '4px 10px', 
+                                        fontSize: '12px', 
+                                        fontWeight: 600,
+                                        backgroundColor: 'var(--badge-bg)', 
+                                        border: '1px solid var(--border-light)', 
+                                        color: 'var(--text-main)', 
+                                        borderRadius: '6px', 
+                                        cursor: 'pointer' 
+                                      }}
+                                    >
+                                      <Edit2 size={13} /> Edit
+                                    </button>
+                                  </td>
                                 </tr>
                               );
                             })}
                             {filteredRisks.length === 0 && (
-                              <tr><td colSpan="8" style={{ textAlign: 'center', padding: '24px', color: 'var(--text-muted)' }}>No matching risks found.</td></tr>
+                              <tr><td colSpan="9" style={{ textAlign: 'center', padding: '24px', color: 'var(--text-muted)' }}>No matching risks found.</td></tr>
                             )}
                           </tbody>
                         </table>
@@ -1934,6 +1973,148 @@ export default function App() {
 
         </div>
       </main>
+
+      {/* Edit Risk Modal */}
+      {editingRisk && (
+        <div className="modal-overlay" onClick={() => setEditingRisk(null)}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <ShieldAlert className="text-passion" size={20} />
+                <h3>Edit Risk Register Entry ({editingRisk.id})</h3>
+              </div>
+              <button 
+                onClick={() => setEditingRisk(null)}
+                style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', padding: '4px' }}
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <div className="modal-body">
+              <div className="form-group">
+                <label>Threat Description</label>
+                <textarea 
+                  className="form-control" 
+                  rows={3} 
+                  value={editingRisk.description || ''} 
+                  onChange={(e) => setEditingRisk({ ...editingRisk, description: e.target.value })}
+                />
+              </div>
+
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+                <div className="form-group">
+                  <label>Probability (Likelihood 1-5)</label>
+                  <select 
+                    className="form-control"
+                    value={editingRisk.probability} 
+                    onChange={(e) => setEditingRisk({ ...editingRisk, probability: Number(e.target.value) })}
+                  >
+                    <option value={1}>1 - Rare / Low</option>
+                    <option value={2}>2 - Unlikely</option>
+                    <option value={3}>3 - Moderate</option>
+                    <option value={4}>4 - Likely</option>
+                    <option value={5}>5 - Almost Certain</option>
+                  </select>
+                </div>
+
+                <div className="form-group">
+                  <label>Impact (Severity 1-5)</label>
+                  <select 
+                    className="form-control"
+                    value={editingRisk.impact} 
+                    onChange={(e) => setEditingRisk({ ...editingRisk, impact: Number(e.target.value) })}
+                  >
+                    <option value={1}>1 - Insignificant</option>
+                    <option value={2}>2 - Minor</option>
+                    <option value={3}>3 - Moderate</option>
+                    <option value={4}>4 - Major</option>
+                    <option value={5}>5 - Catastrophic</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="form-group">
+                <label>Calculated Risk Score (P {'\u00d7'} I)</label>
+                <div style={{ 
+                  padding: '10px 14px', 
+                  borderRadius: '6px', 
+                  backgroundColor: 'var(--badge-bg)', 
+                  border: '1px solid var(--border-light)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between'
+                }}>
+                  <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-muted)' }}>
+                    Score Formula: P ({editingRisk.probability || 1}) {'\u00d7'} I ({editingRisk.impact || 1})
+                  </span>
+                  <span style={{ 
+                    fontSize: '14px', 
+                    fontWeight: 800, 
+                    color: (Number(editingRisk.probability || 1) * Number(editingRisk.impact || 1)) >= 12 ? 'var(--text-passion-color, #ef4444)' : (Number(editingRisk.probability || 1) * Number(editingRisk.impact || 1)) >= 6 ? 'var(--text-lemon-color, #f59e0b)' : 'var(--text-blue-color, #0284c7)'
+                  }}>
+                    {(Number(editingRisk.probability || 1) * Number(editingRisk.impact || 1))} ({(Number(editingRisk.probability || 1) * Number(editingRisk.impact || 1)) >= 12 ? 'High Exposure' : (Number(editingRisk.probability || 1) * Number(editingRisk.impact || 1)) >= 6 ? 'Medium Exposure' : 'Low Exposure'})
+                  </span>
+                </div>
+              </div>
+
+              <div className="form-group">
+                <label>Owner / Assigned DRI</label>
+                <input 
+                  type="text" 
+                  className="form-control"
+                  value={editingRisk.owner || ''} 
+                  onChange={(e) => setEditingRisk({ ...editingRisk, owner: e.target.value })}
+                  placeholder="e.g. Unassigned, Project Lead, Architect"
+                />
+              </div>
+
+              <div className="form-group">
+                <label>Mitigation Plan</label>
+                <textarea 
+                  className="form-control" 
+                  rows={3} 
+                  value={editingRisk.mitigation || ''} 
+                  onChange={(e) => setEditingRisk({ ...editingRisk, mitigation: e.target.value })}
+                  placeholder="Describe mitigation or contingency strategy..."
+                />
+              </div>
+
+              <div className="form-group">
+                <label>Status</label>
+                <select 
+                  className="form-control"
+                  value={editingRisk.status || 'Open'} 
+                  onChange={(e) => setEditingRisk({ ...editingRisk, status: e.target.value })}
+                >
+                  <option value="Open">Open</option>
+                  <option value="Closed">Closed</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="modal-footer">
+              <button 
+                className="btn btn-secondary" 
+                onClick={() => setEditingRisk(null)}
+                style={{ padding: '8px 16px', borderRadius: '6px', cursor: 'pointer', backgroundColor: 'var(--input-bg)', border: '1px solid var(--border-light)', color: 'var(--text-main)' }}
+              >
+                Cancel
+              </button>
+              <button 
+                className="btn btn-primary" 
+                onClick={() => {
+                  setCustomRiskOverrides(prev => ({ ...prev, [editingRisk.id]: editingRisk }));
+                  setEditingRisk(null);
+                }}
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '8px 18px', borderRadius: '6px', cursor: 'pointer', backgroundColor: '#0284c7', color: '#ffffff', fontWeight: 600, border: 'none' }}
+              >
+                <Save size={15} /> Save Risk Changes
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
