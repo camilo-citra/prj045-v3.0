@@ -148,7 +148,7 @@ function DecisionGraph({ decisions }) {
             id: `line-${pId}-${child.id}`,
             x1: parentPos.x + nodeWidth,
             y1: parentPos.y + nodeHeight / 2,
-            x2: childPos.x,
+            x2: childPos.x - 4,
             y2: childPos.y + nodeHeight / 2,
             highlighted: isHighlighted
           });
@@ -198,28 +198,39 @@ function DecisionGraph({ decisions }) {
             width: '100%', 
             height: '100%', 
             pointerEvents: 'none',
-            zIndex: 1
+            zIndex: 5
           }}>
             <defs>
-              <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 0 L 10 5 L 0 10 z" fill="rgba(255,255,255,0.2)" />
+              <marker id="arrow-default" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#f59e0b" />
               </marker>
-              <marker id="arrow-highlight" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 0 L 10 5 L 0 10 z" fill="#FFF082" />
+              <marker id="arrow-dimmed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#94a3b8" fillOpacity="0.3" />
+              </marker>
+              <marker id="arrow-highlight" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0284c7" />
               </marker>
             </defs>
             {lines.map(l => {
               const dx = Math.abs(l.x2 - l.x1) * 0.5;
               const pathD = `M ${l.x1} ${l.y1} C ${l.x1 + dx} ${l.y1}, ${l.x2 - dx} ${l.y2}, ${l.x2} ${l.y2}`;
               
+              const strokeColor = selectedId 
+                ? (l.highlighted ? '#0284c7' : 'rgba(148, 163, 184, 0.25)') 
+                : '#f59e0b';
+              const strokeWidth = l.highlighted ? 3 : 2;
+              const markerEnd = selectedId 
+                ? (l.highlighted ? 'url(#arrow-highlight)' : 'url(#arrow-dimmed)') 
+                : 'url(#arrow-default)';
+
               return (
                 <path
                   key={l.id}
                   d={pathD}
                   fill="none"
-                  stroke={selectedId ? (l.highlighted ? '#FFF082' : 'rgba(255,255,255,0.03)') : 'rgba(255, 240, 130, 0.25)'}
-                  strokeWidth={l.highlighted ? 3 : 1.5}
-                  markerEnd={selectedId ? (l.highlighted ? 'url(#arrow-highlight)' : 'url(#arrow)') : 'url(#arrow)'}
+                  stroke={strokeColor}
+                  strokeWidth={strokeWidth}
+                  markerEnd={markerEnd}
                   style={{ transition: 'stroke 0.2s, stroke-width 0.2s' }}
                 />
               );
